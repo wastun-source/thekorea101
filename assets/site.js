@@ -591,15 +591,63 @@
   }
 
   /* ---------- nuance quiz ---------- */
+  function k101copyText(text, done){
+    var fallback = function(){
+      var ok = false;
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+      done(ok);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    }else{ fallback(); }
+  }
+
   var nqList = document.getElementById('nqList');
   if(nqList){
     var nqs = Array.prototype.slice.call(nqList.querySelectorAll('.nq'));
     var nqDoneEl = document.getElementById('nqDone');
     var nqRightEl = document.getElementById('nqRight');
     var nqState = { answered:0, right:0 };
+    var nqResult = document.getElementById('nqResult');
+    var nqScoreEl = document.getElementById('nqrScore');
+    var nqLineEl = document.getElementById('nqrLine');
+    var nqShare = document.getElementById('nqShare');
+    var nqShareX = document.getElementById('nqShareX');
+    var nqShareFb = document.getElementById('nqShareFb');
+    var nqShareReset = null;
+    var nqShareText = function(){
+      return 'I scored ' + nqState.right + '/' + nqs.length + ' on Korea 101 Nuance Quiz — Korean beyond subtitles. Try it: https://thekorea101.com/learn/';
+    };
+    var nqVerdictLine = function(){
+      var r = nqState.right, t = nqs.length;
+      if(r === t) return 'Perfect. You read the room, not the subtitle.';
+      if(r >= t - 1) return 'Almost flawless — one nuance still has its thumb on the scale.';
+      if(r >= Math.ceil(t / 2)) return 'Solid. The polite answer and the right answer are not always the same.';
+      return 'Worth a second pass — every explanation is open above.';
+    };
+    var nqPaintResult = function(){
+      if(!nqResult) return;
+      var done = nqState.answered >= nqs.length;
+      nqResult.hidden = !done;
+      if(!done) return;
+      if(nqScoreEl) nqScoreEl.textContent = 'You scored ' + nqState.right + ' / ' + nqs.length;
+      if(nqLineEl) nqLineEl.textContent = nqVerdictLine();
+      var text = nqShareText();
+      if(nqShareX) nqShareX.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+      if(nqShare){ nqShare.textContent = 'Share Score'; nqShare.classList.remove('is-copied'); }
+      if(nqShareFb) nqShareFb.textContent = '';
+    };
     var nqPaint = function(){
       if(nqDoneEl) nqDoneEl.textContent = nqState.answered + ' / ' + nqs.length;
       if(nqRightEl) nqRightEl.textContent = String(nqState.right);
+      nqPaintResult();
     };
     nqs.forEach(function(q){
       var opts = Array.prototype.slice.call(q.querySelectorAll('.nq-opt'));
@@ -636,8 +684,355 @@
         });
       });
     });
+    if(nqShare) nqShare.addEventListener('click', function(){
+      k101copyText(nqShareText(), function(ok){
+        if(nqShareFb) nqShareFb.textContent = ok ? 'Copied!' : 'Copy failed — select the score above and copy it.';
+        if(ok){
+          nqShare.textContent = 'Copied!';
+          nqShare.classList.add('is-copied');
+          clearTimeout(nqShareReset);
+          nqShareReset = setTimeout(function(){ nqShare.textContent = 'Share Score'; nqShare.classList.remove('is-copied'); }, 3500);
+        }
+      });
+    });
     nqPaint();
   }
+
+  /* ---------- Daily Scene · streak · passport (Week 1) ---------- */
+  (function(){
+    var dataEl = document.getElementById('dailySceneData');
+    var stage = document.getElementById('dsStage');
+    var dayBar = document.getElementById('dsDays');
+    var statusEl = document.getElementById('dsStatus');
+    var passEl = document.getElementById('passportCount');
+    var streakEl = document.getElementById('streakCount');
+    if(!dataEl || !stage || !dayBar) return;
+    var data = null;
+    try{ data = JSON.parse(dataEl.textContent || '{}'); }catch(e){ data = null; }
+    if(!data || !data.days || !data.days.length) return;
+    var days = data.days;
+    var dayByKey = {}, cardMeta = {}, cardOrder = [];
+    days.forEach(function(d){
+      dayByKey[d.key] = d;
+      (d.blocks || []).forEach(function(b){
+        if(b.type === 'card'){
+          cardMeta[b.id] = { kr:b.kr, en:b.en, day:d.key, dayName:d.name };
+          cardOrder.push(b.id);
+        }
+      });
+    });
+
+    var PASS_KEY = 'k101.learn.passport.v1';
+    var STREAK_KEY = 'k101.learn.streak.v1';
+    var readJson = function(k){ try{ var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } };
+    var writeJson = function(k, v){ try{ window.localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+
+    var nuanceCards = Array.prototype.slice.call(document.querySelectorAll('.ncard[data-ncard]'));
+    var allIds = nuanceCards.map(function(c){ return c.getAttribute('data-ncard'); }).concat(cardOrder);
+    var TOTAL = allIds.length;
+    var passport = readJson(PASS_KEY);
+    if(!Array.isArray(passport)) passport = [];
+    passport = passport.filter(function(id, i, arr){ return allIds.indexOf(id) !== -1 && arr.indexOf(id) === i; });
+    var hasCard = function(id){ return passport.indexOf(id) !== -1; };
+
+    var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    var seoulDateStr = function(){
+      try{
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+        var o = {};
+        parts.forEach(function(p){ o[p.type] = p.value; });
+        if(o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+      }catch(e){}
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    };
+    var seoulDayKey = function(){
+      var short = '';
+      try{ short = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', weekday:'short' }).format(new Date()); }
+      catch(e){ short = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()]; }
+      var map = { Sun:'sun', Mon:'mon', Tue:'tue', Wed:'wed', Thu:'thu', Fri:'fri', Sat:'sat' };
+      return map[short] || 'mon';
+    };
+    var shiftDate = function(str, delta){
+      var p = String(str).split('-');
+      var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+      dt.setUTCDate(dt.getUTCDate() + delta);
+      return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+    };
+
+    /* streak — today counted once, consecutive Seoul days grow it */
+    var todayStr = seoulDateStr();
+    var st = readJson(STREAK_KEY);
+    var streak = 1;
+    if(st && st.last === todayStr){
+      streak = Math.max(1, parseInt(st.count, 10) || 1);
+    }else if(st && st.last === shiftDate(todayStr, -1)){
+      streak = (parseInt(st.count, 10) || 0) + 1;
+    }
+    writeJson(STREAK_KEY, { last: todayStr, count: streak });
+    if(streakEl) streakEl.textContent = streak + (streak === 1 ? ' day' : ' days');
+
+    var paintPassport = function(){
+      if(passEl) passEl.textContent = passport.length + ' / ' + TOTAL + ' collected';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-collect]'), function(btn){
+        var id = btn.getAttribute('data-collect');
+        var on = hasCard(id);
+        var small = btn.classList.contains('collect--sm');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var lab = btn.querySelector('.collect-label');
+        if(lab) lab.textContent = on ? (small ? 'Collected ✓' : 'Collected!') : (small ? 'Collect' : 'Collect Word Card ✓');
+      });
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.ds-wc[data-goto-day]'));
+      var wn = 0;
+      chips.forEach(function(chip){
+        var id = chip.getAttribute('data-card-id');
+        var on = id ? hasCard(id) : false;
+        if(on) wn++;
+        chip.classList.toggle('is-own', on);
+        var s = chip.querySelector('.ds-wc-state');
+        if(s) s.textContent = on ? 'Collected' : 'Open';
+      });
+      var wc = document.getElementById('dsWeekCount');
+      if(wc && chips.length) wc.textContent = wn + ' / ' + chips.length + ' collected this week';
+    };
+    var setCard = function(id, on){
+      if(allIds.indexOf(id) === -1) return;
+      var i = passport.indexOf(id);
+      if(on && i === -1) passport.push(id);
+      if(!on && i !== -1) passport.splice(i, 1);
+      writeJson(PASS_KEY, passport);
+      paintPassport();
+    };
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      var btn = t && t.closest ? t.closest('[data-collect]') : null;
+      if(!btn) return;
+      var id = btn.getAttribute('data-collect');
+      if(allIds.indexOf(id) === -1) return;
+      setCard(id, !hasCard(id));
+    });
+
+    var nums = ['①','②','③','④','⑤'];
+    var letters = ['a','b','c','d'];
+
+    var lineHtml = function(l, blankable){
+      var ko = String(l.ko);
+      if(blankable && ko.indexOf('____') !== -1) ko = ko.replace('____', '<span class="ds-blank" id="dsBlank">____</span>');
+      return '<li class="ds-line"><span class="ds-dash" aria-hidden="true">—</span><div class="ds-line-body">' +
+        '<p class="ds-ko" lang="ko">' + ko + '</p>' +
+        '<p class="ds-rom">' + l.rom + '</p>' +
+        '<p class="ds-en">' + l.en + '</p></div></li>';
+    };
+    var sceneHtml = function(b, blankable){
+      var h = '<div class="ds-scene' + (blankable ? ' ds-scene--quiz' : '') + '">';
+      if(b.lead) h += '<p class="ds-lead">' + b.lead + '</p>';
+      h += '<ol class="ds-lines">' + b.lines.map(function(l){ return lineHtml(l, blankable); }).join('') + '</ol></div>';
+      return h;
+    };
+    var quizHtml = function(b){
+      var opts = b.choices.map(function(c, i){
+        return '<button class="ds-opt" type="button" data-i="' + i + '"><span class="num">' + nums[i] + '</span><span lang="ko">' + c + '</span></button>';
+      }).join('');
+      return '<section class="ds-quiz" data-answer="' + b.answer + '">' +
+        sceneHtml({ lines:b.lines }, true) +
+        '<p class="ds-quiz-hint">Listen (or read aloud) and choose the word that fills the blank.</p>' +
+        '<div class="ds-quiz-opts" role="group" aria-label="Choose the missing word">' + opts + '</div>' +
+        '<p class="ds-quiz-fb" aria-live="polite" hidden></p>' +
+        '</section>';
+    };
+    var reviewHtml = function(b){
+      var qs = b.questions.map(function(q, qi){
+        var opts = q.opts.map(function(o, oi){
+          return '<button class="ds-ropt" type="button" data-i="' + oi + '"><span class="num">' + letters[oi] + '</span><span>' + o + '</span></button>';
+        }).join('');
+        return '<li class="ds-rq" data-q="' + qi + '" data-answer="' + q.answer + '">' +
+          '<p class="ds-rq-q"><span class="ds-rq-no">Q' + (qi + 1) + '</span>' + q.q + '</p>' +
+          '<div class="ds-rq-opts" role="group" aria-label="Question ' + (qi + 1) + ' options">' + opts + '</div>' +
+          '<p class="ds-rq-fb" aria-live="polite" hidden></p></li>';
+      }).join('');
+      var chips = b.cards.map(function(id){
+        var m = cardMeta[id] || { kr:id, day:'mon' };
+        return '<li><button class="ds-wc" type="button" data-goto-day="' + m.day + '" data-card-id="' + id + '">' +
+          '<span class="ds-wc-box" aria-hidden="true"></span>' +
+          '<span class="ds-wc-kr" lang="ko">' + m.kr + '</span>' +
+          '<span class="ds-wc-state">Open</span></button></li>';
+      }).join('');
+      return '<section class="ds-review">' +
+        '<p class="ds-review-lead">' + b.lead + '</p>' +
+        '<div class="ds-review-top"><p class="ds-review-score">Answered <b id="dsrDone">0 / ' + b.questions.length + '</b><span>·</span>Correct <b id="dsrRight">0</b></p></div>' +
+        '<ol class="ds-rq-list">' + qs + '</ol>' +
+        '<p class="ds-review-note" id="dsrNote" hidden>' + b.note + '</p>' +
+        '<div class="ds-weekcards">' +
+          '<h3>Your week in cards</h3>' +
+          '<p class="ds-weekcards-sub">Six cards from Monday to Saturday — each one is collected into your passport as you go.</p>' +
+          '<ul class="ds-wc-list">' + chips + '</ul>' +
+          '<p class="ds-weekcards-count" id="dsWeekCount">0 / 6 collected this week</p>' +
+        '</div>' +
+        '<div class="ds-outro"><p>' + b.outro + '</p><p><em>' + b.closing + '</em></p></div>' +
+        '</section>';
+    };
+    var renderBlock = function(b){
+      if(b.type === 'scene') return sceneHtml(b, false);
+      if(b.type === 'para') return '<p class="ds-para">' + b.html + '</p>';
+      if(b.type === 'misses'){
+        var hid = b.reveal ? ' hidden data-reveal="' + b.reveal + '"' : '';
+        return '<section class="ds-miss"' + hid + '><h3>What the subtitle misses</h3><p>' + b.html + '</p></section>';
+      }
+      if(b.type === 'try') return '<section class="ds-try"><h3>Try it</h3><p>' + b.html + '</p></section>';
+      if(b.type === 'keys'){
+        return '<section class="ds-keys"><h3>' + b.heading + '</h3><ul>' + b.items.map(function(it){
+          return '<li><span class="ds-key-kr" lang="ko">' + it.kr + '</span><span class="ds-key-en">' + it.en + '</span></li>';
+        }).join('') + '</ul></section>';
+      }
+      if(b.type === 'link') return '<p class="ds-go"><a class="arrow-link" href="' + b.href + '">' + b.label + ' <i aria-hidden="true">→</i></a></p>';
+      if(b.type === 'answer'){
+        var hid2 = b.reveal ? ' hidden data-reveal="' + b.reveal + '"' : '';
+        return '<p class="ds-answer"' + hid2 + '>' + b.html + '</p>';
+      }
+      if(b.type === 'quiz') return quizHtml(b);
+      if(b.type === 'review') return reviewHtml(b);
+      return '';
+    };
+    var cardHtml = function(b){
+      var on = hasCard(b.id);
+      return '<section class="ds-card" aria-label="Word card">' +
+        '<div class="ds-card-top"><span class="ds-card-tag">Word card</span><span class="ds-card-no">' + b.no + '</span></div>' +
+        '<p class="ds-card-kr" lang="ko">' + b.kr + '</p>' +
+        '<p class="ds-card-en">' + b.en + '</p>' +
+        '<button class="collect collect--card" type="button" data-collect="' + b.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="collect-box" aria-hidden="true"></span><span class="collect-label">' + (on ? 'Collected!' : 'Collect Word Card ✓') + '</span></button>' +
+        '</section>';
+    };
+
+    var todayKey = seoulDayKey();
+    if(!dayByKey[todayKey]) todayKey = days[0].key;
+
+    var updateReviewScore = function(){
+      var rqs = Array.prototype.slice.call(stage.querySelectorAll('.ds-rq'));
+      if(!rqs.length) return;
+      var done = rqs.filter(function(q){ return q.classList.contains('is-done'); }).length;
+      var right = rqs.filter(function(q){ return q.classList.contains('is-ok'); }).length;
+      var de = document.getElementById('dsrDone'), re = document.getElementById('dsrRight'), note = document.getElementById('dsrNote');
+      if(de) de.textContent = done + ' / ' + rqs.length;
+      if(re) re.textContent = String(right);
+      if(note) note.hidden = (done < rqs.length);
+    };
+
+    var renderDay = function(key){
+      var d = dayByKey[key] || days[0];
+      Array.prototype.forEach.call(dayBar.querySelectorAll('.ds-day'), function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-day') === d.key ? 'true' : 'false');
+      });
+      var isToday = d.key === todayKey;
+      if(statusEl) statusEl.innerHTML = 'Week ' + data.week + ' · <b>' + d.name + '</b> — ' +
+        (isToday ? 'today in Seoul' : 'preview · today is ' + dayByKey[todayKey].name);
+      var h = '<article class="ds" data-day="' + d.key + '">';
+      h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + d.kind + '</span>' +
+        '<span class="ds-weektag">Week ' + data.week + (isToday ? ' · Today' : '') + '</span></div>' +
+        '<h2 class="ds-title">' + d.title + '</h2>';
+      if(d.head){
+        h += '<div class="ds-word">';
+        if(d.head.kr){
+          h += '<span class="ds-word-l">' + d.head.label + '</span>' +
+            '<p class="ds-word-main"><span class="ds-word-kr" lang="ko">' + d.head.kr + '</span><span class="ds-word-rom">' + d.head.rom + '</span></p>' +
+            '<p class="ds-word-note">' + d.head.note + '</p>';
+        }else{
+          h += '<span class="ds-word-l">' + d.head.label + '</span>' +
+            '<p class="ds-word-main"><span class="ds-word-en">' + d.head.text + '</span></p>';
+        }
+        h += '</div>';
+      }
+      if(d.lead) h += '<p class="ds-lead-intro">' + d.lead + '</p>';
+      h += '</header>';
+      var mainHtml = '', asideHtml = '';
+      (d.blocks || []).forEach(function(b){
+        if(b.type === 'card') asideHtml += cardHtml(b);
+        else mainHtml += renderBlock(b);
+      });
+      h += '<div class="ds-grid' + (asideHtml ? '' : ' ds-grid--single') + '"><div class="ds-main">' + mainHtml + '</div>' +
+        (asideHtml ? '<aside class="ds-aside">' + asideHtml + '</aside>' : '') + '</div></article>';
+      stage.innerHTML = h;
+      paintPassport();
+    };
+
+    dayBar.innerHTML = days.map(function(d){
+      var today = d.key === todayKey;
+      return '<button class="ds-day' + (today ? ' is-today' : '') + '" type="button" data-day="' + d.key + '" aria-pressed="false"' +
+        (today ? ' aria-current="date" title="Today in Seoul"' : '') + '>' +
+        '<span class="ds-day-n">' + d.label + '</span><span class="ds-day-k">' + d.short + '</span></button>';
+    }).join('');
+
+    dayBar.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.ds-day') : null;
+      if(!b) return;
+      renderDay(b.getAttribute('data-day'));
+    });
+
+    stage.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var opt = t.closest('.ds-opt');
+      if(opt && stage.contains(opt)){
+        var quiz = opt.closest('.ds-quiz');
+        if(!quiz || quiz.classList.contains('is-solved')) return;
+        var ans = parseInt(quiz.getAttribute('data-answer'), 10);
+        var oi = parseInt(opt.getAttribute('data-i'), 10);
+        var fb = quiz.querySelector('.ds-quiz-fb');
+        var blank = quiz.querySelector('#dsBlank');
+        var word = (opt.querySelector('span[lang="ko"]') || opt).textContent;
+        if(oi === ans){
+          quiz.classList.add('is-solved');
+          Array.prototype.forEach.call(quiz.querySelectorAll('.ds-opt'), function(b){
+            b.disabled = true;
+            if(parseInt(b.getAttribute('data-i'), 10) === ans) b.classList.add('is-correct');
+          });
+          if(blank){ blank.textContent = word; blank.classList.add('is-filled'); }
+          if(fb){ fb.hidden = false; fb.className = 'ds-quiz-fb is-good'; fb.textContent = 'Correct — ' + word + '. "He told us to come."'; }
+          Array.prototype.forEach.call(stage.querySelectorAll('[data-reveal="fri"]'), function(el){ el.hidden = false; });
+        }else{
+          opt.classList.add('is-wrong'); opt.disabled = true;
+          if(fb){ fb.hidden = false; fb.className = 'ds-quiz-fb is-bad'; fb.textContent = 'Not quite — read the line again: 부장님이 ____ 하셨잖아. Try another.'; }
+        }
+        return;
+      }
+      var ropt = t.closest('.ds-ropt');
+      if(ropt && stage.contains(ropt)){
+        var rq = ropt.closest('.ds-rq');
+        if(!rq || rq.classList.contains('is-done')) return;
+        rq.classList.add('is-done');
+        var rans = parseInt(rq.getAttribute('data-answer'), 10);
+        var ri = parseInt(ropt.getAttribute('data-i'), 10);
+        var ok = ri === rans;
+        rq.classList.toggle('is-ok', ok);
+        var allOpts = Array.prototype.slice.call(rq.querySelectorAll('.ds-ropt'));
+        allOpts.forEach(function(b){
+          b.disabled = true;
+          if(parseInt(b.getAttribute('data-i'), 10) === rans) b.classList.add('is-correct');
+        });
+        if(!ok) ropt.classList.add('is-wrong');
+        var rfb = rq.querySelector('.ds-rq-fb');
+        if(rfb){
+          var rightTxt = allOpts[rans].querySelector('span:last-child').textContent;
+          rfb.hidden = false;
+          rfb.className = 'ds-rq-fb ' + (ok ? 'is-good' : 'is-bad');
+          rfb.textContent = (ok ? 'Correct — ' : 'Not quite — the answer is ') + letters[rans] + ') ' + rightTxt;
+        }
+        updateReviewScore();
+        return;
+      }
+      var chip = t.closest('.ds-wc[data-goto-day]');
+      if(chip && stage.contains(chip)){
+        var gk = chip.getAttribute('data-goto-day');
+        if(dayByKey[gk]){
+          renderDay(gk);
+          try{ stage.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){}
+        }
+        return;
+      }
+    });
+
+    renderDay(todayKey);
+  })();
 
   /* ---------- newsletter ---------- */
   var nl = document.getElementById('nl');

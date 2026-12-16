@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Learn Korean for Intermediate Learners — Nuance, Tone &amp; Real Scenes | The Korea 101</title>
-<meta name="description" content="Beyond textbook Korean: fifteen nuanced words from 50 Korean Words, four real scenes from Korea 101, and five situation quizzes on the answers a subtitle would get wrong. For intermediate learners, TOPIK 3 and up.">
+<title>Korean beyond subtitles — Daily Scene &amp; K-Nuance | The Korea 101</title>
+<meta name="description" content="Korean beyond subtitles: no 'hello' or 'apple.' Just the nuance, timing, and unspoken rules subtitles leave out — a three-minute Daily Scene, K-Nuance 50, scene vocabulary and a nuance quiz for intermediate learners.">
 <link rel="canonical" href="https://thekorea101.com/learn/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Korea 101">
-<meta property="og:title" content="Beyond textbook Korean — The Korea 101">
-<meta property="og:description" content="Nuances, tone, and real scenes from Korea 101. Fifteen words a subtitle flattens, four places you will actually stand, five moments where the polite answer is the wrong one.">
+<meta property="og:title" content="Korean beyond subtitles — The Korea 101">
+<meta property="og:description" content="No 'hello' or 'apple.' Just the nuance, timing, and unspoken rules subtitles leave out — three minutes a day for intermediate learners.">
 <meta property="og:image" content="https://thekorea101.com/hero-01.jpg">
 <meta property="og:url" content="https://thekorea101.com/learn/">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,25 +70,42 @@
       <div class="lab-head">
         <div>
           <p class="lab-eyebrow">Learn Korean <span>중급 · 뉘앙스와 장면</span></p>
-          <h1 class="lab-title" id="labTitle">Beyond textbook Korean</h1>
+          <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
+          <p class="lab-decl">No 'hello' or 'apple.' Just the nuance, timing, and unspoken rules subtitles leave out — three minutes a day for intermediate learners.</p>
         </div>
-        <p class="lab-sub"><b>Nuances, tone, and real scenes from Korea 101.</b> Fifteen words a subtitle would flatten, four places you will actually stand, and five moments where the polite answer is the wrong one. Written for intermediate learners — TOPIK 3 and up.</p>
+        <div class="lab-badges" aria-label="Your progress">
+          <p class="lab-badge" id="streakBadge"><span class="lb-ico" aria-hidden="true">🔥</span><span class="lb-txt"><b>Streak:</b> <span id="streakCount">1 day</span></span></p>
+          <p class="lab-badge" id="passportBadge"><span class="lb-ico" aria-hidden="true">🪪</span><span class="lb-txt"><b>Passport:</b> <span id="passportCount">0 / 21 collected</span></span></p>
+          <p class="lab-badges-note">Kept in this browser — no account needed.</p>
+        </div>
       </div>
 
       <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
-        <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="true" data-lab="nu50">
-          <span class="n">01</span><span class="t">K-Nuance 50</span><span class="k">자막이 못 옮긴 열다섯 단어</span>
+        <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily">
+          <span class="n">01</span><span class="t">Daily Scene</span><span class="k">매일 바뀌는 오늘의 3분 장면</span>
+        </button>
+        <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50">
+          <span class="n">02</span><span class="t">K-Nuance 50</span><span class="k">자막이 못 옮긴 열다섯 단어</span>
         </button>
         <button class="lab-tab" role="tab" id="labtab-scenes" aria-controls="labpanel-scenes" aria-selected="false" data-lab="scenes">
-          <span class="n">02</span><span class="t">Scene Vocabulary</span><span class="k">장면으로 배우는 단어장</span>
+          <span class="n">03</span><span class="t">Scene Vocabulary</span><span class="k">장면으로 배우는 단어장</span>
         </button>
         <button class="lab-tab" role="tab" id="labtab-quiz" aria-controls="labpanel-quiz" aria-selected="false" data-lab="quiz">
-          <span class="n">03</span><span class="t">Nuance Quiz</span><span class="k">상황 판단 다섯 문제</span>
+          <span class="n">04</span><span class="t">Nuance Quiz</span><span class="k">상황 판단 다섯 문제</span>
         </button>
       </div>
 
-      <!-- 01 · K-NUANCE 50 -->
-      <div class="lab-panel" id="labpanel-nu50" role="tabpanel" aria-labelledby="labtab-nu50">
+      <!-- 01 · DAILY SCENE — Week 1 -->
+      <div class="lab-panel" id="labpanel-daily" role="tabpanel" aria-labelledby="labtab-daily">
+        <div class="ds-bar">
+          <div class="ds-days" id="dsDays" role="group" aria-label="Daily Scene — Week 1, choose a day"></div>
+          <p class="ds-status" id="dsStatus" aria-live="polite">Week 1</p>
+        </div>
+        <div class="ds-stage" id="dsStage" aria-live="polite"></div>
+      </div>
+
+      <!-- 02 · K-NUANCE 50 -->
+      <div class="lab-panel" id="labpanel-nu50" role="tabpanel" aria-labelledby="labtab-nu50" hidden>
         <p class="lab-lead">Three words from each of the five chapters of <b>50 Korean Words</b> — the ones whose English translation is a lie of omission. Pick a chapter, or take all fifteen. Every card carries a native line and audio.</p>
 
         <div class="nfilter">
@@ -106,7 +123,7 @@
         <ul class="ncards" id="ncards">
 
           <!-- Ch 1 · Flutter and Romance -->
-          <li class="ncard" data-ch="romance">
+          <li class="ncard" data-ch="romance" data-ncard="n01">
             <div class="nc-top"><span class="nc-ch">Ch. 01 · Romance</span><span class="nc-no">01</span></div>
             <p class="nc-word" lang="ko">설렘</p>
             <p class="nc-rom">seollem</p>
@@ -114,10 +131,10 @@
             <p class="nc-ex" lang="ko">문자만 봐도 설레요.</p>
             <p class="nc-en">“Even a text sets my heart fluttering.”</p>
             <p class="nc-tip"><b>Watch out</b>English “excited” is too loud for it. Say 설렜어 about your own heart; do not say it to someone’s face as “you excite me.”</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="설렘" aria-label="Listen to 설렘 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="설렘" aria-label="Listen to 설렘 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n01" aria-pressed="false" aria-label="Collect word card n01"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="romance">
+          <li class="ncard" data-ch="romance" data-ncard="n02">
             <div class="nc-top"><span class="nc-ch">Ch. 01 · Romance</span><span class="nc-no">02</span></div>
             <p class="nc-word" lang="ko">썸 타다</p>
             <p class="nc-rom">sseom tada</p>
@@ -125,10 +142,10 @@
             <p class="nc-ex" lang="ko">요즘 썸 타는 사람 있어요?</p>
             <p class="nc-en">“Are you seeing someone — in that in-between way?”</p>
             <p class="nc-tip"><b>Watch out</b>썸 is not yet a relationship. Asking <span lang="ko">우리 무슨 사이야?</span> too early usually ends the 썸 instead of naming it.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="썸 타다" aria-label="Listen to 썸 타다"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="썸 타다" aria-label="Listen to 썸 타다"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n02" aria-pressed="false" aria-label="Collect word card n02"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="romance">
+          <li class="ncard" data-ch="romance" data-ncard="n03">
             <div class="nc-top"><span class="nc-ch">Ch. 01 · Romance</span><span class="nc-no">03</span></div>
             <p class="nc-word" lang="ko">밀당</p>
             <p class="nc-rom">mildang</p>
@@ -136,11 +153,11 @@
             <p class="nc-ex" lang="ko">밀당하지 말고 솔직하게 말해요.</p>
             <p class="nc-en">“Stop playing push-and-pull and just say it.”</p>
             <p class="nc-tip"><b>When to use</b>Name the game, don’t recommend it. Said of your own behaviour in a serious relationship, 밀당하다 sounds like calculating.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="밀당" aria-label="Listen to 밀당 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="밀당" aria-label="Listen to 밀당 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n03" aria-pressed="false" aria-label="Collect word card n03"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
           <!-- Ch 2 · Family Words -->
-          <li class="ncard" data-ch="family">
+          <li class="ncard" data-ch="family" data-ncard="n04">
             <div class="nc-top"><span class="nc-ch">Ch. 02 · Family Words</span><span class="nc-no">04</span></div>
             <p class="nc-word" lang="ko">오빠</p>
             <p class="nc-rom">oppa</p>
@@ -148,10 +165,10 @@
             <p class="nc-ex" lang="ko">오빠, 이거 좀 봐 줘.</p>
             <p class="nc-en">“Hey — look at this for me.”</p>
             <p class="nc-tip"><b>Watch out</b>A man never calls a woman 오빠; he says 누나. The reverse direction is a different word, and a different relationship.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="오빠" aria-label="Listen to 오빠 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="오빠" aria-label="Listen to 오빠 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n04" aria-pressed="false" aria-label="Collect word card n04"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="family">
+          <li class="ncard" data-ch="family" data-ncard="n05">
             <div class="nc-top"><span class="nc-ch">Ch. 02 · Family Words</span><span class="nc-no">05</span></div>
             <p class="nc-word" lang="ko">이모</p>
             <p class="nc-rom">imo</p>
@@ -159,10 +176,10 @@
             <p class="nc-ex" lang="ko">이모, 여기 하나 더 주세요.</p>
             <p class="nc-en">“Auntie, one more of these, please.”</p>
             <p class="nc-tip"><b>When to use</b>이모 is warmer than 아주머니 and safer than 사모님. It means “we are almost family,” and it is earned by returning, not by age.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="이모" aria-label="Listen to 이모 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="이모" aria-label="Listen to 이모 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n05" aria-pressed="false" aria-label="Collect word card n05"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="family">
+          <li class="ncard" data-ch="family" data-ncard="n06">
             <div class="nc-top"><span class="nc-ch">Ch. 02 · Family Words</span><span class="nc-no">06</span></div>
             <p class="nc-word" lang="ko">우리</p>
             <p class="nc-rom">uri</p>
@@ -170,11 +187,11 @@
             <p class="nc-ex" lang="ko">우리 집에 놀러 올래요?</p>
             <p class="nc-en">“Want to come over to my place?”</p>
             <p class="nc-tip"><b>Watch out</b><span lang="ko">나의 엄마</span> sounds like a translated document. Family, home, school, team and country all take 우리; 내 is for what only you own.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="우리" aria-label="Listen to 우리 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="우리" aria-label="Listen to 우리 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n06" aria-pressed="false" aria-label="Collect word card n06"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
           <!-- Ch 3 · Reading the Room -->
-          <li class="ncard" data-ch="room">
+          <li class="ncard" data-ch="room" data-ncard="n07">
             <div class="nc-top"><span class="nc-ch">Ch. 03 · Reading the Room</span><span class="nc-no">07</span></div>
             <p class="nc-word" lang="ko">눈치</p>
             <p class="nc-rom">nunchi</p>
@@ -182,10 +199,10 @@
             <p class="nc-ex" lang="ko">눈치가 빨라서 바로 알아챘어요.</p>
             <p class="nc-en">“She read the room fast and caught on.”</p>
             <p class="nc-tip"><b>When to use</b><span lang="ko">눈치가 빠르다</span> quick to catch on · <span lang="ko">눈치 없다</span> oblivious · <span lang="ko">눈치 보다</span> to watch someone’s mood, usually with a little fear.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="눈치" aria-label="Listen to 눈치"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="눈치" aria-label="Listen to 눈치"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n07" aria-pressed="false" aria-label="Collect word card n07"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="room">
+          <li class="ncard" data-ch="room" data-ncard="n08">
             <div class="nc-top"><span class="nc-ch">Ch. 03 · Reading the Room</span><span class="nc-no">08</span></div>
             <p class="nc-word" lang="ko">정</p>
             <p class="nc-rom">jeong</p>
@@ -193,10 +210,10 @@
             <p class="nc-ex" lang="ko">여기 오면 정이 들어요.</p>
             <p class="nc-en">“Coming here, you grow attached to the place.”</p>
             <p class="nc-tip"><b>Watch out</b>Never translate it as “love.” <span lang="ko">정 들다</span> to grow attached · <span lang="ko">미운 정</span> affection that grew through friction.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="정" aria-label="Listen to 정"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="정" aria-label="Listen to 정"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n08" aria-pressed="false" aria-label="Collect word card n08"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="room">
+          <li class="ncard" data-ch="room" data-ncard="n09">
             <div class="nc-top"><span class="nc-ch">Ch. 03 · Reading the Room</span><span class="nc-no">09</span></div>
             <p class="nc-word" lang="ko">서운하다</p>
             <p class="nc-rom">seounhada</p>
@@ -204,11 +221,11 @@
             <p class="nc-ex" lang="ko">연락이 없어서 좀 서운했어요.</p>
             <p class="nc-en">“I was a little hurt that you didn’t get in touch.”</p>
             <p class="nc-tip"><b>Watch out</b>It needs a relationship. You can be 서운한 at a friend; you cannot be 서운한 at a company policy — that is 화나다.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="서운하다" aria-label="Listen to 서운하다 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="서운하다" aria-label="Listen to 서운하다 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n09" aria-pressed="false" aria-label="Collect word card n09"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
           <!-- Ch 4 · Senior & Junior -->
-          <li class="ncard" data-ch="senior">
+          <li class="ncard" data-ch="senior" data-ncard="n10">
             <div class="nc-top"><span class="nc-ch">Ch. 04 · Senior &amp; Junior</span><span class="nc-no">10</span></div>
             <p class="nc-word" lang="ko">선배</p>
             <p class="nc-rom">seonbae</p>
@@ -216,10 +233,10 @@
             <p class="nc-ex" lang="ko">선배, 이거 어떻게 해요?</p>
             <p class="nc-en">“Sunbae, how do I do this?”</p>
             <p class="nc-tip"><b>When to use</b>Say 선배 instead of their name once you are close. The reverse, 후배, is used about juniors far more than to their faces.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="선배" aria-label="Listen to 선배 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="선배" aria-label="Listen to 선배 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n10" aria-pressed="false" aria-label="Collect word card n10"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="senior">
+          <li class="ncard" data-ch="senior" data-ncard="n11">
             <div class="nc-top"><span class="nc-ch">Ch. 04 · Senior &amp; Junior</span><span class="nc-no">11</span></div>
             <p class="nc-word" lang="ko">갑질</p>
             <p class="nc-rom">gapjil</p>
@@ -227,10 +244,10 @@
             <p class="nc-ex" lang="ko">그런 갑질은 신고할 수 있어요.</p>
             <p class="nc-en">“That kind of abuse of power can be reported.”</p>
             <p class="nc-tip"><b>Watch out</b>A heavy word. Keep it for reporting and public talk — saying 갑질 to the person’s face in a meeting ends the meeting.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="갑질" aria-label="Listen to 갑질 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="갑질" aria-label="Listen to 갑질 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n11" aria-pressed="false" aria-label="Collect word card n11"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="senior">
+          <li class="ncard" data-ch="senior" data-ncard="n12">
             <div class="nc-top"><span class="nc-ch">Ch. 04 · Senior &amp; Junior</span><span class="nc-no">12</span></div>
             <p class="nc-word nc-word--sm" lang="ko">수고하셨습니다</p>
             <p class="nc-rom">sugohaesseumnida</p>
@@ -238,11 +255,11 @@
             <p class="nc-ex" lang="ko">오늘 수고하셨습니다.</p>
             <p class="nc-en">“Good work today.”</p>
             <p class="nc-tip"><b>Watch out</b>To a director or an elder, switch to <span lang="ko">고생하셨습니다</span>. 수고했어요 said upward can land like a pat on the head.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="수고하셨습니다" aria-label="Listen to 수고하셨습니다 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="수고하셨습니다" aria-label="Listen to 수고하셨습니다 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n12" aria-pressed="false" aria-label="Collect word card n12"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
           <!-- Ch 5 · Big Reactions -->
-          <li class="ncard" data-ch="big">
+          <li class="ncard" data-ch="big" data-ncard="n13">
             <div class="nc-top"><span class="nc-ch">Ch. 05 · Big Reactions</span><span class="nc-no">13</span></div>
             <p class="nc-word" lang="ko">대박</p>
             <p class="nc-rom">daebak</p>
@@ -250,10 +267,10 @@
             <p class="nc-ex" lang="ko">이거 진짜 대박이다.</p>
             <p class="nc-en">“This is seriously amazing.”</p>
             <p class="nc-tip"><b>When to use</b>대박! alone as a reaction. <span lang="ko">대박 나다</span> means to hit it big. Around elders it can sound like teenage slang — swap in <span lang="ko">정말요?</span></p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="대박" aria-label="Listen to 대박"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="대박" aria-label="Listen to 대박"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n13" aria-pressed="false" aria-label="Collect word card n13"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="big">
+          <li class="ncard" data-ch="big" data-ncard="n14">
             <div class="nc-top"><span class="nc-ch">Ch. 05 · Big Reactions</span><span class="nc-no">14</span></div>
             <p class="nc-word nc-word--sm" lang="ko">어쩔 수 없다</p>
             <p class="nc-rom">eojjeol su eopda</p>
@@ -261,10 +278,10 @@
             <p class="nc-ex" lang="ko">이제 와서 어쩔 수 없어요.</p>
             <p class="nc-en">“There’s nothing to be done about it now.”</p>
             <p class="nc-tip"><b>Watch out</b>Not for things you could change. <span lang="ko">어쩔 수 없지</span> ends an argument — use it only when it is true, or it sounds like giving up on the person.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="어쩔 수 없다" aria-label="Listen to 어쩔 수 없다 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="어쩔 수 없다" aria-label="Listen to 어쩔 수 없다 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n14" aria-pressed="false" aria-label="Collect word card n14"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
-          <li class="ncard" data-ch="big">
+          <li class="ncard" data-ch="big" data-ncard="n15">
             <div class="nc-top"><span class="nc-ch">Ch. 05 · Big Reactions</span><span class="nc-no">15</span></div>
             <p class="nc-word" lang="ko">정성</p>
             <p class="nc-rom">jeongseong</p>
@@ -272,7 +289,7 @@
             <p class="nc-ex" lang="ko">정성껏 준비했어요.</p>
             <p class="nc-en">“I prepared it with care.”</p>
             <p class="nc-tip"><b>When to use</b><span lang="ko">정성껏</span> honours the effort even when the result is humble. It is a compliment to give to others, rarely one to claim for yourself.</p>
-            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="정성" aria-label="Listen to 정성 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button></div>
+            <div class="nc-audio"><button class="listen listen--sm nlbtn" data-say="정성" aria-label="Listen to 정성 and an example line"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button><button class="collect collect--sm" type="button" data-collect="n15" aria-pressed="false" aria-label="Collect word card n15"><span class="collect-box" aria-hidden="true"></span><span class="collect-label">Collect</span></button></div>
           </li>
 
         </ul>
@@ -288,7 +305,7 @@
         </div>
       </div>
 
-      <!-- 02 · SCENE VOCABULARY -->
+      <!-- 03 · SCENE VOCABULARY -->
       <div class="lab-panel" id="labpanel-scenes" role="tabpanel" aria-labelledby="labtab-scenes" hidden>
         <p class="lab-lead">Four places from the Korea 101 archive, with the words you would need standing in them. Every line here is spoken by the same native voice; every scene links to the piece it came from.</p>
 
@@ -449,9 +466,9 @@
         </div>
       </div>
 
-      <!-- 03 · NUANCE QUIZ -->
+      <!-- 04 · NUANCE QUIZ -->
       <div class="lab-panel" id="labpanel-quiz" role="tabpanel" aria-labelledby="labtab-quiz" hidden>
-        <p class="lab-lead">Five situations from the scenes above. Choose the answer a native speaker would give, then read why — the honest one, not the textbook one. No timer, no score kept once you leave the page.</p>
+        <p class="lab-lead">Five situations from the scenes above. Choose the answer a native speaker would give, then read why — the honest one, not the textbook one. No timer. Answer all five and your score card appears, ready to share.</p>
 
         <div class="nq-top">
           <p class="nq-score">Answered <b id="nqDone">0 / 5</b><span>·</span>Correct <b id="nqRight">0</b></p>
@@ -536,6 +553,19 @@
           </div>
 
         </div>
+
+        <div class="nq-result" id="nqResult" hidden>
+          <div class="nq-result-copy">
+            <span class="nqr-tag">Your result</span>
+            <p class="nqr-score" id="nqrScore">You scored 0 / 5</p>
+            <p class="nqr-line" id="nqrLine"></p>
+          </div>
+          <div class="nqr-actions">
+            <button class="btn-solid" id="nqShare" type="button">Share Score</button>
+            <a class="btn-line" id="nqShareX" href="https://x.com/intent/tweet" target="_blank" rel="noopener">Share on X <span aria-hidden="true">↗</span></a>
+            <span class="nqr-fb" id="nqShareFb" aria-live="polite"></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -579,5 +609,6 @@
   </div>
 </footer>
 
+<script type="application/json" id="dailySceneData">{"week":1,"days":[{"key":"mon","label":"Mon","name":"Monday","kind":"Drama Nuance","short":"Drama","title":"\"Did you eat?\" is not about food","head":{"label":"Today's word","kr":"밥 먹었어?","rom":"bap meogeosseo?","note":"literally, \"Did you eat?\""},"blocks":[{"type":"scene","lines":[{"ko":"밥 먹었어?","rom":"Bap meogeosseo?","en":"\"Did you eat?\""},{"ko":"아직. 회의가 길어졌어.","rom":"Ajik. Hoeuiga gireojyeosseo.","en":"\"Not yet. The meeting ran long.\""},{"ko":"그럼 나와. 국밥 먹으러 가자.","rom":"Geureom nawa. Gukbap meogeureo gaja.","en":"\"Then come out. Let's get gukbap.\""},{"ko":"너 때문에 산다, 진짜.","rom":"Neo ttaemune sanda, jinjja.","en":"\"You keep me alive, seriously.\""}]},{"type":"misses","html":"\"Did you eat?\" looks like a question about food. In Korean, it is often a way of saying <em>I was thinking of you</em> or <em>Are you taking care of yourself?</em> Older people especially use it the way English speakers use \"How are you?\" — except warmer, because it comes with an offer attached. Notice the scene: the question is not answered and dropped. It turns into a meal. That is the point. In Korea, care is frequently served hot, in a bowl."},{"type":"try","html":"Say 밥 먹었어? to a close friend in 반말, and 밥 드셨어요? (bap deusyeosseoyo?) to someone older. Same care, different distance."},{"type":"card","id":"d-mon","no":"01 / 06","kr":"밥 먹었어?","en":"care, served as a question."}]},{"key":"tue","label":"Tue","name":"Tuesday","kind":"Real Life","short":"Real Life","title":"At the convenience store counter","head":{"label":"Today's phrase","kr":"봉투 필요하세요?","rom":"bongtu piryohaseyo?","note":"\"Do you need a bag?\""},"blocks":[{"type":"scene","lines":[{"ko":"봉투 필요하세요?","rom":"Bongtu piryohaseyo?","en":"\"Do you need a bag?\""},{"ko":"아니요, 괜찮아요. 여기 넣을게요.","rom":"Aniyo, gwaenchanayo. Yeogi neoeulgeyo.","en":"\"No, I'm fine. I'll put it in here.\""},{"ko":"데워 드릴까요?","rom":"Dewo deurilkkayo?","en":"\"Shall I heat it up for you?\""},{"ko":"네, 부탁드려요.","rom":"Ne, butakdeuryeoyo.","en":"\"Yes, please.\""}]},{"type":"misses","html":"Two things happen at every Korean convenience store counter, and intermediate learners miss both because they are fast and formulaic. First, bags cost extra, so 봉투 필요하세요? is a real question, not small talk. Second, 데워 드릴까요? — \"shall I heat it for you?\" — is offered for lunch boxes and kimbap. The 드릴까요 form is humble: the clerk lowers themselves to raise you. You do not need to produce it. You only need to catch it and answer 네 or 아니요 괜찮아요 before the moment passes."},{"type":"try","html":"Next time, answer before the clerk finishes: 아니요, 괜찮아요. Speed is fluency here."},{"type":"card","id":"d-tue","no":"02 / 06","kr":"데워 드릴까요?","en":"the sound of being looked after."}]},{"key":"wed","label":"Wed","name":"Wednesday","kind":"The Switch","short":"Switch","title":"Same sentence, two relationships","head":{"label":"Today's sentence","text":"\"Can you send me that file?\""},"blocks":[{"type":"scene","lead":"To a close coworker, same age, after work:","lines":[{"ko":"그 파일 좀 보내줘.","rom":"Geu pail jom bonaejwo.","en":"\"Send me that file, would you?\""},{"ko":"응, 지금 보낼게.","rom":"Eung, jigeum bonaelge.","en":"\"Yeah, sending it now.\""}]},{"type":"scene","lead":"To your team leader, the next morning:","lines":[{"ko":"팀장님, 그 파일 좀 보내 주시겠어요?","rom":"Timjangnim, geu pail jom bonae jusigesseoyo?","en":"\"Team leader, could you send me that file?\""},{"ko":"네, 바로 보내 드릴게요.","rom":"Ne, baro bonae deurilgeyo.","en":"\"Yes, I'll send it right away.\""}]},{"type":"misses","html":"English subtitles show one request twice. Korean shows two different relationships. 보내줘 is 반말 — warm between equals, rude upward. 보내 주시겠어요? adds the honorific 시 and a softening question form. Even the answers switch: 응 versus 네, 보낼게 versus 보내 드릴게요. Intermediate Korean is not mostly vocabulary. It is choosing the right version of the same sentence, fast, without thinking. That choice is the language."},{"type":"try","html":"Take one sentence you use daily and write both versions. If you can only write one, that is your next study target."},{"type":"card","id":"d-wed","no":"03 / 06","kr":"보내 주시겠어요?","en":"the same request, wearing a suit."}]},{"key":"thu","label":"Thu","name":"Thursday","kind":"요즘 말","short":"요즘 말","title":"오히려 좋아","head":{"label":"Today's expression","kr":"오히려 좋아","rom":"ohiryeo joa","note":"\"Actually, even better.\""},"blocks":[{"type":"scene","lines":[{"ko":"비 온대. 등산 취소해야겠다.","rom":"Bi ondae. Deungsan chwisohaeyagetda.","en":"\"They say it'll rain. We should cancel the hike.\""},{"ko":"오히려 좋아. 집에서 영화 보자.","rom":"Ohiryeo joa. Jibeseo yeonghwa boja.","en":"\"Actually, even better. Let's watch a movie at home.\""},{"ko":"너는 맨날 오히려 좋대.","rom":"Neoneun maennal ohiryeo jodae.","en":"\"You always say 'even better.'\""},{"ko":"인생이 원래 그런 거야.","rom":"Insaengi wollae geureon geoya.","en":"\"That's just how life is.\""}]},{"type":"misses","html":"오히려 means \"rather / on the contrary,\" a word you probably learned from textbooks in stiff sentences. In daily speech it has become a small philosophy: the plan broke, and the break is a gift. 오히려 좋아 is said with a shrug and a smile. It is optimism without effort — very Korean in the way it accepts the situation first and finds the good inside it, instead of fighting the rain."},{"type":"try","html":"Next time a plan falls through, say 오히려 좋아 before you complain. Watch the other person's face change."},{"type":"card","id":"d-thu","no":"04 / 06","kr":"오히려 좋아","en":"a shrug that turns into a smile."}]},{"key":"fri","label":"Fri","name":"Friday","kind":"Listening Quiz","short":"Quiz","title":"Catch the missing word","lead":"Listen (or read aloud) and fill the blank. Answer at the bottom — no peeking.","blocks":[{"type":"quiz","lines":[{"ko":"오늘 회식 갈 거야?","rom":"Oneul hoesik gal geoya?","en":"\"Are you going to the team dinner tonight?\""},{"ko":"가야지. 부장님이 ____ 하셨잖아.","rom":"Gayaji. Bujangnimi ____ hasyeotjana.","en":"\"I have to. The department head ____, you know.\""},{"ko":"그럼 먼저 가 있어. 나도 곧 갈게.","rom":"Geureom meonjeo ga isseo. Nado got galge.","en":"\"Then go ahead first. I'll come soon too.\""},{"ko":"늦지 마. 눈치 보여.","rom":"Neutji ma. Nunchi boyeo.","en":"\"Don't be late. It'll look bad.\""}],"choices":["오라고","가지 말라고","전화하라고"],"answer":0},{"type":"misses","reveal":"fri","html":"Two intermediate traps hide here. 가야지 is not \"I will go\" — it is \"I have to go, obviously,\" obligation with resignation inside. And 눈치 보여 means \"it will be noticed / it will look bad to the room.\" 눈치 is not only reading others; it is also being read by them. If you caught both, your Korean is already past the textbook."},{"type":"answer","reveal":"fri","html":"<b>Answer</b> ① 오라고 — \"He told us to come.\""},{"type":"card","id":"d-fri","no":"05 / 06","kr":"눈치 보여","en":"the room is watching, kindly or not."}]},{"key":"sat","label":"Sat","name":"Saturday","kind":"Story","short":"Story","title":"The Wrong Exit (3-minute read)","blocks":[{"type":"para","html":"Emma, 28, from Chicago, came up the wrong exit at Seoul Station with a suitcase, a dead phone, and the particular panic of a person who can read Korean signs but cannot make them agree with each other. 출구 1, 출구 14 — the numbers were clear. Her hotel was not."},{"type":"para","html":"An older woman with a shopping bag stopped. Not \"Can I help you?\" — she simply looked at the suitcase, then at Emma's face, and asked:"},{"type":"scene","lines":[{"ko":"어디 가요?","rom":"Eodi gayo?","en":"\"Where are you going?\""},{"ko":"호텔이요. 이 주소예요.","rom":"Hoteriyo. I jusoyeyo.","en":"\"My hotel. This is the address.\""},{"ko":"반대쪽이에요. 같이 가요.","rom":"Bandaejjogieyo. Gachi gayo.","en":"\"It's the other side. Let's go together.\""},{"ko":"정말요? 감사합니다.","rom":"Jeongmaryo? Gamsahamnida.","en":"\"Really? Thank you.\""}]},{"type":"para","html":"The woman did not point. She walked. Across the concourse, down, along, up — ten minutes of walking beside a stranger, at the stranger's pace, with the suitcase wheels rattling between them like a small shared problem. At the right exit she pointed once, nodded, and was gone into the crowd before Emma finished her second 감사합니다."},{"type":"para","html":"In Chicago, help is usually information: directions, a map, a pin. Here, help was company. 같이 가요 — \"let's go together\" — is one of the most Korean sentences there is. It does not solve your problem from a distance. It walks inside the problem with you."},{"type":"keys","heading":"Key expressions","items":[{"kr":"어디 가요?","en":"Where are you going?"},{"kr":"반대쪽이에요","en":"It's on the other side."},{"kr":"같이 가요","en":"Let's go together."},{"kr":"정말요?","en":"Really?"}]},{"type":"link","href":"/stories/seoul-station/","label":"Read the full story — Lost in Seoul, Found in Korean, Episode 1"},{"type":"card","id":"d-sat","no":"06 / 06","kr":"같이 가요","en":"help that walks beside you."}]},{"key":"sun","label":"Sun","name":"Sunday","kind":"Weekly Review","short":"Review","title":"Weekly Review Quiz","blocks":[{"type":"review","lead":"Five questions from this week.","questions":[{"q":"A grandmother asks 밥 먹었어? What is she most likely doing?","opts":["Checking your diet","Showing she cares","Inviting herself to dinner"],"answer":1},{"q":"The clerk asks 데워 드릴까요? You want it heated. You say:","opts":["아니요, 괜찮아요","네, 부탁드려요","봉투 주세요"],"answer":1},{"q":"Which is safe to say to your team leader?","opts":["파일 보내줘","파일 좀 보내 주시겠어요?","응, 보낼게"],"answer":1},{"q":"The picnic is rained out and your friend grins: 오히려 좋아. She means:","opts":["\"What a disaster\"","\"Actually, even better\"","\"Let's go anyway\""],"answer":1},{"q":"늦지 마. 눈치 보여 means:","opts":["\"Don't be late, the room will notice\"","\"Don't be late, I can't see\"","\"Don't be late, I'm hungry\""],"answer":0}],"note":"Answers: 1-b, 2-b, 3-b, 4-b, 5-a. (Yes, four b's. Next week we shuffle better.)","cards":["d-mon","d-tue","d-wed","d-thu","d-fri","d-sat"],"outro":"Next week: 설렘 (the feeling before love has a name), market Korean with a grandmother who will not let you leave hungry, and the 반말 trap that ends friendships in dramas.","closing":"Come back tomorrow. Monday's scene is already waiting."}]}]}</script>
 </body>
 </html>
