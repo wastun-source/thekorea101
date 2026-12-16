@@ -272,7 +272,8 @@
     '사우나는 몇 층이에요?': 'phrase-sauna-myeot-cheung-ieyo.mp3',
     '눈치 보지 마세요.': 'phrase-nunchi-boji-maseyo.mp3',
     '테스트해 봐도 돼요?': 'phrase-teseuteu-bwado-dwaeyo.mp3',
-    /* Stories No. 02 — 이발소 거울 속의 뒤통수, 2026-12-17, ko-kr-storyteller-9 */
+    /* Stories No. 02 — 이발소 거울 속의 뒤통수, 2026-12-17, ko-kr-storyteller-9
+       (그냥 넣어. re-recorded in ko-kr-assistant-5 on 2026-12-17 for clearer delivery) */
     '그냥 넣어.': 'story02-geunyang-neoheo.mp3',
     '왔는가.': 'story02-wanneunga.mp3',
     '뒤통수': 'story02-dwitongsu.mp3',
