@@ -414,6 +414,38 @@
     });
   }
 
+  /* deep link — /learn/?tab=scenes#scene-02 opens 03 Scene Vocabulary on that scene */
+  function labDeepLink(){
+    var params = null;
+    try{ params = new URLSearchParams(window.location.search || ''); }catch(e){ params = null; }
+    var want = params ? (params.get('tab') || '').toLowerCase() : '';
+    var tabAlias = { daily:'daily', scene:'scenes', scenes:'scenes', vocabulary:'scenes', 'scene-vocabulary':'scenes',
+                     nuance:'nu50', 'k-nuance':'nu50', 'k-nuance-50':'nu50', nu50:'nu50', quiz:'quiz' };
+    var hash = (window.location.hash || '').replace(/^#/, '');
+    var target = hash ? document.getElementById(hash) : null;
+    var panel = target && target.closest ? target.closest('.lab-panel') : null;
+    var lab = tabAlias[want] || '';
+    if(!lab && panel){
+      var owner = labTabs.filter(function(t){ return t.getAttribute('aria-controls') === panel.id; })[0];
+      if(owner) lab = owner.getAttribute('data-lab');
+    }
+    if(!lab) return;
+    var tab = labTabs.filter(function(t){ return t.getAttribute('data-lab') === lab; })[0];
+    if(tab) selectLabTab(tab);
+    if(target){
+      window.setTimeout(function(){
+        if(!target.getBoundingClientRect) return;
+        try{ target.scrollIntoView({ behavior:'smooth', block:'center' }); }
+        catch(e){ target.scrollIntoView(); }
+        target.classList.remove('is-target'); void target.offsetWidth; target.classList.add('is-target');
+      }, 90);
+    }
+  }
+  if(labTabs.length){
+    labDeepLink();
+    window.addEventListener('hashchange', labDeepLink);
+  }
+
   /* word cards — 3D flip */
   Array.prototype.forEach.call(document.querySelectorAll('.wcard'), function(card){
     var front = card.querySelector('.wface.front');
@@ -698,26 +730,25 @@
     nqPaint();
   }
 
-  /* ---------- Daily Scene · streak · passport (Week 1) ---------- */
+  /* ---------- Daily Scene · scene list, detail, streak, passport (Week 1) ---------- */
   (function(){
     var dataEl = document.getElementById('dailySceneData');
     var stage = document.getElementById('dsStage');
-    var dayBar = document.getElementById('dsDays');
-    var statusEl = document.getElementById('dsStatus');
     var passEl = document.getElementById('passportCount');
     var streakEl = document.getElementById('streakCount');
-    if(!dataEl || !stage || !dayBar) return;
+    if(!dataEl || !stage) return;
     var data = null;
     try{ data = JSON.parse(dataEl.textContent || '{}'); }catch(e){ data = null; }
     if(!data || !data.days || !data.days.length) return;
     var days = data.days;
-    var dayByKey = {}, cardMeta = {}, cardOrder = [];
+    var dayByKey = {}, cardMeta = {}, cardOrder = [], dayCard = {};
     days.forEach(function(d){
       dayByKey[d.key] = d;
       (d.blocks || []).forEach(function(b){
         if(b.type === 'card'){
           cardMeta[b.id] = { kr:b.kr, en:b.en, day:d.key, dayName:d.name };
           cardOrder.push(b.id);
+          dayCard[d.key] = b;
         }
       });
     });
@@ -746,13 +777,6 @@
       var d = new Date();
       return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
     };
-    var seoulDayKey = function(){
-      var short = '';
-      try{ short = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', weekday:'short' }).format(new Date()); }
-      catch(e){ short = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()]; }
-      var map = { Sun:'sun', Mon:'mon', Tue:'tue', Wed:'wed', Thu:'thu', Fri:'fri', Sat:'sat' };
-      return map[short] || 'mon';
-    };
     var shiftDate = function(str, delta){
       var p = String(str).split('-');
       var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
@@ -772,6 +796,18 @@
     writeJson(STREAK_KEY, { last: todayStr, count: streak });
     if(streakEl) streakEl.textContent = streak + (streak === 1 ? ' day' : ' days');
 
+    var kindLabel = function(d){ return d.kind === 'Weekly Review' ? 'Review' : d.kind; };
+    var keyKrOf = function(d){
+      if(d.head && d.head.kr) return d.head.kr;
+      var c = dayCard[d.key];
+      return c ? c.kr : '';
+    };
+    var goHtml = function(on){
+      return on
+        ? '<span class="ds-row-go is-own"><b aria-hidden="true">✓</b> Collected</span>'
+        : '<span class="ds-row-go">Read <i aria-hidden="true">→</i></span>';
+    };
+
     var paintPassport = function(){
       if(passEl) passEl.textContent = passport.length + ' / ' + TOTAL + ' collected';
       Array.prototype.forEach.call(document.querySelectorAll('[data-collect]'), function(btn){
@@ -781,6 +817,15 @@
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         var lab = btn.querySelector('.collect-label');
         if(lab) lab.textContent = on ? (small ? 'Collected ✓' : 'Collected!') : (small ? 'Collect' : 'Collect Word Card ✓');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.ds-row[data-day]'), function(row){
+        var d = dayByKey[row.getAttribute('data-day')];
+        var c = d ? dayCard[d.key] : null;
+        var on = c ? hasCard(c.id) : false;
+        var go = row.querySelector('.ds-row-go');
+        if(!go) return;
+        if(on) go.classList.add('is-own'); else go.classList.remove('is-own');
+        go.innerHTML = on ? '<b aria-hidden="true">✓</b> Collected' : 'Read <i aria-hidden="true">→</i>';
       });
       var chips = Array.prototype.slice.call(document.querySelectorAll('.ds-wc[data-goto-day]'));
       var wn = 0;
@@ -904,9 +949,6 @@
         '</section>';
     };
 
-    var todayKey = seoulDayKey();
-    if(!dayByKey[todayKey]) todayKey = days[0].key;
-
     var updateReviewScore = function(){
       var rqs = Array.prototype.slice.call(stage.querySelectorAll('.ds-rq'));
       if(!rqs.length) return;
@@ -918,17 +960,53 @@
       if(note) note.hidden = (done < rqs.length);
     };
 
-    var renderDay = function(key){
+    var scrollToStage = function(){
+      try{ stage.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){}
+    };
+
+    /* list view — the default: 01–07 editorial rows */
+    var renderList = function(doScroll){
+      var rows = days.map(function(d, i){
+        var c = dayCard[d.key];
+        var on = c ? hasCard(c.id) : false;
+        var kr = keyKrOf(d);
+        if(kr && kr === d.title) kr = '';
+        return '<li class="ds-row-li"><button class="ds-row" type="button" data-day="' + d.key + '">' +
+          '<span class="ds-row-no">' + pad2(i + 1) + '</span>' +
+          '<span class="ds-row-kind">' + kindLabel(d) + '</span>' +
+          '<span class="ds-row-main">' +
+            '<span class="ds-row-title">' + d.title + '</span>' +
+            (kr ? '<span class="ds-row-kr" lang="ko">' + kr + '</span>' : '') +
+          '</span>' + goHtml(on) + '</button></li>';
+      }).join('');
+      stage.setAttribute('data-view', 'list');
+      stage.innerHTML = '<div class="ds-list">' +
+        '<div class="ds-list-head">' +
+          '<p class="ds-list-eyebrow">Week ' + data.week + ' · ' + days.length + ' scenes</p>' +
+          '<p class="ds-list-lead">One scene a day, three minutes each — the line, what the subtitle misses, one card for your passport. Open any scene below.</p>' +
+        '</div>' +
+        '<ol class="ds-rows">' + rows + '</ol>' +
+        '<p class="ds-list-foot">Word cards you collect stay in this browser. No account needed.</p>' +
+        '</div>';
+      if(doScroll) scrollToStage();
+    };
+
+    /* detail view — one scene, with back and Prev / Next */
+    var currentKey = null;
+    var renderDetail = function(key, doScroll){
       var d = dayByKey[key] || days[0];
-      Array.prototype.forEach.call(dayBar.querySelectorAll('.ds-day'), function(b){
-        b.setAttribute('aria-pressed', b.getAttribute('data-day') === d.key ? 'true' : 'false');
-      });
-      var isToday = d.key === todayKey;
-      if(statusEl) statusEl.innerHTML = 'Week ' + data.week + ' · <b>' + d.name + '</b> — ' +
-        (isToday ? 'today in Seoul' : 'preview · today is ' + dayByKey[todayKey].name);
-      var h = '<article class="ds" data-day="' + d.key + '">';
-      h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + d.kind + '</span>' +
-        '<span class="ds-weektag">Week ' + data.week + (isToday ? ' · Today' : '') + '</span></div>' +
+      var i = days.indexOf(d);
+      currentKey = d.key;
+      var h = '<div class="ds-nav">' +
+        '<button class="ds-back" type="button" data-ds-act="back">← All Scenes (' + days.length + ')</button>' +
+        '<div class="ds-pager">' +
+          '<button class="ds-step" type="button" data-ds-act="prev"' + (i === 0 ? ' disabled' : '') + ' aria-label="Previous scene">← Prev</button>' +
+          '<span class="ds-pager-n"><b>' + pad2(i + 1) + ' / ' + pad2(days.length) + '</b><span class="ds-pager-kind"> · ' + kindLabel(d) + '</span></span>' +
+          '<button class="ds-step" type="button" data-ds-act="next"' + (i === days.length - 1 ? ' disabled' : '') + ' aria-label="Next scene">Next →</button>' +
+        '</div></div>';
+      h += '<article class="ds" data-day="' + d.key + '">';
+      h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + kindLabel(d) + '</span>' +
+        '<span class="ds-weektag">Week ' + data.week + '</span></div>' +
         '<h2 class="ds-title">' + d.title + '</h2>';
       if(d.head){
         h += '<div class="ds-word">';
@@ -951,26 +1029,31 @@
       });
       h += '<div class="ds-grid' + (asideHtml ? '' : ' ds-grid--single') + '"><div class="ds-main">' + mainHtml + '</div>' +
         (asideHtml ? '<aside class="ds-aside">' + asideHtml + '</aside>' : '') + '</div></article>';
+      stage.setAttribute('data-view', 'detail');
       stage.innerHTML = h;
       paintPassport();
+      if(doScroll) scrollToStage();
     };
-
-    dayBar.innerHTML = days.map(function(d){
-      var today = d.key === todayKey;
-      return '<button class="ds-day' + (today ? ' is-today' : '') + '" type="button" data-day="' + d.key + '" aria-pressed="false"' +
-        (today ? ' aria-current="date" title="Today in Seoul"' : '') + '>' +
-        '<span class="ds-day-n">' + d.label + '</span><span class="ds-day-k">' + d.short + '</span></button>';
-    }).join('');
-
-    dayBar.addEventListener('click', function(e){
-      var b = e.target && e.target.closest ? e.target.closest('.ds-day') : null;
-      if(!b) return;
-      renderDay(b.getAttribute('data-day'));
-    });
 
     stage.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
+      var row = t.closest('.ds-row');
+      if(row && stage.contains(row)){
+        renderDetail(row.getAttribute('data-day'), true);
+        return;
+      }
+      var act = t.closest('[data-ds-act]');
+      if(act && stage.contains(act)){
+        var a = act.getAttribute('data-ds-act');
+        if(a === 'back'){ renderList(true); return; }
+        if(a === 'prev' || a === 'next'){
+          var at = days.indexOf(dayByKey[currentKey]);
+          var n = at + (a === 'next' ? 1 : -1);
+          if(n >= 0 && n < days.length) renderDetail(days[n].key, false);
+          return;
+        }
+      }
       var opt = t.closest('.ds-opt');
       if(opt && stage.contains(opt)){
         var quiz = opt.closest('.ds-quiz');
@@ -1023,15 +1106,12 @@
       var chip = t.closest('.ds-wc[data-goto-day]');
       if(chip && stage.contains(chip)){
         var gk = chip.getAttribute('data-goto-day');
-        if(dayByKey[gk]){
-          renderDay(gk);
-          try{ stage.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){}
-        }
+        if(dayByKey[gk]) renderDetail(gk, true);
         return;
       }
     });
 
-    renderDay(todayKey);
+    renderList(false);
   })();
 
   /* ---------- newsletter ---------- */

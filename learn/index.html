@@ -82,7 +82,7 @@
 
       <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
         <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily">
-          <span class="n">01</span><span class="t">Daily Scene</span><span class="k">매일 바뀌는 오늘의 3분 장면</span>
+          <span class="n">01</span><span class="t">Daily Scene</span><span class="k">일곱 장면 · 하루 3분</span>
         </button>
         <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50">
           <span class="n">02</span><span class="t">K-Nuance 50</span><span class="k">자막이 못 옮긴 열다섯 단어</span>
@@ -95,13 +95,10 @@
         </button>
       </div>
 
-      <!-- 01 · DAILY SCENE — Week 1 -->
+      <!-- 01 · DAILY SCENE — Week 1 · scene list 01–07 -->
       <div class="lab-panel" id="labpanel-daily" role="tabpanel" aria-labelledby="labtab-daily">
-        <div class="ds-bar">
-          <div class="ds-days" id="dsDays" role="group" aria-label="Daily Scene — Week 1, choose a day"></div>
-          <p class="ds-status" id="dsStatus" aria-live="polite">Week 1</p>
-        </div>
-        <div class="ds-stage" id="dsStage" aria-live="polite"></div>
+        <div class="ds-stage" id="dsStage"></div>
+        <noscript><p class="ds-noscript">The seven scenes need JavaScript. Every scene is also in the archive under <a href="/stories/">Stories</a> and <a href="/guides/">101 Guides</a>.</p></noscript>
       </div>
 
       <!-- 02 · K-NUANCE 50 -->
@@ -311,7 +308,7 @@
 
         <div class="sv-grid">
 
-          <article class="sv">
+          <article class="sv" id="scene-01">
             <div class="sv-top"><span class="sv-no">Scene 01</span><span>Convenience store · 07:40</span></div>
             <h3>Convenience Store Morning <span lang="ko">편의점, 아침 일곱 시 마흔 분</span></h3>
             <p class="sv-lead">One triangle kimbap, one coffee, and a clerk who has done this ten thousand times. This is the first Korean most visitors say out loud.</p>
@@ -353,7 +350,7 @@
             <p class="sv-go"><a class="arrow-link" href="/guides/triangle-kimbap/">Read the guide <i aria-hidden="true">→</i></a></p>
           </article>
 
-          <article class="sv">
+          <article class="sv" id="scene-02">
             <div class="sv-top"><span class="sv-no">Scene 02</span><span>Seoul Station · 21:40</span></div>
             <h3>Seoul Station at Night <span lang="ko">서울역, 밤 아홉 시 마흔 분</span></h3>
             <p class="sv-lead">Emma, a phone at four percent, a suitcase — and a woman with green onions who turned her around at the wrong exit and then gave her a tangerine.</p>
@@ -395,7 +392,7 @@
             <p class="sv-go"><a class="arrow-link" href="/stories/seoul-station/">Read the story <i aria-hidden="true">→</i></a></p>
           </article>
 
-          <article class="sv">
+          <article class="sv" id="scene-03">
             <div class="sv-top"><span class="sv-no">Scene 03</span><span>Craft workshop · afternoon</span></div>
             <h3>Craft &amp; Museum <span lang="ko">화각장, 오후의 작업실</span></h3>
             <p class="sv-lead">A craftsman bends a strip of ox horn around a wooden frame until the pattern closes. None of these words are on a menu; they are the ones on the label in the case.</p>
@@ -429,7 +426,7 @@
             <p class="sv-go"><a class="arrow-link" href="/guides/hwagakjang/">Read the guide <i aria-hidden="true">→</i></a></p>
           </article>
 
-          <article class="sv">
+          <article class="sv" id="scene-04">
             <div class="sv-top"><span class="sv-no">Scene 04</span><span>Any kitchen · any night</span></div>
             <h3>Understanding Jeong <span lang="ko">정, 그리고 덤</span></h3>
             <p class="sv-lead">The essay that opened 101 Guides. Three expressions that only make sense after you have been fed by someone you barely know — and handed one extra thing you did not pay for.</p>
