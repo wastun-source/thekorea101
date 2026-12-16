@@ -271,7 +271,13 @@
     /* 101 Guides Nos. 04, 08, 09 — remaining native clips, 2026-12-16 */
     '사우나는 몇 층이에요?': 'phrase-sauna-myeot-cheung-ieyo.mp3',
     '눈치 보지 마세요.': 'phrase-nunchi-boji-maseyo.mp3',
-    '테스트해 봐도 돼요?': 'phrase-teseuteu-bwado-dwaeyo.mp3'
+    '테스트해 봐도 돼요?': 'phrase-teseuteu-bwado-dwaeyo.mp3',
+    /* Stories No. 02 — 이발소 거울 속의 뒤통수, 2026-12-17, ko-kr-storyteller-9 */
+    '그냥 넣어.': 'story02-geunyang-neoheo.mp3',
+    '왔는가.': 'story02-wanneunga.mp3',
+    '뒤통수': 'story02-dwitongsu.mp3',
+    '제 일 하느라 바쁘지.': 'story02-je-il-haneura.mp3',
+    '외투가 얇네.': 'story02-oetuga-yalne.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 

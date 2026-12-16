@@ -1377,3 +1377,23 @@ section[id]{scroll-margin-top:92px}
   .ds-word-en{font-size:20px}
   .ds-wc-list{grid-template-columns:1fr}
 }
+
+/* ---------- Story No. 02 · still plate (portrait illustration, no video) — 2026-12-17 ---------- */
+.hero-plate{display:grid;justify-items:center;margin:0}
+.hero-plate .plate{position:relative;width:min(100%,640px);padding:15px 15px 0;background:#fff;border:1px solid var(--rule);box-shadow:0 30px 80px rgba(22,22,22,.08)}
+.hero-plate .plate img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 46%;background:var(--paper-2)}
+.hero-plate .plate-note{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0;padding:12px 1px 13px;border-top:1px solid var(--rule);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-plate .fig-cap{width:min(100%,640px);padding-top:16px}
+.g-phrases--cheong::before{background:radial-gradient(58% 74% at 84% 4%,rgba(35,61,91,.06),rgba(35,61,91,0) 72%)}
+.g-phrases--cheong .g-ph-eyebrow::before{background:var(--cheong)}
+.g-ph-list--quad{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){
+  .g-ph-list--quad{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hero-plate .plate{padding:10px 10px 0}
+  .hero-plate .plate-note{font-size:8px;letter-spacing:.14em}
+}
+@media (min-width:721px){
+  .hero-title--long{font-size:clamp(44px,6.1vw,86px);max-width:24ch}
+}
