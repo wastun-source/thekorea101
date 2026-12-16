@@ -203,7 +203,19 @@
     '수고하셨습니다': 'n-sugohaesseumnida.mp3',
     '어쩔 수 없다': 'n-eojjeol-su-eopda.mp3',
     '정성': 'n-jeongseong.mp3',
-    '괜찮아요, 이거 드세요.': 'phrase-gwaenchanayo-igeo-deuseyo.mp3'
+    '괜찮아요, 이거 드세요.': 'phrase-gwaenchanayo-igeo-deuseyo.mp3',
+    /* 101 Guides № 03–09 — 2026-12-16, ko-kr-storyteller-9 */
+    '아이스 아메리카노 한 잔 주세요.': 'phrase-americano-han-jan.mp3',
+    '얼음 적게 주세요.': 'phrase-eoreum-jeokge.mp3',
+    '수건 두 장 주세요.': 'phrase-sugeon-du-jang.mp3',
+    '썸 타는 사람 있어요?': 'phrase-sseom-saram.mp3',
+    '우리 무슨 사이야?': 'phrase-museun-sai.mp3',
+    '갈아타야 돼요?': 'phrase-garataya.mp3',
+    '여기 앉으세요.': 'phrase-yeogi-anjeuseyo.mp3',
+    '이거 무슨 반찬이에요?': 'phrase-museun-banchan.mp3',
+    '눈치가 빨라요.': 'phrase-nunchi-ppalla.mp3',
+    '이거 요즘 인기 많아요?': 'phrase-in-gi-manayo.mp3',
+    '반찬 더 주세요.': 'word-banchan.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
