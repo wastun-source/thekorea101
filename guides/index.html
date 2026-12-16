@@ -19,6 +19,124 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<style id="guides-fresh">
+/* ===== 101 Guides · Today’s Pick + newest-first grid + category list (2026-12-16) ===== */
+#ggridView[hidden],#glistView[hidden],#gcatNav[hidden]{display:none}
+#gcards .card.is-overflow{display:none}
+#gfTop{scroll-margin-top:96px}
+
+/* Today’s Pick */
+.tp{margin-bottom:64px}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:15px;margin-bottom:22px}
+.tp-label{display:flex;align-items:center;flex-wrap:wrap;gap:4px 11px;margin:0;font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.24em;text-transform:uppercase;line-height:1.3;color:var(--ink)}
+.tp-label::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--jeok)}
+.tp-label span{font-family:var(--serif-kr);font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:none;color:var(--muted)}
+.tp-again{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 7px;border:1px solid var(--rule-2);background:#fff;cursor:pointer;font-family:inherit;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;color:var(--ink-2);transition:border-color .3s,color .3s}
+.tp-again:hover{border-color:var(--jeok);color:var(--jeok)}
+.tp-again b{display:inline-block;font-weight:400;font-size:13px;line-height:1;color:var(--jeok);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tp-again:hover b{transform:rotate(180deg)}
+.tp-card{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);border:1px solid var(--rule);background:#fff;transition:opacity .18s ease,transform .18s ease}
+.tp-card.is-swapping{opacity:.15;transform:translateY(5px)}
+.tp-media{position:relative;display:block;overflow:hidden;min-height:450px;background:var(--paper-2);text-decoration:none}
+.tp-media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;filter:saturate(.95);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.tp-media:hover img,.tp-media:focus-visible img{transform:scale(1.035);filter:saturate(1)}
+.tp-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:36px 18px 14px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;color:#fff;background:linear-gradient(to top,rgba(14,13,12,.68) 0%,rgba(14,13,12,.34) 54%,rgba(14,13,12,0) 100%)}
+.tp-cap span{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.tp-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:44px 52px 42px 48px}
+.tp-cat{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;line-height:1.4;color:var(--ink-2)}
+.tp-cat .no{color:var(--jeok)}
+.tp-cat .dot{flex:0 0 auto;width:3px;height:3px;border-radius:50%;background:var(--rule-2)}
+.tp-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.15vw,44px);line-height:1.06;letter-spacing:-.016em;margin:15px 0 0;max-width:19ch;text-wrap:balance}
+.tp-title a{color:var(--ink);text-decoration:none}
+.tp-title a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--jeok)}
+.tp-deck{margin:16px 0 0;font-size:14.5px;line-height:1.8;color:var(--muted);max-width:46ch;text-wrap:pretty}
+.tp-kline{align-self:stretch;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.tp-kline .kp{min-width:0}
+.tp-kline .k-h{display:block;font-family:var(--serif-kr);font-size:clamp(22px,2vw,27px);line-height:1.3;letter-spacing:.01em;color:var(--ink)}
+.tp-kline .k-ro{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.04em;color:var(--muted);margin-left:12px;white-space:nowrap}
+.tp-kline .k-m{display:block;font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:3px}
+.tp-kline .lk{padding:10px 14px 9px}
+.tp-go{align-self:flex-start;display:inline-flex;align-items:center;gap:11px;margin-top:24px;padding:14px 22px 13px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;text-decoration:none;transition:background .3s}
+.tp-go i{font-style:normal;color:var(--hwang-lt);transition:transform .3s}
+.tp-go:hover{background:var(--jeok)}
+.tp-go:hover i{transform:translateX(4px)}
+.tp-live{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* status flags on the cover */
+.icover .ic-flag{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;padding:6px 9px 5px;line-height:1;font-family:var(--sans);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase}
+.icover .ic-flag--new{background:var(--jeok);color:#fff}
+.icover .ic-flag--pub{background:rgba(255,255,255,.94);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule-2)}
+
+/* explore all guides by category */
+.gcats{margin-top:58px;border-top:1px solid var(--ink);padding-top:20px}
+.gcats-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;margin-bottom:18px}
+.gcats-title{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.1vw,28px);line-height:1.1;letter-spacing:-.006em;margin:0}
+.gcats-note{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.gcats-btns{display:flex;flex-wrap:wrap;gap:10px}
+.gcat{display:inline-flex;align-items:baseline;gap:7px;padding:12px 16px 11px;border:1px solid var(--rule-2);background:#fff;cursor:pointer;font-family:inherit;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;line-height:1.3;color:var(--ink-2);transition:border-color .3s,color .3s}
+.gcat .n{font-size:9px;letter-spacing:.06em;color:#B4B1A9;font-variant-numeric:tabular-nums;transition:color .3s}
+.gcat b{font-weight:400;color:var(--jeok);transition:transform .3s}
+.gcat:hover{border-color:var(--ink);color:var(--ink)}
+.gcat:hover .n{color:var(--jeok)}
+.gcat:hover b{transform:translateX(3px)}
+
+/* category list view */
+.glist-view{border-top:1px solid var(--ink);animation:glistIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes glistIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.glist{list-style:none;margin:0;padding:0}
+.grow{border-bottom:1px solid var(--rule)}
+.grow-hit{display:grid;grid-template-columns:126px minmax(0,1fr) minmax(180px,236px) 98px 74px;grid-template-areas:"meta title kr time go";align-items:center;gap:10px 24px;padding:21px 8px 20px 2px;text-decoration:none;color:inherit;transition:background .3s}
+a.grow-hit:hover{background:linear-gradient(to right,rgba(184,67,54,.06),rgba(184,67,54,0) 78%)}
+.grow-meta{grid-area:meta;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.grow-no{font-family:var(--serif);font-size:15px;line-height:1.1;letter-spacing:.07em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.grow-flag{display:inline-flex;padding:4px 7px 3px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+.grow-flag--new{background:var(--jeok);color:#fff}
+.grow-flag--published{box-shadow:inset 0 0 0 1px var(--rule-2);color:var(--muted)}
+.grow-flag--planned{box-shadow:inset 0 0 0 1px var(--rule);color:#A8A59D}
+.grow-title{grid-area:title;font-family:var(--serif);font-weight:500;font-size:clamp(19px,1.75vw,24px);line-height:1.24;letter-spacing:-.002em;color:var(--ink);text-wrap:pretty}
+a.grow-hit:hover .grow-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(184,67,54,.5)}
+.grow-kr{grid-area:kr;min-width:0}
+.grow-kr .kr{font-family:var(--serif-kr);font-size:16px;line-height:1.4;color:var(--ink)}
+.grow-kr .rom{font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin-left:8px;white-space:nowrap}
+.grow-kr .mean{display:block;font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:2px}
+.grow-time{grid-area:time;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.grow-go{grid-area:go;justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--jeok);white-space:nowrap}
+.grow-go i{font-style:normal;transition:transform .3s}
+a.grow-hit:hover .grow-go i{transform:translateX(4px)}
+.grow-go--soon{color:#A8A59D}
+.grow--planned .grow-title{color:var(--ink-2)}
+
+@media (max-width:1080px){
+  .grow-hit{grid-template-columns:104px minmax(0,1fr) 92px 70px;grid-template-areas:"meta title time go" "meta kr time go";gap:6px 18px}
+  .tp-body{padding:36px 38px 34px 36px}
+  .tp-title{max-width:22ch}
+}
+@media (max-width:980px){
+  .tp-card{grid-template-columns:1fr}
+  .tp-media{min-height:0;aspect-ratio:16/10}
+  .tp-body{padding:30px 30px 32px}
+  .tp-title{max-width:24ch}
+}
+@media (max-width:760px){
+  .tp{margin-bottom:46px}
+  .tp-head{padding-top:13px;margin-bottom:16px}
+  .tp-media{aspect-ratio:4/3}
+  .tp-body{padding:24px 22px 26px}
+  .tp-title{font-size:clamp(28px,7.6vw,36px);max-width:none}
+  .tp-deck{font-size:13.5px;margin-top:14px}
+  .tp-kline{margin-top:18px;padding-top:14px}
+  .tp-go{margin-top:20px;padding:13px 18px 12px}
+  .gcats{margin-top:44px;padding-top:18px}
+  .gcats-btns{gap:8px}
+  .gcat{padding:11px 13px 10px;font-size:9.5px;letter-spacing:.13em}
+}
+@media (max-width:640px){
+  .grow-hit{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"meta time go" "title title title" "kr kr kr";gap:9px 10px;padding:18px 2px 17px}
+  .grow-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 8px}
+  .grow-title{font-size:21px}
+  .grow-time{align-self:center}
+  .grow-go{align-self:center}
+}</style>
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -72,12 +190,41 @@
 
   <section class="list-body" aria-label="Guide archive">
     <div class="wrap">
+
+      <!-- TODAY'S PICK · one published essay featured per visit (JS rotates it); the static HTML is the newest essay, for no-JS and SEO -->
+      <section class="tp" id="todaysPick" aria-labelledby="tpLabel">
+        <div class="tp-head">
+          <h2 class="tp-label" id="tpLabel">Today’s Pick <span lang="ko">오늘의 픽</span></h2>
+          <button class="tp-again" id="tpShuffle" type="button" aria-controls="tpCard">Another pick <b aria-hidden="true">↻</b></button>
+        </div>
+        <article class="tp-card" id="tpCard">
+          <a class="tp-media" id="tpMedia" href="/guides/hwagakjang/" tabindex="-1">
+            <img id="tpImg" src="/assets/guide-hwagakjang.jpg" alt="A visitor in a pale trench coat looks along a hwagak cabinet whose door panels are painted with dragons, phoenixes, deer and peonies on translucent ox horn, the panels divided by thin white lines of bone." width="912" height="960" loading="eager">
+            <span class="tp-cap"><span id="tpNo">No. 11</span><span id="tpMeta">K-Art · 6 min</span></span>
+          </a>
+          <div class="tp-body">
+            <p class="tp-cat"><span class="no" id="tpCatNo">No. 11</span><span class="dot" aria-hidden="true"></span><span id="tpCat">K-Art · Essay</span></p>
+            <h3 class="tp-title"><a id="tpTitle" href="/guides/hwagakjang/">Hwagakjang: Painting on Translucent Ox Horn</a></h3>
+            <p class="tp-deck" id="tpDeck">Ox horn shaved to 0.4 mm, painted on the back, glued face-down to wood. The colour sits under the surface — which is why a two-hundred-year-old box still looks lit from inside.</p>
+            <div class="tp-kline">
+              <span class="kp">
+                <span class="k-h" lang="ko"><span id="tpKr">화각</span><span class="k-ro" id="tpRom">hwagak</span></span>
+                <span class="k-m" id="tpMean">ox horn, painted from behind</span>
+              </span>
+              <button class="lk tp-listen" id="tpListen" type="button" data-say="화각" aria-pressed="false" aria-label="Listen: 화각, hwagak"><span class="ic" aria-hidden="true"></span>Listen</button>
+            </div>
+            <a class="tp-go" id="tpGo" href="/guides/hwagakjang/"><span id="tpGoLabel">Read this guide</span> <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+        <p class="tp-live" id="tpLive" aria-live="polite"></p>
+      </section>
+
       <div class="section-head">
         <h2>The guides <span class="sub">101</span></h2>
-        <span class="archive">Eleven essays in the series</span>
+        <span class="archive">Latest first · Eleven essays in the series</span>
       </div>
 
-      <div class="gfhead">
+      <div class="gfhead" id="gfTop">
         <div class="gfilters" role="group" aria-label="Filter guides by category">
         <button class="gf" type="button" data-filter="all" aria-pressed="true">All<span class="n">11</span></button>
         <button class="gf" type="button" data-filter="food" aria-pressed="false">Food<span class="n">2</span></button>
@@ -86,34 +233,39 @@
         <button class="gf" type="button" data-filter="essentials" aria-pressed="false">Essentials<span class="n">2</span></button>
         <button class="gf" type="button" data-filter="k-art" aria-pressed="false">K-Art<span class="n">1</span></button>
         </div>
-        <p class="gf-status" id="gfStatus" role="status" aria-live="polite">11 guides</p>
+        <p class="gf-status" id="gstatus" role="status" aria-live="polite">Latest 10 of 11 guides</p>
       </div>
 
-      <div class="cards" id="gcards">
+      <div class="ggrid-view" id="ggridView">
+        <div class="cards" id="gcards">
 
-        <article class="card card--essay" data-cat="culture">
+        <!-- Newest first: card order = publication order. Published cards (data-status="new" | "published") feed Today's Pick;
+             All view shows the first 10 cards only, and every card is listed in its category list (data-cat). -->
+        <article class="card card--essay" data-cat="k-art" data-no="11" data-status="new" data-min="6">
           <div class="card-media">
-            <a class="icover" href="/guides/jeong/">
-              <img src="/assets/guide-jeong.jpg" alt="An elderly market seller slips one extra tangerine into a younger woman’s bag at a lantern-lit stall at dusk." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 01</span><span>Essay · 4 min</span></span>
+            <a class="icover" href="/guides/hwagakjang/">
+              <img src="/assets/guide-hwagakjang.jpg" alt="A visitor in a pale trench coat looks along a hwagak cabinet whose door panels are painted with dragons, phoenixes, deer and peonies on translucent ox horn, the panels divided by thin white lines of bone." width="912" height="960" loading="eager">
+              <span class="ic-flag ic-flag--new">New</span>
+              <span class="ic-cap"><span>No. 11</span><span>K-Art · 6 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/jeong/">What Is Jeong? The Korean Word Subtitles Can’t Translate</a></h3>
-          <p class="deck-sm">It isn’t love and it isn’t friendship. It’s what makes someone hand you the last piece of fish and walk you to the bus stop without a word about it.</p>
-          <a class="card-go" href="/guides/jeong/">Read the essay <span aria-hidden="true">→</span></a>
+          <h3><a href="/guides/hwagakjang/">Hwagakjang: Painting on Translucent Ox Horn</a></h3>
+          <p class="deck-sm">Ox horn shaved to 0.4 mm, painted on the back, glued face-down to wood. The colour sits under the surface — which is why a two-hundred-year-old box still looks lit from inside.</p>
+          <a class="card-go" href="/guides/hwagakjang/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
             <span class="kp">
-              <span class="k-h" lang="ko">정<span class="k-ro">jeong</span></span>
-              <span class="k-m">the slow attachment that builds between people</span>
+              <span class="k-h" lang="ko">화각<span class="k-ro">hwagak</span></span>
+              <span class="k-m">ox horn, painted from behind</span>
             </span>
-            <button class="lk" type="button" data-say="정" aria-pressed="false" aria-label="Listen: 정, jeong"><span class="ic" aria-hidden="true"></span>Listen</button>
+            <button class="lk" type="button" data-say="화각" aria-pressed="false" aria-label="Listen: 화각, hwagak"><span class="ic" aria-hidden="true"></span>Listen</button>
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="food">
+        <article class="card card--essay" data-cat="food" data-no="02" data-status="new" data-min="5">
           <div class="card-media">
             <a class="icover" href="/guides/triangle-kimbap/">
               <img src="/assets/guide-samgakgimbap.jpg" alt="A convenience-store cold case: triangle kimbap wrapped in black seaweed and gold-striped film on the middle shelf, rice bowls and dosirak trays around them, a pink discount strip across the front." width="1180" height="737" loading="eager">
+              <span class="ic-flag ic-flag--new">New</span>
               <span class="ic-cap"><span>No. 02</span><span>Food · 5 min</span></span>
             </a>
           </div>
@@ -129,7 +281,47 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture">
+        <article class="card card--essay" data-cat="culture" data-no="01" data-status="published" data-min="4">
+          <div class="card-media">
+            <a class="icover" href="/guides/jeong/">
+              <img src="/assets/guide-jeong.jpg" alt="An elderly market seller slips one extra tangerine into a younger woman’s bag at a lantern-lit stall at dusk." width="1536" height="1024" loading="eager">
+              <span class="ic-flag ic-flag--pub">Published</span>
+              <span class="ic-cap"><span>No. 01</span><span>Essay · 4 min</span></span>
+            </a>
+          </div>
+          <h3><a href="/guides/jeong/">What Is Jeong? The Korean Word Subtitles Can’t Translate</a></h3>
+          <p class="deck-sm">It isn’t love and it isn’t friendship. It’s what makes someone hand you the last piece of fish and walk you to the bus stop without a word about it.</p>
+          <a class="card-go" href="/guides/jeong/">Read the essay <span aria-hidden="true">→</span></a>
+          <div class="kline">
+            <span class="kp">
+              <span class="k-h" lang="ko">정<span class="k-ro">jeong</span></span>
+              <span class="k-m">the slow attachment that builds between people</span>
+            </span>
+            <button class="lk" type="button" data-say="정" aria-pressed="false" aria-label="Listen: 정, jeong"><span class="ic" aria-hidden="true"></span>Listen</button>
+          </div>
+        </article>
+
+        <article class="card card--essay" data-cat="places" data-no="10" data-status="published" data-min="5">
+          <div class="card-media">
+            <a class="icover" href="/stories/seoul-station/">
+              <img src="/hero-01.jpg" alt="A traveller with a suitcase holds two tangerines outside Seoul Station at night, wet pavement glowing under the lights." width="1536" height="1024" loading="eager">
+              <span class="ic-flag ic-flag--pub">Published</span>
+              <span class="ic-cap"><span>No. 10</span><span>Story</span></span>
+            </a>
+          </div>
+          <h3><a href="/stories/seoul-station/">Lost in Seoul Station? Someone Will Walk You There</a></h3>
+          <p class="deck-sm">Seoul Station is a city under a city, and every exit opens onto a different Seoul. The person who walks you there won’t point — she’ll say 따라오세요 and expect you to keep up.</p>
+          <a class="card-go" href="/stories/seoul-station/">Read the story <span aria-hidden="true">→</span></a>
+          <div class="kline">
+            <span class="kp">
+              <span class="k-h" lang="ko">따라오세요<span class="k-ro">ttara-oseyo</span></span>
+              <span class="k-m">“follow me” — I’ll show you the way</span>
+            </span>
+            <button class="lk" type="button" data-say="따라오세요" aria-pressed="false" aria-label="Listen: 따라오세요, ttara-oseyo"><span class="ic" aria-hidden="true"></span>Listen</button>
+          </div>
+        </article>
+
+        <article class="card card--essay" data-cat="culture" data-no="03" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="03">
               <span class="e-top"><span>101 Guides</span><span>Culture</span></span>
@@ -152,7 +344,7 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture">
+        <article class="card card--essay" data-cat="culture" data-no="04" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="04">
               <span class="e-top"><span>101 Guides</span><span>Culture</span></span>
@@ -175,7 +367,7 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture">
+        <article class="card card--essay" data-cat="culture" data-no="05" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="05">
               <span class="e-top"><span>101 Guides</span><span>Culture</span></span>
@@ -198,7 +390,7 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="essentials">
+        <article class="card card--essay" data-cat="essentials" data-no="06" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="06">
               <span class="e-top"><span>101 Guides</span><span>Essentials</span></span>
@@ -221,7 +413,7 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="food">
+        <article class="card card--essay" data-cat="food" data-no="07" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="07">
               <span class="e-top"><span>101 Guides</span><span>Food</span></span>
@@ -244,7 +436,7 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture">
+        <article class="card card--essay" data-cat="culture" data-no="08" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="08">
               <span class="e-top"><span>101 Guides</span><span>Culture</span></span>
@@ -267,7 +459,7 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="essentials">
+        <article class="card card--essay" data-cat="essentials" data-no="09" data-status="planned">
           <div class="card-media">
             <div class="ecover" data-no="09">
               <span class="e-top"><span>101 Guides</span><span>Essentials</span></span>
@@ -290,47 +482,31 @@
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="places">
-          <div class="card-media">
-            <a class="icover" href="/stories/seoul-station/">
-              <img src="/hero-01.jpg" alt="A traveller with a suitcase holds two tangerines outside Seoul Station at night, wet pavement glowing under the lights." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 10</span><span>Story</span></span>
-            </a>
-          </div>
-          <h3><a href="/stories/seoul-station/">Lost in Seoul Station? Someone Will Walk You There</a></h3>
-          <p class="deck-sm">Seoul Station is a city under a city, and every exit opens onto a different Seoul. The person who walks you there won’t point — she’ll say 따라오세요 and expect you to keep up.</p>
-          <a class="card-go" href="/stories/seoul-station/">Read the story <span aria-hidden="true">→</span></a>
-          <div class="kline">
-            <span class="kp">
-              <span class="k-h" lang="ko">따라오세요<span class="k-ro">ttara-oseyo</span></span>
-              <span class="k-m">“follow me” — I’ll show you the way</span>
-            </span>
-            <button class="lk" type="button" data-say="따라오세요" aria-pressed="false" aria-label="Listen: 따라오세요, ttara-oseyo"><span class="ic" aria-hidden="true"></span>Listen</button>
-          </div>
-        </article>
+        </div>
 
-        <article class="card card--essay" data-cat="k-art">
-          <div class="card-media">
-            <a class="icover" href="/guides/hwagakjang/">
-              <img src="/assets/guide-hwagakjang.jpg" alt="A visitor in a pale trench coat looks along a hwagak cabinet whose door panels are painted with dragons, phoenixes, deer and peonies on translucent ox horn, the panels divided by thin white lines of bone." width="912" height="960" loading="eager">
-              <span class="ic-cap"><span>No. 11</span><span>K-Art · 6 min</span></span>
-            </a>
-          </div>
-          <h3><a href="/guides/hwagakjang/">Hwagakjang: Painting on Translucent Ox Horn</a></h3>
-          <p class="deck-sm">Ox horn shaved to 0.4 mm, painted on the back, glued face-down to wood. The colour sits under the surface — which is why a two-hundred-year-old box still looks lit from inside.</p>
-          <a class="card-go" href="/guides/hwagakjang/">Read the essay <span aria-hidden="true">→</span></a>
-          <div class="kline">
-            <span class="kp">
-              <span class="k-h" lang="ko">화각<span class="k-ro">hwagak</span></span>
-              <span class="k-m">ox horn, painted from behind</span>
-            </span>
-            <button class="lk" type="button" data-say="화각" aria-pressed="false" aria-label="Listen: 화각, hwagak"><span class="ic" aria-hidden="true"></span>Listen</button>
-          </div>
-        </article>
-
+        <p class="gf-empty" id="gfEmpty" hidden>No guides in this category yet — the next ones are being written.</p>
       </div>
 
-      <p class="gf-empty" id="gfEmpty" hidden>No guides in this category yet — the next ones are being written.</p>
+      <!-- Explore by category: each button drives the matching category tab above and opens its list view -->
+      <nav class="gcats" id="gcatNav" aria-labelledby="gcatTitle">
+        <div class="gcats-head">
+          <h3 class="gcats-title" id="gcatTitle">Explore all guides by category</h3>
+          <p class="gcats-note">Every essay in the series, newest first — including the earlier ones.</p>
+        </div>
+        <div class="gcats-btns">
+          <button class="gcat" type="button" data-gcat="food">Food <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+          <button class="gcat" type="button" data-gcat="culture">Culture <span class="n">(5)</span><b aria-hidden="true">→</b></button>
+          <button class="gcat" type="button" data-gcat="places">Places <span class="n">(1)</span><b aria-hidden="true">→</b></button>
+          <button class="gcat" type="button" data-gcat="essentials">Essentials <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+          <button class="gcat" type="button" data-gcat="k-art">K-Art <span class="n">(1)</span><b aria-hidden="true">→</b></button>
+        </div>
+      </nav>
+
+      <!-- Category list view (filled from the cards above; hidden while All is active) -->
+      <div class="glist-view" id="glistView" hidden>
+        <ol class="glist" id="glist" aria-label="Guides in this category, newest first"></ol>
+      </div>
+
     </div>
   </section>
 </main>
@@ -373,5 +549,285 @@
   </div>
 </footer>
 
+<script id="guides-fresh-js">/* ===== 101 Guides · Today’s Pick, newest-first grid (top 10) and category list view (2026-12-16) =====
+   Source of truth = the cards in #gcards, authored newest first.
+   - Published cards (data-status="new" | "published") form the Today’s Pick pool; the first one is the static fallback.
+   - All view shows the first LIMIT cards; every other card still appears in its category list.
+   - A category tab (or an "Explore all guides by category" button) swaps the grid for a list of that category. */
+(function(){
+  'use strict';
+
+  function init(){
+    var grid = document.getElementById('gcards');
+    if(!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-cat]'));
+    var LIMIT = 10;
+    var CATS = { food:'Food', culture:'Culture', places:'Places', essentials:'Essentials', 'k-art':'K-Art' };
+    var STATUS = { 'new':'New', published:'Published', planned:'Planned' };
+
+    function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+    function cardLink(card){ return card.querySelector('h3 a'); }
+    function cardTitle(card){
+      var a = cardLink(card);
+      var h = card.querySelector('h3');
+      return clean(a ? a.textContent : (h ? h.textContent : ''));
+    }
+    function cardKorean(card){
+      var out = { kr:'', rom:'', mean:'' };
+      var kH = card.querySelector('.k-h');
+      if(kH){
+        var copy = kH.cloneNode(true);
+        var ro = copy.querySelector('.k-ro');
+        if(ro){ out.rom = clean(ro.textContent); copy.removeChild(ro); }
+        out.kr = clean(copy.textContent);
+      }
+      var m = card.querySelector('.k-m');
+      if(m) out.mean = clean(m.textContent);
+      return out;
+    }
+
+    /* ----- counts on the top tabs and the bottom category menu ----- */
+    var counts = { all: cards.length };
+    cards.forEach(function(c){
+      var k = c.getAttribute('data-cat');
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.gf'));
+    tabs.forEach(function(t){
+      var n = t.querySelector('.n');
+      var k = t.getAttribute('data-filter');
+      if(n && typeof counts[k] === 'number') n.textContent = String(counts[k]);
+    });
+    Array.prototype.slice.call(document.querySelectorAll('.gcat')).forEach(function(b){
+      var n = b.querySelector('.n');
+      var k = b.getAttribute('data-gcat');
+      if(n && typeof counts[k] === 'number') n.textContent = '(' + counts[k] + ')';
+    });
+
+    /* ----- 1. Today’s Pick ----- */
+    var tp = document.getElementById('tpCard');
+    var published = cards.filter(function(c){
+      var st = c.getAttribute('data-status');
+      return (st === 'new' || st === 'published') && cardLink(c);
+    });
+    if(tp && published.length){
+      var picks = published.map(function(card){
+        var a = cardLink(card);
+        var img = card.querySelector('.icover img');
+        var deck = card.querySelector('.deck-sm');
+        var kr = cardKorean(card);
+        var href = a.getAttribute('href');
+        return {
+          href: href,
+          title: cardTitle(card),
+          deck: clean(deck ? deck.textContent : ''),
+          no: 'No. ' + (card.getAttribute('data-no') || ''),
+          cat: CATS[card.getAttribute('data-cat')] || card.getAttribute('data-cat'),
+          kind: href.indexOf('/stories/') === 0 ? 'Story' : 'Essay',
+          min: card.getAttribute('data-min') || '',
+          kr: kr.kr, rom: kr.rom, mean: kr.mean,
+          img: img ? img.getAttribute('src') : '',
+          alt: img ? img.getAttribute('alt') : ''
+        };
+      });
+      var q = function(id){ return document.getElementById(id); };
+      var e = {
+        media:q('tpMedia'), img:q('tpImg'), no:q('tpNo'), meta:q('tpMeta'),
+        catNo:q('tpCatNo'), cat:q('tpCat'), title:q('tpTitle'), deck:q('tpDeck'),
+        kr:q('tpKr'), rom:q('tpRom'), mean:q('tpMean'), listen:q('tpListen'),
+        go:q('tpGo'), goLabel:q('tpGoLabel'), again:q('tpShuffle'), live:q('tpLive')
+      };
+      var current = -1;
+
+      var paint = function(i, announce){
+        var p = picks[i];
+        if(!p) return;
+        if(e.media) e.media.setAttribute('href', p.href);
+        if(e.img){ e.img.setAttribute('src', p.img); e.img.setAttribute('alt', p.alt); }
+        if(e.no) e.no.textContent = p.no;
+        if(e.meta) e.meta.textContent = p.cat + (p.min ? ' · ' + p.min + ' min' : '');
+        if(e.catNo) e.catNo.textContent = p.no;
+        if(e.cat) e.cat.textContent = p.cat + ' · ' + p.kind;
+        if(e.title){ e.title.textContent = p.title; e.title.setAttribute('href', p.href); }
+        if(e.deck) e.deck.textContent = p.deck;
+        if(e.kr) e.kr.textContent = p.kr;
+        if(e.rom) e.rom.textContent = p.rom;
+        if(e.mean) e.mean.textContent = p.mean;
+        if(e.listen){
+          e.listen.setAttribute('data-say', p.kr);
+          e.listen.setAttribute('aria-label', 'Listen: ' + p.kr + ', ' + p.rom);
+        }
+        if(e.go) e.go.setAttribute('href', p.href);
+        if(e.goLabel) e.goLabel.textContent = p.kind === 'Story' ? 'Read this story' : 'Read this guide';
+        current = i;
+        try{ sessionStorage.setItem('k101-guides-pick', String(i)); }catch(err){}
+        if(announce && e.live) e.live.textContent = 'Now showing: ' + p.title;
+      };
+
+      /* First pick: seeded by the date so every visitor gets a fresh essay that day;
+         each reload in the same session moves on to the next one. */
+      var now = new Date();
+      var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      var start = ((day % picks.length) + picks.length) % picks.length;
+      var last = -1;
+      try{ last = parseInt(sessionStorage.getItem('k101-guides-pick'), 10); }catch(err){}
+      if(!isNaN(last) && last >= 0 && last < picks.length) start = (last + 1) % picks.length;
+      paint(start, false);
+
+      var swapping = false;
+      if(e.again){
+        e.again.addEventListener('click', function(){
+          if(swapping || picks.length < 2) return;
+          swapping = true;
+          if(e.listen && e.listen.classList.contains('is-speaking')) e.listen.click();
+          var next = current;
+          while(next === current) next = Math.floor(Math.random() * picks.length);
+          tp.classList.add('is-swapping');
+          window.setTimeout(function(){
+            paint(next, true);
+            tp.classList.remove('is-swapping');
+            window.setTimeout(function(){ swapping = false; }, 190);
+          }, 180);
+        });
+      }
+    }
+
+    /* ----- 2. All view: newest LIMIT cards in the grid; older ones only in the category lists ----- */
+    cards.forEach(function(card, i){
+      if(i >= LIMIT) card.classList.add('is-overflow');
+    });
+
+    /* ----- 3. Category tabs → clean list of every essay in that category (newest first) ----- */
+    var gridView = document.getElementById('ggridView');
+    var listView = document.getElementById('glistView');
+    var listEl = document.getElementById('glist');
+    var catNav = document.getElementById('gcatNav');
+    var statusEl = document.getElementById('gstatus');
+    var curKey = 'all';
+    var reassert = 0;
+
+    var statusText = function(key){
+      var n = counts[key] || 0;
+      if(key === 'all') return 'Latest ' + Math.min(n, LIMIT) + ' of ' + n + ' guides';
+      return (CATS[key] || key) + ' · ' + n + (n === 1 ? ' guide' : ' guides') + ' · newest first';
+    };
+    var revealAllCards = function(){ cards.forEach(function(c){ c.hidden = false; }); };
+    var setStatus = function(key){ if(statusEl) statusEl.textContent = statusText(key); };
+
+    var row = function(card){
+      var a = cardLink(card);
+      var st = card.getAttribute('data-status') || 'planned';
+      var kr = cardKorean(card);
+      var min = card.getAttribute('data-min') || '';
+
+      var li = document.createElement('li');
+      li.className = 'grow grow--' + st;
+
+      var hit = document.createElement(a ? 'a' : 'div');
+      hit.className = 'grow-hit';
+      if(a) hit.setAttribute('href', a.getAttribute('href'));
+
+      var meta = document.createElement('span');
+      meta.className = 'grow-meta';
+      var no = document.createElement('span');
+      no.className = 'grow-no';
+      no.textContent = 'No. ' + (card.getAttribute('data-no') || '');
+      var flag = document.createElement('span');
+      flag.className = 'grow-flag grow-flag--' + st;
+      flag.textContent = STATUS[st] || st;
+      meta.appendChild(no); meta.appendChild(flag);
+
+      var title = document.createElement('span');
+      title.className = 'grow-title';
+      title.textContent = cardTitle(card);
+
+      var krBox = document.createElement('span');
+      krBox.className = 'grow-kr';
+      var krT = document.createElement('span');
+      krT.className = 'kr'; krT.setAttribute('lang', 'ko'); krT.textContent = kr.kr;
+      var romT = document.createElement('span');
+      romT.className = 'rom'; romT.textContent = kr.rom;
+      var meanT = document.createElement('span');
+      meanT.className = 'mean'; meanT.textContent = kr.mean;
+      krBox.appendChild(krT); krBox.appendChild(romT); krBox.appendChild(meanT);
+
+      var time = document.createElement('span');
+      time.className = 'grow-time';
+      time.textContent = (st !== 'planned' && min) ? min + ' min read' : '—';
+
+      var go = document.createElement('span');
+      go.className = 'grow-go' + (a ? '' : ' grow-go--soon');
+      if(a){
+        go.appendChild(document.createTextNode('Read '));
+        var ar = document.createElement('i');
+        ar.setAttribute('aria-hidden', 'true');
+        ar.textContent = '→';
+        go.appendChild(ar);
+      }else{
+        go.textContent = 'Soon';
+      }
+
+      hit.appendChild(meta); hit.appendChild(title); hit.appendChild(krBox); hit.appendChild(time); hit.appendChild(go);
+      li.appendChild(hit);
+      return li;
+    };
+
+    var buildList = function(key){
+      listEl.textContent = '';
+      cards.forEach(function(card){
+        if(card.getAttribute('data-cat') === key) listEl.appendChild(row(card));
+      });
+    };
+
+    var show = function(key){
+      if(key === 'all'){
+        if(listView) listView.hidden = true;
+        if(gridView) gridView.hidden = false;
+        if(catNav) catNav.hidden = false;
+      }else{
+        buildList(key);
+        if(gridView) gridView.hidden = true;
+        if(listView) listView.hidden = false;
+        if(catNav) catNav.hidden = true;
+      }
+      setStatus(key);
+      /* the old grid filter (site.js) may still write card.hidden on its delayed tick — keep the view clean */
+      revealAllCards();
+      window.clearTimeout(reassert);
+      reassert = window.setTimeout(revealAllCards, 260);
+    };
+
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var key = tab.getAttribute('data-filter');
+        if(!key || key === curKey) return;
+        curKey = key;
+        tabs.forEach(function(t){ t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+        show(key);
+      });
+    });
+
+    /* bottom “Explore all guides by category” buttons drive the same tabs */
+    Array.prototype.slice.call(document.querySelectorAll('.gcat')).forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-gcat');
+        var tab = null;
+        tabs.forEach(function(t){ if(t.getAttribute('data-filter') === key) tab = t; });
+        if(!tab) return;
+        tab.click();
+        var top = document.getElementById('gfTop');
+        if(top){
+          try{ top.scrollIntoView({behavior:'smooth', block:'start'}); }catch(err){ top.scrollIntoView(); }
+        }
+      });
+    });
+
+    setStatus('all');
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();</script>
 </body>
 </html>
