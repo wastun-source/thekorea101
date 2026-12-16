@@ -191,6 +191,21 @@
     '전자레인지에 돌려 주세요.': 'phrase-jeonjareinji.mp3',
     '1-2-3 순서대로 당기면 돼요.': 'phrase-il-i-sam.mp3',
     '1-2-3 순서대로 당기면 돼요': 'phrase-il-i-sam.mp3',
+    /* Scene Vocabulary — 2026-12-16, ko-kr-storyteller-9 */
+    '봉투 필요하세요?': 'phrase-bongtu-piryohaseyo.mp3',
+    '데워 드릴까요?': 'phrase-dewo-deurilkkayo.mp3',
+    '영수증은 버려 주세요.': 'phrase-yeongsujeung-beoryeo-juseyo.mp3',
+    '어디 가요?': 'phrase-eodi-gayo.mp3',
+    '반대쪽이에요.': 'phrase-bandaejjogieyo.mp3',
+    '같이 가요.': 'phrase-gachi-gayo.mp3',
+    '어떻게 만든 거예요?': 'phrase-eotteoke-mandeun-geoyeyo.mp3',
+    '사진 찍어도 돼요?': 'phrase-sajin-jjigeodo-dwaeyo.mp3',
+    '가까이서 보니까 더 예뻐요.': 'phrase-gakkaiseo-bonikka-deo-yeppeoyo.mp3',
+    '조선 시대부터 이어졌어요.': 'phrase-joseon-sidae-buteo-ieojyeosseoyo.mp3',
+    '고마워서 어떡해요.': 'phrase-gomawooseo-eotteokhaeyo.mp3',
+    '자주 오세요.': 'phrase-jaju-oseyo.mp3',
+    '다음에 또 들를게요.': 'phrase-daeume-tto-deulleulgeyo.mp3',
+    '정이라는 게 이런 거구나.': 'phrase-jeong-iraneun-ge-ireon-geoguna.mp3',
     /* K-Nuance 50 — 2026-12-16, ko-kr-storyteller-9 (word + one line) */
     '설렘': 'n-seollem.mp3',
     '밀당': 'n-mildang.mp3',
@@ -203,6 +218,7 @@
     '수고하셨습니다': 'n-sugohaesseumnida.mp3',
     '어쩔 수 없다': 'n-eojjeol-su-eopda.mp3',
     '정성': 'n-jeongseong.mp3',
+    '대박': 'n-daebak.mp3',
     '괜찮아요, 이거 드세요.': 'phrase-gwaenchanayo-igeo-deuseyo.mp3',
     /* 101 Guides № 03–09 — 2026-12-16, ko-kr-storyteller-9 */
     '아이스 아메리카노 한 잔 주세요.': 'phrase-americano-han-jan.mp3',
@@ -215,7 +231,11 @@
     '이거 무슨 반찬이에요?': 'phrase-museun-banchan.mp3',
     '눈치가 빨라요.': 'phrase-nunchi-ppalla.mp3',
     '이거 요즘 인기 많아요?': 'phrase-in-gi-manayo.mp3',
-    '반찬 더 주세요.': 'word-banchan.mp3'
+    '반찬 더 주세요.': 'word-banchan.mp3',
+    /* 101 Guides Nos. 04, 08, 09 — remaining native clips, 2026-12-16 */
+    '사우나는 몇 층이에요?': 'phrase-sauna-myeot-cheung-ieyo.mp3',
+    '눈치 보지 마세요.': 'phrase-nunchi-boji-maseyo.mp3',
+    '테스트해 봐도 돼요?': 'phrase-teseuteu-bwado-dwaeyo.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
