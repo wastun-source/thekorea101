@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# No parts of the site are excluded. Thank you for reading.
+Sitemap: https://thekorea101.com/sitemap.xml

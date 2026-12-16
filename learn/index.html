@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Korean — The Korea 101</title>
+<meta name="description" content="Three small Korean games made from Issue No. 01: flip twelve word cards, close one line in ten seconds, and hear the nuance the subtitles leave out.">
+<link rel="canonical" href="https://thekorea101.com/learn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Korea 101">
+<meta property="og:title" content="Learn Korean — The Korea 101">
+<meta property="og:description" content="Word cards, a ten-second quiz and the Korean nuance subtitles leave out.">
+<meta property="og:image" content="https://thekorea101.com/hero-01.jpg">
+<meta property="og:url" content="https://thekorea101.com/learn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFFFFF'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23161616' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23233D5B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="audio" href="/assets/audio/word-chulgu.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="/assets/audio/word-daepa.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="/assets/audio/word-gyul.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="/assets/audio/word-jeong.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="/assets/audio/quiz-01.mp3" type="audio/mpeg">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="The Korea 101, home">
+      <span class="logo">THE KOREA <span class="num">101</span></span>
+      <span class="obang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" data-nav="today">Today</a>
+      <a href="/stories/" data-nav="stories">Stories</a>
+      <a href="/guides/" data-nav="guides">101 Guides</a>
+      <a href="/learn/" class="is-current" data-nav="lab" aria-current="page">Learn Korean</a>
+      <a href="/books/" data-nav="books">Books</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="bars" aria-hidden="true"></span> Menu
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-top">
+    <a class="brand" href="/" aria-label="The Korea 101, home">
+      <span class="logo">THE KOREA <span class="num">101</span></span>
+      <span class="obang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </a>
+    <button class="mm-close" id="menuClose">Close</button>
+  </div>
+  <ul class="mm-links">
+    <li><a href="/"><span class="idx">01</span>Today</a></li>
+    <li><a href="/stories/"><span class="idx">02</span>Stories</a></li>
+    <li><a href="/guides/"><span class="idx">03</span>101 Guides</a></li>
+    <li><a href="/learn/" aria-current="page"><span class="idx">04</span>Learn Korean</a></li>
+    <li><a href="/books/"><span class="idx">05</span>Books</a></li>
+  </ul>
+  <div class="mm-foot"><span>Seoul, Korea</span><span id="mmTime">21:41 KST</span></div>
+</div>
+
+<main id="main">
+<section class="lab" id="lab" aria-labelledby="labTitle">
+    <div class="wrap lab-inner">
+      <div class="lab-head">
+        <div>
+          <p class="lab-eyebrow">Learn Korean <span>한국어 놀이터</span></p>
+          <h1 class="lab-title" id="labTitle">Play with the story</h1>
+        </div>
+        <p class="lab-sub">Three small games made from <b>Issue No. 01</b>. Flip twelve word cards — four from Emma’s night at Seoul Station, eight from <b>101 Guides</b> — close one line in ten seconds, and hear what the subtitles leave out.</p>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
+        <button class="lab-tab" role="tab" id="labtab-cards" aria-controls="labpanel-cards" aria-selected="true" data-lab="cards">
+          <span class="n">01</span><span class="t">Word Cards</span><span class="k">뒤집어 보는 단어 카드</span>
+        </button>
+        <button class="lab-tab" role="tab" id="labtab-quiz" aria-controls="labpanel-quiz" aria-selected="false" data-lab="quiz">
+          <span class="n">02</span><span class="t">10-Sec Quiz</span><span class="k">십 초 빈칸 채우기</span>
+        </button>
+        <button class="lab-tab" role="tab" id="labtab-nuance" aria-controls="labpanel-nuance" aria-selected="false" data-lab="nuance">
+          <span class="n">03</span><span class="t">K-Nuance</span><span class="k">자막에 안 나오는 속뜻</span>
+        </button>
+      </div>
+
+      <!-- 01 · WORD CARDS -->
+      <div class="lab-panel" id="labpanel-cards" role="tabpanel" aria-labelledby="labtab-cards">
+        <div class="wc-group">
+          <div class="wc-group-head">
+            <h3>From Issue No. 01 <span lang="ko">서울역에서 만난 네 단어</span></h3>
+            <p>Four things Emma met on the platform in this week’s story.</p>
+          </div>
+        <ul class="wcards">
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="출구, chulgu, exit. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 01</span><span class="pos">Noun · 장소</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">출구</p>
+                  <p class="wc-rom">chulgu</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 01</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">Exit</p>
+                  <p class="wc-ex" lang="ko">이쪽 출구 아니에요.</p>
+                  <p class="wc-gloss">“The exit isn’t this way.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="출구" aria-label="Listen to 출구"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="대파, daepa, green onion. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 02</span><span class="pos">Noun · 장바구니</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">대파</p>
+                  <p class="wc-rom">daepa</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 02</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">Green onion</p>
+                  <p class="wc-ex" lang="ko">손에 대파 한 단이 들려 있었다.</p>
+                  <p class="wc-gloss">“A bunch of green onions hung from her hand.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="대파" aria-label="Listen to 대파"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="귤, gyul, tangerine. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 03</span><span class="pos">Noun · 주머니</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">귤</p>
+                  <p class="wc-rom">gyul</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 03</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">Tangerine</p>
+                  <p class="wc-ex" lang="ko">주머니에 넣어 둔 귤 두 알.</p>
+                  <p class="wc-gloss">“Two tangerines kept in her pocket.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="귤" aria-label="Listen to 귤"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="정, jeong, a warm unspoken bond. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 04</span><span class="pos">Noun · 마음</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">정</p>
+                  <p class="wc-rom">jeong</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 04</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">A warm, unspoken bond</p>
+                  <p class="wc-ex" lang="ko">이름도 묻지 않고 건넨 마음.</p>
+                  <p class="wc-gloss">“A kindness given without asking her name.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="정" aria-label="Listen to 정"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        </div>
+
+        <div class="wc-group wc-group--guides">
+          <div class="wc-group-head">
+            <h3>From 101 Guides <span lang="ko">가이드에서 온 여덟 표현</span></h3>
+            <p>One Korean line from each essay in <a href="/guides/">101 Guides</a> — flip the card, then read the story behind it.</p>
+          </div>
+          <ul class="wcards wcards--more">
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="삼각김밥, samgak-gimbap, triangle kimbap. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 05</span><span class="pos">Noun · 편의점</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">삼각김밥</p>
+                  <p class="wc-rom">samgak-gimbap</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 05</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">Triangle rice roll</p>
+                  <p class="wc-ex" lang="ko">삼각김밥 하나랑 커피 주세요.</p>
+                  <p class="wc-gloss">“One triangle kimbap and a coffee, please.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="삼각김밥" aria-label="Listen to 삼각김밥"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="얼죽아, eoljuk-a, iced americano. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 06</span><span class="pos">Noun · 카페</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">얼죽아</p>
+                  <p class="wc-rom">eoljuk-a</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 06</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">Iced americano, even if I freeze</p>
+                  <p class="wc-ex" lang="ko">오늘 영하인데 얼죽아 할래.</p>
+                  <p class="wc-gloss">“It’s below zero today, but I’m having it iced.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="얼죽아" aria-label="Listen to 얼죽아"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="양머리, yangmeori, towel sheep. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 07</span><span class="pos">Noun · 찜질방</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">양머리</p>
+                  <p class="wc-rom">yangmeori</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 07</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">The towel sheep on your head</p>
+                  <p class="wc-ex" lang="ko">수건으로 양머리 만들어 봤어요.</p>
+                  <p class="wc-gloss">“I made a towel sheep out of a towel.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="양머리" aria-label="Listen to 양머리"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="썸 타다, sseom tada, talking stage. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 08</span><span class="pos">Verb · 연애</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">썸 타다</p>
+                  <p class="wc-rom">sseom tada</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 08</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">To be in the talking stage</p>
+                  <p class="wc-ex" lang="ko">요즘 썸 타는 사람 있어요?</p>
+                  <p class="wc-gloss">“Are you in a talking stage with someone these days?”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="썸 타다" aria-label="Listen to 썸 타다"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="내릴게요, naerilgeyo, excuse me, getting off. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 09</span><span class="pos">Phrase · 지하철</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">내릴게요</p>
+                  <p class="wc-rom">naerilgeyo</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 09</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">“I’m getting off”</p>
+                  <p class="wc-ex" lang="ko">죄송한데, 내릴게요.</p>
+                  <p class="wc-gloss">“Excuse me, I’m getting off.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="내릴게요" aria-label="Listen to 내릴게요"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="반찬 더 주세요, banchan deo juseyo, more side dishes please. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 10</span><span class="pos">Phrase · 식당</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word wc-word--sm" lang="ko">반찬 더 주세요</p>
+                  <p class="wc-rom">banchan deo juseyo</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 10</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">More side dishes, please</p>
+                  <p class="wc-ex" lang="ko">여기 반찬 더 주세요.</p>
+                  <p class="wc-gloss">“Could we get more side dishes here?”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="반찬 더 주세요" aria-label="Listen to 반찬 더 주세요"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="눈치, nunchi, nunchi, reading the room. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 11</span><span class="pos">Noun · 마음</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word" lang="ko">눈치</p>
+                  <p class="wc-rom">nunchi</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 11</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">The sense to read the room</p>
+                  <p class="wc-ex" lang="ko">눈치가 빨라서 바로 알아챘어요.</p>
+                  <p class="wc-gloss">“She read the room fast and caught on.”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="눈치" aria-label="Listen to 눈치"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="wcard" role="button" tabindex="0" aria-pressed="false" aria-label="올리브영 인기 제품, Olive Young in-gi jepum, Olive Young bestsellers. Flip the card for the meaning and a pronunciation.">
+              <div class="wcard-in">
+                <div class="wface front">
+                  <div class="wc-top"><span>No. 12</span><span class="pos">Noun · 쇼핑</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-word wc-word--sm" lang="ko">올리브영 인기 제품</p>
+                  <p class="wc-rom">Olive Young in-gi jepum</p>
+                  </div>
+                  <p class="wc-flip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.4A5 5 0 0 1 12.6 5M13 9.6A5 5 0 0 1 3.4 11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11.3 2.5l1.4 2.6-2.7.3M4.7 13.5l-1.4-2.6 2.7-.3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Tap to flip</p>
+                </div>
+                <div class="wface back" aria-hidden="true">
+                  <div class="wc-top"><span>No. 12</span><span class="pos">Back</span></div>
+                  <div class="wc-mid">
+                  <p class="wc-mean">Olive Young’s bestsellers</p>
+                  <p class="wc-ex" lang="ko">올리브영 인기 제품이 뭐예요?</p>
+                  <p class="wc-gloss">“What’s popular at Olive Young?”</p>
+                  </div>
+                  <button class="listen listen--sm wl" data-say="올리브영 인기 제품" aria-label="Listen to 올리브영 인기 제품"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>Listen</strong></span></button>
+                </div>
+              </div>
+            </div>
+          </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 02 · 10-SEC QUIZ -->
+      <div class="lab-panel" id="labpanel-quiz" role="tabpanel" aria-labelledby="labtab-quiz" hidden>
+        <div class="quiz">
+          <div class="quiz-main">
+            <p class="quiz-kicker">Fill in the blank</p>
+            <p class="quiz-q" lang="ko"><span class="blank" id="quizBlank">_______</span>가 반대쪽이에요.</p>
+            <p class="quiz-en">“The _____ is on the other side.” — the first thing the woman with the green onions said about Emma’s suitcase.</p>
+            <div class="quiz-opts" id="quizOpts">
+              <button class="quiz-opt" data-correct="true"><span class="num">①</span><span class="w" lang="ko">출구</span><span class="r">chulgu</span></button>
+              <button class="quiz-opt" data-correct="false"><span class="num">②</span><span class="w" lang="ko">입구</span><span class="r">ipgu</span></button>
+              <button class="quiz-opt" data-correct="false"><span class="num">③</span><span class="w" lang="ko">지하철</span><span class="r">jihacheol</span></button>
+            </div>
+            <div class="quiz-fb" id="quizFb" role="status" aria-live="polite"></div>
+          </div>
+          <aside class="quiz-side">
+            <div class="quiz-clock" id="quizClock"><b id="quizTime">10</b><span>sec</span></div>
+            <div class="quiz-bar" aria-hidden="true"><i id="quizBar"></i></div>
+            <p>No score is kept. The clock just makes you answer the way you would at the station — fast, and on instinct.</p>
+            <button class="listen listen--sm" id="quizListen" disabled aria-label="Listen to the full sentence"><span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span><span class="listen-text"><strong>문장 전체 듣기</strong></span></button>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 03 · K-NUANCE -->
+      <div class="lab-panel" id="labpanel-nuance" role="tabpanel" aria-labelledby="labtab-nuance" hidden>
+        <div class="nu">
+          <div>
+            <div class="nu-word">
+              <p class="kr" lang="ko">수고했어요</p>
+              <p class="rom">Sugo-haesseoyo</p>
+              <p class="en">The word the subtitles flatten</p>
+              <div class="nu-meter" aria-hidden="true">
+                <div><span class="lb">Warmth</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+                <div><span class="lb">Formality</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <div class="nu-tabs">
+              <button class="nu-tab" data-nu="literal" aria-pressed="true">Literal <span class="k">직역</span></button>
+              <button class="nu-tab" data-nu="real" aria-pressed="false">Real Meaning <span class="k">진짜 속뜻</span></button>
+              <button class="nu-tab" data-nu="when" aria-pressed="false">When to use <span class="k">언제 쓰나요?</span></button>
+            </div>
+          </div>
+          <div class="nu-card">
+            <div class="nu-body is-in" data-nu="literal">
+              <p class="eyebrow">직역 · Literal</p>
+              <h3>“You worked hard.”</h3>
+              <p>A plain report of labour: the work was heavy, and you carried it. On paper there is no thank-you anywhere inside it — <span class="krq" lang="ko">수고(受苦)했어요</span>, “you went through the trouble.”</p>
+              <p class="nu-foot">Subtitle version · <b>“Good job”</b></p>
+            </div>
+            <div class="nu-body" data-nu="real" hidden>
+              <p class="eyebrow">진짜 속뜻 · Real meaning</p>
+              <h3>It is about the part nobody saw.</h3>
+              <p>Not the result — the waiting, the carrying, the staying late. Said quietly at the end of a day it can mean “that’s enough for now, you can put it down.” Warmth 4, formality 2: kind, but only to someone standing beside you.</p>
+              <p class="nu-foot">Feeling · <b>가볍게 두드려 주는 온도</b></p>
+            </div>
+            <div class="nu-body" data-nu="when" hidden>
+              <p class="eyebrow">언제 쓰나요? · When to use it</p>
+              <h3>Down and sideways — rarely up.</h3>
+              <p>To the colleague packing up at six. To the neighbour who held the lift door. To a friend the night after a long interview. Careful upward: to a boss in a formal room Koreans switch to <span class="krq" lang="ko">고생하셨습니다</span> — <span class="krq" lang="ko">수고했어요</span> can land like a pat on the head.</p>
+              <p class="nu-foot">Safe swap · <b>고생하셨습니다 (to a superior)</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="wm">THE KOREA 101</div>
+        <span class="obang obang--dark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <p>Stories and everyday Korean for people who want to understand the country, not just visit it.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Read</h4>
+          <a href="/">Today</a>
+          <a href="/stories/">Stories</a>
+          <a href="/guides/">101 Guides</a>
+          <a href="/learn/">Learn Korean</a>
+          <a href="/books/">Books</a>
+        </div>
+        <div>
+          <h4>About</h4>
+          <a href="/about/">About us</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy</a>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <a href="/">Instagram</a>
+          <a href="/">X</a>
+          <a href="/">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 The Korea 101 · Seoul, Korea</span>
+      <span class="live">Seoul <span id="seoulTime">21:41</span> KST</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
