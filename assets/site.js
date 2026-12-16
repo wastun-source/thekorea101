@@ -190,7 +190,20 @@
     '삼각김밥 하나 주세요.': 'phrase-samgakgimbap-hana.mp3',
     '전자레인지에 돌려 주세요.': 'phrase-jeonjareinji.mp3',
     '1-2-3 순서대로 당기면 돼요.': 'phrase-il-i-sam.mp3',
-    '1-2-3 순서대로 당기면 돼요': 'phrase-il-i-sam.mp3'
+    '1-2-3 순서대로 당기면 돼요': 'phrase-il-i-sam.mp3',
+    /* K-Nuance 50 — 2026-12-16, ko-kr-storyteller-9 (word + one line) */
+    '설렘': 'n-seollem.mp3',
+    '밀당': 'n-mildang.mp3',
+    '오빠': 'n-oppa.mp3',
+    '이모': 'n-imo.mp3',
+    '우리': 'n-uri.mp3',
+    '서운하다': 'n-seounhada.mp3',
+    '선배': 'n-seonbae.mp3',
+    '갑질': 'n-gapjil.mp3',
+    '수고하셨습니다': 'n-sugohaesseumnida.mp3',
+    '어쩔 수 없다': 'n-eojjeol-su-eopda.mp3',
+    '정성': 'n-jeongseong.mp3',
+    '괜찮아요, 이거 드세요.': 'phrase-gwaenchanayo-igeo-deuseyo.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
@@ -361,6 +374,15 @@
     });
   });
 
+  /* nuance word cards + scene vocabulary — one shared listen handler */
+  Array.prototype.forEach.call(document.querySelectorAll('.nlbtn'), function(b){
+    b.addEventListener('click', function(){
+      var say = b.getAttribute('data-say') || '';
+      if(clip.owner === b){ clearClip(); return; }
+      labSpeak(say, b);
+    });
+  });
+
   var labTabs = Array.prototype.slice.call(document.querySelectorAll('.lab-tab'));
   var labPanels = Array.prototype.slice.call(document.querySelectorAll('.lab-panel'));
 
@@ -528,6 +550,93 @@
         }, 180);
       });
     });
+  }
+
+  /* ---------- K-Nuance 50 chapter filter ---------- */
+  var nfBtns = Array.prototype.slice.call(document.querySelectorAll('.nf'));
+  var nfGrid = document.getElementById('ncards');
+  var nfCards = nfGrid ? Array.prototype.slice.call(nfGrid.querySelectorAll('.ncard')) : [];
+  var nfStatus = document.getElementById('nfStatus');
+
+  if(nfBtns.length && nfCards.length){
+    var nfBusy = false;
+    var nfApply = function(key, label){
+      var shown = 0;
+      nfCards.forEach(function(card){
+        var on = (key === 'all' || card.getAttribute('data-ch') === key);
+        card.hidden = !on;
+        if(on) shown++;
+      });
+      if(nfStatus){
+        nfStatus.textContent = (key === 'all')
+          ? shown + ' words · 5 chapters'
+          : label + ' · ' + shown + ' words';
+      }
+    };
+    nfBtns.forEach(function(nfBtn){
+      nfBtn.addEventListener('click', function(){
+        if(nfBtn.getAttribute('aria-pressed') === 'true' || nfBusy) return;
+        nfBusy = true;
+        nfBtns.forEach(function(other){ other.setAttribute('aria-pressed', other === nfBtn ? 'true' : 'false'); });
+        var key = nfBtn.getAttribute('data-filter');
+        var label = nfBtn.getAttribute('data-label') || nfBtn.textContent;
+        if(nfGrid) nfGrid.classList.add('is-swapping');
+        setTimeout(function(){
+          nfApply(key, label);
+          if(nfGrid){ void nfGrid.offsetWidth; nfGrid.classList.remove('is-swapping'); }
+          setTimeout(function(){ nfBusy = false; }, 190);
+        }, 170);
+      });
+    });
+  }
+
+  /* ---------- nuance quiz ---------- */
+  var nqList = document.getElementById('nqList');
+  if(nqList){
+    var nqs = Array.prototype.slice.call(nqList.querySelectorAll('.nq'));
+    var nqDoneEl = document.getElementById('nqDone');
+    var nqRightEl = document.getElementById('nqRight');
+    var nqState = { answered:0, right:0 };
+    var nqPaint = function(){
+      if(nqDoneEl) nqDoneEl.textContent = nqState.answered + ' / ' + nqs.length;
+      if(nqRightEl) nqRightEl.textContent = String(nqState.right);
+    };
+    nqs.forEach(function(q){
+      var opts = Array.prototype.slice.call(q.querySelectorAll('.nq-opt'));
+      var fb = q.querySelector('.nq-fb');
+      var verdict = fb ? fb.querySelector('.nq-verdict') : null;
+      opts.forEach(function(opt){
+        opt.addEventListener('click', function(){
+          if(q.classList.contains('is-done')) return;
+          q.classList.add('is-done');
+          var ok = opt.getAttribute('data-correct') === 'true';
+          nqState.answered++;
+          if(ok) nqState.right++;
+          opts.forEach(function(other){
+            other.disabled = true;
+            if(other.getAttribute('data-correct') === 'true') other.classList.add('is-correct');
+          });
+          if(!ok) opt.classList.add('is-wrong');
+          if(fb && verdict){
+            var mark = document.createElement('span');
+            mark.className = 'mark';
+            mark.setAttribute('aria-hidden','true');
+            mark.textContent = ok ? '✓' : '↺';
+            var body = document.createElement('span');
+            var strong = document.createElement('strong');
+            strong.textContent = ok ? (fb.getAttribute('data-ok') || 'Correct.') : (fb.getAttribute('data-no') || 'Not quite.');
+            body.appendChild(strong);
+            verdict.textContent = '';
+            verdict.appendChild(mark);
+            verdict.appendChild(body);
+            fb.className = 'nq-fb ' + (ok ? 'is-good' : 'is-bad');
+            fb.hidden = false;
+          }
+          nqPaint();
+        });
+      });
+    });
+    nqPaint();
   }
 
   /* ---------- newsletter ---------- */
