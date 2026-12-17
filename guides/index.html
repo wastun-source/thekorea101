@@ -65,7 +65,6 @@
 /* status flags on the cover */
 .icover .ic-flag{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;padding:6px 9px 5px;line-height:1;font-family:var(--sans);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase}
 .icover .ic-flag--new{background:var(--jeok);color:#fff}
-.icover .ic-flag--pub{background:rgba(255,255,255,.94);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule-2)}
 
 /* explore all guides by category */
 .gcats{margin-top:58px;border-top:1px solid var(--ink);padding-top:20px}
@@ -136,6 +135,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
   .grow-title{font-size:21px}
   .grow-time{align-self:center}
   .grow-go{align-self:center}
+}
+/* card title above the cover (2026-12-17) */
+.cards .card--essay h3{margin:0 0 14px;min-height:calc(1.32em * 2)}
+.card-media + .deck-sm{margin-top:0}
+@media (max-width:760px){
+  .cards .card--essay h3{min-height:0;margin-bottom:12px}
 }</style>
 <script src="/assets/site.js" defer></script>
 </head>
@@ -240,14 +245,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         <div class="cards" id="gcards">
 
         <article class="card card--essay" data-cat="culture" data-no="03" data-status="published" data-min="5">
+          <h3><a href="/guides/eoljuk-a/">Why Koreans Drink Iced Americano in Winter</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/eoljuk-a/">
               <img src="/assets/guide-eoljuk-a.jpg" alt="Watercolour illustration of a young Korean in a dark winter coat and scarf holding a clear plastic cup of iced Americano on a snowy Seoul street at night, warm café light behind him." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 03</span><span>Culture · 5 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/eoljuk-a/">Why Koreans Drink Iced Americano in Winter</a></h3>
           <p class="deck-sm">Snow outside, ice in the cup. It’s short for 얼어 죽어도 아이스 아메리카노 — “even if I freeze to death, iced americano” — and it’s a small identity, not just an order.</p>
           <a class="card-go" href="/guides/eoljuk-a/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -260,14 +264,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
         <article class="card card--essay" data-cat="culture" data-no="04" data-status="published" data-min="6">
+          <h3><a href="/guides/jjimjilbang-yangmeori/">Jjimjilbang for Beginners: The Towel Sheep and Other Rules</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/jjimjilbang-yangmeori/">
               <img src="/assets/guide-jjimjilbang.jpg" alt="A bather seen from behind in a jjimjilbang hall, wearing the cotton uniform and a face towel folded into two sheep horns on the head, sitting cross-legged on the warm floor with a small bowl beside them." width="1122" height="1402" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 04</span><span>Culture · 6 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/jjimjilbang-yangmeori/">Jjimjilbang for Beginners: The Towel Sheep and Other Rules</a></h3>
           <p class="deck-sm">Two small towels, one yellow T-shirt, no shoes past the mat. Fold the towel into a sheep, find your locker number, and don’t be surprised when the sleeping hall is full at 2 a.m.</p>
           <a class="card-go" href="/guides/jjimjilbang-yangmeori/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -280,14 +283,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
         <article class="card card--essay" data-cat="culture" data-no="05" data-status="published" data-min="5">
+          <h3><a href="/guides/sseom/">Sseom: When “We’re Just Talking” Means Something Else</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/sseom/">
               <img src="/assets/guide-sseom.jpg" alt="Watercolour illustration of two young Koreans at a small café table at night, each looking down at a phone and smiling, two cups between them and Seoul’s street lights in the window behind." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 05</span><span>Culture · 5 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/sseom/">Sseom: When “We’re Just Talking” Means Something Else</a></h3>
           <p class="deck-sm">Not dating, not friends, but not nothing. It’s the weeks of late-night KakaoTalk and unnecessary walks home, before either of you says the word out loud.</p>
           <a class="card-go" href="/guides/sseom/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -300,14 +302,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
         <article class="card card--essay" data-cat="essentials" data-no="06" data-status="published" data-min="5">
+          <h3><a href="/guides/seoul-subway/">How to Ride the Seoul Subway Like a Local</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/seoul-subway/">
               <img src="/assets/guide-seoul-subway.jpg" alt="Watercolour illustration of a Seoul subway car at morning rush hour: commuters in winter coats standing and holding hand straps, with yellow priority seats empty near the door." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 06</span><span>Essentials · 5 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/seoul-subway/">How to Ride the Seoul Subway Like a Local</a></h3>
           <p class="deck-sm">Stand behind the yellow line, let the doors open, and say it when the car is full and you need to get past. The crowd opens, one shoulder at a time.</p>
           <a class="card-go" href="/guides/seoul-subway/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -320,14 +321,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
         <article class="card card--essay" data-cat="food" data-no="07" data-status="published" data-min="5">
+          <h3><a href="/guides/banchan/">Banchan: Why Your Table Fills Up Before You Order</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/banchan/">
               <img src="/assets/guide-banchan.jpg" alt="A Korean table laid with rice, soup and eight small bowls of banchan, including kimchi, bean sprouts, braised tofu and rolled egg, seen from above in warm light." width="1200" height="800" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 07</span><span>Food · 5 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/banchan/">Banchan: Why Your Table Fills Up Before You Order</a></h3>
           <p class="deck-sm">In a Korean restaurant the table fills before you say a word, and the refills are free. The only thing left to learn is how to ask for more.</p>
           <a class="card-go" href="/guides/banchan/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -340,14 +340,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
         <article class="card card--essay" data-cat="culture" data-no="08" data-status="published" data-min="6">
+          <h3><a href="/guides/nunchi/">Nunchi: Reading the Room, Korean Style</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/nunchi/">
               <img src="/assets/guide-nunchi.jpg" alt="Watercolour illustration of a Korean family dinner: a young man quietly pouring water into an elder’s glass while the others talk and laugh around a table full of small dishes." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 08</span><span>Culture · 6 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/nunchi/">Nunchi: Reading the Room, Korean Style</a></h3>
           <p class="deck-sm">The pause before an answer, the empty glass that needs refilling, the friend who changes the subject when the mood turns. It’s noticing all of it without being told.</p>
           <a class="card-go" href="/guides/nunchi/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -360,14 +359,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
         <article class="card card--essay" data-cat="essentials" data-no="09" data-status="published" data-min="5">
+          <h3><a href="/guides/olive-young/">What to Buy at Olive Young (Beyond the Tourist List)</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/olive-young/">
               <img src="/assets/guide-olive-young.jpg" alt="Watercolour illustration of a woman with a tote bag reaching for a skincare bottle on bright, tidy shelves of a Korean cosmetics store filled with pastel bottles, sheet mask packets and lip tints." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 09</span><span>Essentials · 5 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/olive-young/">What to Buy at Olive Young (Beyond the Tourist List)</a></h3>
           <p class="deck-sm">Skip the gift sets by the door. The shelf locals come back to is sunscreen, pimple patches, cleansing balm and one lip tint in a colour they actually finish.</p>
           <a class="card-go" href="/guides/olive-young/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -380,6 +378,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
 <article class="card card--essay" data-cat="k-art" data-no="11" data-status="new" data-min="6">
+          <h3><a href="/guides/hwagakjang/">Hwagakjang: Painting on Translucent Ox Horn</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/hwagakjang/">
               <img src="/assets/guide-hwagakjang.jpg" alt="A visitor in a pale trench coat looks along a hwagak cabinet whose door panels are painted with dragons, phoenixes, deer and peonies on translucent ox horn, the panels divided by thin white lines of bone." width="912" height="960" loading="eager">
@@ -387,7 +386,6 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
               <span class="ic-cap"><span>No. 11</span><span>K-Art · 6 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/hwagakjang/">Hwagakjang: Painting on Translucent Ox Horn</a></h3>
           <p class="deck-sm">Ox horn shaved to 0.4 mm, painted on the back, glued face-down to wood. The colour sits under the surface — which is why a two-hundred-year-old box still looks lit from inside.</p>
           <a class="card-go" href="/guides/hwagakjang/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -400,6 +398,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
 <article class="card card--essay" data-cat="food" data-no="02" data-status="new" data-min="5">
+          <h3><a href="/guides/triangle-kimbap/">How to Unwrap a Triangle Kimbap</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/triangle-kimbap/">
               <img src="/assets/guide-samgakgimbap.jpg" alt="A convenience-store cold case: triangle kimbap wrapped in black seaweed and gold-striped film on the middle shelf, rice bowls and dosirak trays around them, a pink discount strip across the front." width="1180" height="737" loading="eager">
@@ -407,7 +406,6 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
               <span class="ic-cap"><span>No. 02</span><span>Food · 5 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/triangle-kimbap/">How to Unwrap a Triangle Kimbap</a></h3>
           <p class="deck-sm">Pull the red strip, peel 2 and 3, press once. The seaweed stays sealed away from the rice until the last second — that is what the numbers on the plastic are for.</p>
           <a class="card-go" href="/guides/triangle-kimbap/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -420,14 +418,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
 <article class="card card--essay" data-cat="culture" data-no="01" data-status="published" data-min="4">
+          <h3><a href="/guides/jeong/">What Is Jeong? The Korean Word Subtitles Can’t Translate</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/jeong/">
               <img src="/assets/guide-jeong.jpg" alt="An elderly market seller slips one extra tangerine into a younger woman’s bag at a lantern-lit stall at dusk." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 01</span><span>Essay · 4 min</span></span>
             </a>
           </div>
-          <h3><a href="/guides/jeong/">What Is Jeong? The Korean Word Subtitles Can’t Translate</a></h3>
           <p class="deck-sm">It isn’t love and it isn’t friendship. It’s what makes someone hand you the last piece of fish and walk you to the bus stop without a word about it.</p>
           <a class="card-go" href="/guides/jeong/">Read the essay <span aria-hidden="true">→</span></a>
           <div class="kline">
@@ -440,14 +437,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         </article>
 
 <article class="card card--essay" data-cat="places" data-no="10" data-status="published" data-min="5">
+          <h3><a href="/stories/seoul-station/">Lost in Seoul Station? Someone Will Walk You There</a></h3>
           <div class="card-media">
             <a class="icover" href="/stories/seoul-station/">
               <img src="/hero-01.jpg" alt="A traveller with a suitcase holds two tangerines outside Seoul Station at night, wet pavement glowing under the lights." width="1536" height="1024" loading="eager">
-              <span class="ic-flag ic-flag--pub">Published</span>
               <span class="ic-cap"><span>No. 10</span><span>Story</span></span>
             </a>
           </div>
-          <h3><a href="/stories/seoul-station/">Lost in Seoul Station? Someone Will Walk You There</a></h3>
           <p class="deck-sm">Seoul Station is a city under a city, and every exit opens onto a different Seoul. The person who walks you there won’t point — she’ll say 따라오세요 and expect you to keep up.</p>
           <a class="card-go" href="/stories/seoul-station/">Read the story <span aria-hidden="true">→</span></a>
           <div class="kline">
