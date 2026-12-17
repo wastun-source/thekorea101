@@ -298,7 +298,11 @@
     /* Drama Decoder No. 02 — 어이가 없네, 2026-12-17, ko-kr-storyteller-9 */
     '어이가 없네.': 'drama02-basic.mp3',
     '그 상황이 좀 어이가 없더라고요.': 'drama02-polite.mp3',
-    '어이가 없어서 말이 안 나와요.': 'drama02-speechless.mp3'
+    '어이가 없어서 말이 안 나와요.': 'drama02-speechless.mp3',
+    /* Drama Decoder No. 03 — 아들아, 너는 계획이 다 있구나, 2026-12-17, ko-kr-storyteller-9 */
+    '아들아, 너는 계획이 다 있구나.': 'drama03-casual.mp3',
+    '와, 계획이 다 있으시네요.': 'drama03-polite.mp3',
+    '사실 나도 아무 계획이 없어.': 'drama03-joking.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
@@ -598,8 +602,8 @@
     if(!lab) return;
     var tab = labTabs.filter(function(t){ return t.getAttribute('data-lab') === lab; })[0];
     if(tab) selectLabTab(tab);
-    /* #drama-01 / #drama-02 — open that episode inside Drama Decoder */
-    var ddHit = /^drama-0?([12])$/.exec(hash || '');
+    /* #drama-01 / #drama-02 / #drama-03 — open that episode inside Drama Decoder */
+    var ddHit = /^drama-0?([123])$/.exec(hash || '');
     if(lab === 'drama' && ddHit){
       if(selectEpisode(ddHit[1])){
         var ddLand = function(){
