@@ -288,7 +288,17 @@
     '아이고.': 'story01-aigo.mp3',
     '여기 아니에요. 반대쪽 출구예요.': 'story01-yeogi-anieyo.mp3',
     '저기로 나가서 오른쪽으로 가세요. 오 분이면 돼요.': 'story01-jeogiro-nagaseo.mp3',
-    '정말 감사합니다.': 'story01-jeongmal-gamsahamnida.mp3'
+    '정말 감사합니다.': 'story01-jeongmal-gamsahamnida.mp3',
+    /* Drama Decoder No. 01 — 괜찮아요, 2026-12-17, ko-kr-storyteller-9
+       (one voice, three temperatures — the contrast is carried by the wording,
+       the pause and the ending, not by the speaker) */
+    '아, 나 진짜 괜찮아! 먼저 가!': 'drama01-casual.mp3',
+    '아니에요, 정말 괜찮아요. 조심해서 가세요.': 'drama01-polite.mp3',
+    '괜찮아요. 신경 쓰지 마세요.': 'drama01-hurt.mp3',
+    /* Drama Decoder No. 02 — 어이가 없네, 2026-12-17, ko-kr-storyteller-9 */
+    '어이가 없네.': 'drama02-basic.mp3',
+    '그 상황이 좀 어이가 없더라고요.': 'drama02-polite.mp3',
+    '어이가 없어서 말이 안 나와요.': 'drama02-speechless.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
@@ -505,6 +515,36 @@
     });
   });
 
+  /* ---------- Drama Decoder — the episode switcher (2026-12-17) ---------- */
+  var ddBtns = Array.prototype.slice.call(document.querySelectorAll('.dd-sw'));
+  var ddEps = Array.prototype.slice.call(document.querySelectorAll('.dd-ep'));
+  function selectEpisode(id){
+    var key = String(id);
+    if(key.length === 1) key = '0' + key;   /* #drama-2 and #drama-02 both land */
+    var target = null;
+    ddEps.forEach(function(e){ if(e.getAttribute('data-ep') === key) target = e; });
+    if(!target) return false;
+    ddEps.forEach(function(e){ e.hidden = (e !== target); });
+    ddBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-ep') === target.getAttribute('data-ep') ? 'true' : 'false'); });
+    return true;
+  }
+  var ddSwitch = document.querySelector('.dd-switch');
+  function scrollToDdSwitch(){
+    if(!ddSwitch) return;
+    var r = ddSwitch.getBoundingClientRect();
+    if(r.top >= 88 && r.bottom <= window.innerHeight) return;
+    var top = Math.max(0, r.top + window.scrollY - 92);
+    try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
+  }
+  ddBtns.forEach(function(ddBtn){
+    ddBtn.addEventListener('click', function(){
+      var id = ddBtn.getAttribute('data-ep');
+      if(!selectEpisode(id)) return;
+      try{ history.replaceState(null, '', '#drama-' + id); }catch(e){}
+      window.setTimeout(scrollToDdSwitch, 80);
+    });
+  });
+
   var labTabs = Array.prototype.slice.call(document.querySelectorAll('.lab-tab'));
   var labPanels = Array.prototype.slice.call(document.querySelectorAll('.lab-panel'));
 
@@ -545,7 +585,8 @@
     var want = params ? (params.get('tab') || '').toLowerCase() : '';
     var tabAlias = { daily:'daily', scene:'scenes', scenes:'scenes', vocabulary:'scenes', 'scene-vocabulary':'scenes',
                      nuance:'nu50', 'k-nuance':'nu50', 'k-nuance-50':'nu50', nu50:'nu50', quiz:'quiz',
-                     stories:'stories', story:'stories', 'from-the-stories':'stories', 'from-the-story':'stories' };
+                     stories:'stories', story:'stories', 'from-the-stories':'stories', 'from-the-story':'stories',
+                     drama:'drama', 'drama-decoder':'drama', decoder:'drama' };
     var hash = (window.location.hash || '').replace(/^#/, '');
     var target = hash ? document.getElementById(hash) : null;
     var panel = target && target.closest ? target.closest('.lab-panel') : null;
@@ -557,6 +598,21 @@
     if(!lab) return;
     var tab = labTabs.filter(function(t){ return t.getAttribute('data-lab') === lab; })[0];
     if(tab) selectLabTab(tab);
+    /* #drama-01 / #drama-02 — open that episode inside Drama Decoder */
+    var ddHit = /^drama-0?([12])$/.exec(hash || '');
+    if(lab === 'drama' && ddHit){
+      if(selectEpisode(ddHit[1])){
+        var ddLand = function(){
+          var sw = document.querySelector('.dd-switch');
+          if(!sw) return;
+          var top = sw.getBoundingClientRect().top + window.scrollY - 92;
+          try{ window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }catch(e){ window.scrollTo(0, Math.max(0, top)); }
+        };
+        window.setTimeout(ddLand, 90);
+        window.setTimeout(ddLand, 700);
+      }
+      return;
+    }
     /* #story-01 / #story-02 — open that story inside From the Stories */
     var story = target && target.closest ? target.closest('.st-story') : null;
     if(story){
