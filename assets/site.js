@@ -1212,4 +1212,106 @@
       nl.querySelector('.nl-done').focus();
     });
   }
+
+  /* ---------- Books · release alert (2026-12-17) ----------
+     Static site, so the address is kept in this browser and the done screen
+     hands the same request to the visitor's mail app for the desk. */
+  (function(){
+    var sec = document.getElementById('release-alert');
+    var form = document.getElementById('raForm');
+    if(!sec || !form) return;
+    var email = document.getElementById('raEmail');
+    var row = email && email.closest ? email.closest('.bk-input-row') : null;
+    var msg = document.getElementById('raMsg');
+    var done = document.getElementById('raDone');
+    var who = document.getElementById('raDoneWho');
+    var listEl = document.getElementById('raDoneList');
+    var mailto = document.getElementById('raMailto');
+    var again = document.getElementById('raAgain');
+    var KEY = 'k101.books.release-alert.v1';
+    var NAMES = { all:'All books', stories:'Short stories', korean:'Korean learning', guides:'101 Guides' };
+    var picks = Array.prototype.slice.call(form.querySelectorAll('.bk-pick input[type="checkbox"]'));
+    var all = form.querySelector('.bk-pick input[data-interest="all"]');
+
+    var paint = function(){
+      picks.forEach(function(b){
+        var lab = b.closest ? b.closest('.bk-pick') : null;
+        if(lab) lab.classList.toggle('is-on', !!b.checked);
+        if(b !== all){
+          b.disabled = !!(all && all.checked);
+          if(lab) lab.classList.toggle('is-off', !!b.disabled);
+        }
+      });
+    };
+    picks.forEach(function(b){
+      b.addEventListener('change', function(){
+        if(b === all){
+          if(b.checked) picks.forEach(function(o){ if(o !== all) o.checked = false; });
+        }else if(b.checked && all){
+          all.checked = false;
+        }
+        if(msg) msg.textContent = '';
+        paint();
+      });
+    });
+    paint();
+
+    var chosen = function(){
+      if(all && all.checked) return ['all'];
+      return picks.filter(function(b){ return b !== all && b.checked; })
+                  .map(function(b){ return b.getAttribute('data-interest'); });
+    };
+    var namesOf = function(keys){ return keys.map(function(k){ return NAMES[k] || k; }); };
+
+    if(email){
+      email.addEventListener('input', function(){
+        if(row) row.classList.remove('is-bad');
+        if(msg) msg.textContent = '';
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = email ? (email.value || '').trim() : '';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+        if(msg) msg.textContent = 'Check the email address — one “@” and a dot after it.';
+        if(row) row.classList.add('is-bad');
+        if(email) email.focus();
+        return;
+      }
+      var keys = chosen();
+      if(!keys.length){
+        if(msg) msg.textContent = 'Choose at least one shelf — or leave “All books” ticked.';
+        return;
+      }
+      if(row) row.classList.remove('is-bad');
+      if(msg) msg.textContent = '';
+
+      try{
+        var saved = JSON.parse(window.localStorage.getItem(KEY) || '[]');
+        if(!Array.isArray(saved)) saved = [];
+        saved.push({ email:v, books:keys, at:new Date().toISOString() });
+        window.localStorage.setItem(KEY, JSON.stringify(saved));
+      }catch(err){}
+
+      var names = namesOf(keys);
+      if(who) who.textContent = v;
+      if(listEl) listEl.textContent = names.join(' · ');
+      if(mailto){
+        var subject = 'Release alert — The Korea 101 Books (' + names.join(', ') + ')';
+        var body = 'Please add me to the release alert for The Korea 101 books.\n\n'
+          + 'Email: ' + v + '\n'
+          + 'Books: ' + names.join(', ') + '\n\n'
+          + 'Sent from https://thekorea101.com/books/';
+        mailto.href = 'mailto:wastun@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      sec.classList.add('is-done');
+      if(done) done.focus();
+    });
+
+    if(again) again.addEventListener('click', function(){
+      sec.classList.remove('is-done');
+      if(email){ email.focus(); email.select(); }
+    });
+  })();
 })();
