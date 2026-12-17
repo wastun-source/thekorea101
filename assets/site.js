@@ -561,12 +561,15 @@
     var story = target && target.closest ? target.closest('.st-story') : null;
     if(story){
       selectStory(story.getAttribute('data-story'));
-      /* a story block is taller than the screen — land on its header, not its middle */
-      window.setTimeout(function(){
+      /* a story block is taller than the screen — land on its header, not its middle.
+         Twice: fonts and the panel's own reflow can shift the page after the first pass. */
+      var landOnHead = function(){
         var head = story.querySelector('.st-head') || story;
         var top = head.getBoundingClientRect().top + window.scrollY - 92;
         try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
-      }, 90);
+      };
+      window.setTimeout(landOnHead, 90);
+      window.setTimeout(landOnHead, 800);
       return;
     }
     if(target){
