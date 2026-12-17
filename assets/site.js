@@ -280,7 +280,15 @@
     '왔는가.': 'story02-wanneunga.mp3',
     '뒤통수': 'story02-dwitongsu.mp3',
     '제 일 하느라 바쁘지.': 'story02-je-il-haneura.mp3',
-    '외투가 얇네.': 'story02-oetuga-yalne.mp3'
+    '외투가 얇네.': 'story02-oetuga-yalne.mp3',
+    /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
+       (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
+    '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
+    '어디 가세요?': 'story01-eodi-gaseyo.mp3',
+    '아이고.': 'story01-aigo.mp3',
+    '여기 아니에요. 반대쪽 출구예요.': 'story01-yeogi-anieyo.mp3',
+    '저기로 나가서 오른쪽으로 가세요. 오 분이면 돼요.': 'story01-jeogiro-nagaseo.mp3',
+    '정말 감사합니다.': 'story01-jeongmal-gamsahamnida.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
@@ -460,6 +468,43 @@
     });
   });
 
+  /* ---------- From the Stories — the story switcher (2026-12-17) ---------- */
+  var stBtns = Array.prototype.slice.call(document.querySelectorAll('.st-sw'));
+  var stStories = Array.prototype.slice.call(document.querySelectorAll('.st-story'));
+  function selectStory(id){
+    var target = null;
+    stStories.forEach(function(s){ if(s.getAttribute('data-story') === String(id)) target = s; });
+    if(!target) return;
+    stStories.forEach(function(s){ s.hidden = (s !== target); });
+    stBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-story') === target.getAttribute('data-story') ? 'true' : 'false'); });
+  }
+  var stSwitch = document.querySelector('.st-switch');
+  function scrollToSwitch(){
+    if(!stSwitch) return;
+    var r = stSwitch.getBoundingClientRect();
+    if(r.top >= 88 && r.bottom <= window.innerHeight) return;
+    var top = Math.max(0, r.top + window.scrollY - 92);
+    try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
+  }
+  stBtns.forEach(function(stBtn){
+    stBtn.addEventListener('click', function(){
+      var id = stBtn.getAttribute('data-story');
+      selectStory(id);
+      try{ history.replaceState(null, '', '#story-' + id); }catch(e){}
+      /* after the swap, let layout settle, then bring the switch back into view */
+      window.setTimeout(scrollToSwitch, 80);
+    });
+  });
+  /* Quick check — the summary says what the tap will do */
+  Array.prototype.forEach.call(document.querySelectorAll('.st-qa'), function(d){
+    var sm = d.querySelector('summary');
+    if(!sm) return;
+    var showText = sm.textContent;
+    d.addEventListener('toggle', function(){
+      sm.textContent = d.open ? 'Hide answer' : showText;
+    });
+  });
+
   var labTabs = Array.prototype.slice.call(document.querySelectorAll('.lab-tab'));
   var labPanels = Array.prototype.slice.call(document.querySelectorAll('.lab-panel'));
 
@@ -474,7 +519,9 @@
       p.hidden = !on;
       if(on){ p.classList.remove('is-in'); void p.offsetWidth; p.classList.add('is-in'); }
     });
-    if(tab.getAttribute('data-lab') === 'quiz') startQuizClock();
+    /* the quiz clock is set up further down the file, so a deep link waits one tick
+       for it to exist instead of throwing here and stopping the rest of the script */
+    if(tab.getAttribute('data-lab') === 'quiz') window.setTimeout(startQuizClock, 0);
   }
   if(labTabs.length){
     labTabs.forEach(function(tab, i){
@@ -497,7 +544,8 @@
     try{ params = new URLSearchParams(window.location.search || ''); }catch(e){ params = null; }
     var want = params ? (params.get('tab') || '').toLowerCase() : '';
     var tabAlias = { daily:'daily', scene:'scenes', scenes:'scenes', vocabulary:'scenes', 'scene-vocabulary':'scenes',
-                     nuance:'nu50', 'k-nuance':'nu50', 'k-nuance-50':'nu50', nu50:'nu50', quiz:'quiz' };
+                     nuance:'nu50', 'k-nuance':'nu50', 'k-nuance-50':'nu50', nu50:'nu50', quiz:'quiz',
+                     stories:'stories', story:'stories', 'from-the-stories':'stories', 'from-the-story':'stories' };
     var hash = (window.location.hash || '').replace(/^#/, '');
     var target = hash ? document.getElementById(hash) : null;
     var panel = target && target.closest ? target.closest('.lab-panel') : null;
@@ -509,6 +557,18 @@
     if(!lab) return;
     var tab = labTabs.filter(function(t){ return t.getAttribute('data-lab') === lab; })[0];
     if(tab) selectLabTab(tab);
+    /* #story-01 / #story-02 — open that story inside From the Stories */
+    var story = target && target.closest ? target.closest('.st-story') : null;
+    if(story){
+      selectStory(story.getAttribute('data-story'));
+      /* a story block is taller than the screen — land on its header, not its middle */
+      window.setTimeout(function(){
+        var head = story.querySelector('.st-head') || story;
+        var top = head.getBoundingClientRect().top + window.scrollY - 92;
+        try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
+      }, 90);
+      return;
+    }
     if(target){
       window.setTimeout(function(){
         if(!target.getBoundingClientRect) return;
@@ -568,7 +628,7 @@
     quizBarEl.style.width = Math.max(0, (quiz.left / QUIZ_MS) * 100) + '%';
   }
   function startQuizClock(){
-    if(!quizOpts.length || quiz.answered || quiz.timer || quiz.ran) return;
+    if(!quizOpts || !quiz || !quizOpts.length || quiz.answered || quiz.timer || quiz.ran) return;
     quiz.ran = true;
     quiz.timer = setInterval(function(){
       quiz.left = Math.max(0, quiz.left - 100);
