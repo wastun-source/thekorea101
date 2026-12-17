@@ -328,20 +328,23 @@ section[id]{scroll-margin-top:92px}
 .lab-title em{font-style:italic;color:var(--ink-2)}
 .lab-sub{font-size:12.5px;line-height:1.85;color:var(--muted);margin:0;max-width:38ch}
 .lab-sub b{font-weight:400;color:var(--ink-2)}
-/* tabs */
-.lab-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;margin-top:20px;border-bottom:1px solid var(--rule)}
-.lab-tab{position:relative;min-width:0;display:block;padding:13px clamp(10px,1.25vw,18px) 14px;border:0;background:none;cursor:pointer;text-align:left;color:var(--muted);transition:color .3s,background .35s}
+/* tabs — six tabs, 3 × 2 from tablet up (2026-12-17), 2 × 3 on a phone */
+.lab-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:20px;border-bottom:1px solid var(--rule)}
+.lab-tab{position:relative;min-width:0;display:block;padding:13px clamp(10px,1.25vw,18px) 14px;border:0;background:none;cursor:pointer;text-align:left;color:#3D3832;transition:color .3s,background .35s,box-shadow .35s}
 .lab-tab + .lab-tab{border-left:1px solid var(--rule)}
-.lab-tab .n{display:inline-block;font-size:8.5px;letter-spacing:.2em;color:#B4B1A9;margin-right:9px;vertical-align:1px;font-variant-numeric:tabular-nums;transition:color .3s}
-.lab-tab .t{font-family:var(--serif);font-size:clamp(14.5px,1.5vw,18.5px);line-height:1.2;letter-spacing:.005em;overflow-wrap:break-word}
-.lab-tab .k{display:block;font-family:var(--serif-kr);font-size:10.5px;letter-spacing:.1em;color:#A8A59D;margin-top:4px;transition:color .3s}
-.lab-tab:hover{color:var(--ink-2)}
-.lab-tab:hover .k{color:var(--muted)}
-.lab-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--hwang);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.75,.2,1)}
-.lab-tab[aria-selected="true"]{color:var(--ink);background:linear-gradient(to top,rgba(198,147,58,.085),rgba(198,147,58,0) 74%)}
-.lab-tab[aria-selected="true"] .n{color:var(--hwang)}
-.lab-tab[aria-selected="true"] .k{color:var(--muted)}
-.lab-tab[aria-selected="true"]::after{transform:none}
+.lab-tab .n{display:inline-block;font-size:9px;letter-spacing:.18em;color:#6E6658;margin-right:9px;vertical-align:1px;font-variant-numeric:tabular-nums;transition:color .3s}
+.lab-tab .t{font-family:var(--serif);font-size:clamp(14.5px,1.5vw,18.5px);line-height:1.2;letter-spacing:.005em;overflow-wrap:break-word;color:inherit}
+.lab-tab .k{display:block;font-family:var(--serif-kr);font-size:11px;letter-spacing:.06em;color:#5A5449;margin-top:5px;transition:color .3s}
+.lab-tab:hover{color:#1A1815;background:#F8F5EC}
+.lab-tab:hover .n{color:#544E42}
+.lab-tab:hover .k{color:#453F36}
+.lab-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(198,147,58,.7);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.75,.2,1),background .3s}
+.lab-tab:hover::after{transform:scaleX(1)}
+.lab-tab[aria-selected="true"]{color:#1A1815;background:linear-gradient(to top,rgba(198,147,58,.16),rgba(198,147,58,.055) 68%,rgba(198,147,58,.02));box-shadow:inset 0 0 0 1px rgba(198,147,58,.3)}
+.lab-tab[aria-selected="true"] .n{color:#8F6A22}
+.lab-tab[aria-selected="true"] .k{color:#4A453E}
+.lab-tab[aria-selected="true"]:hover{color:#1A1815;background:linear-gradient(to top,rgba(198,147,58,.2),rgba(198,147,58,.075) 68%,rgba(198,147,58,.03));box-shadow:inset 0 0 0 1px rgba(198,147,58,.42)}
+.lab-tab[aria-selected="true"]::after{transform:none;background:var(--hwang);height:3px}
 .lab-panel{padding-top:34px}
 .lab-panel[hidden]{display:none}
 .lab-panel.is-in{animation:panelIn .42s ease both}
@@ -1681,13 +1684,13 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 }
 
 /* ---------- Learn Korean · Drama Decoder — one word, three temperatures (2026-12-17) ---------- */
-/* tab bar: six tabs — 6 across on a wide desktop, 3 × 2 in the middle, 2 × 3 on a phone */
-@media (min-width:761px) and (max-width:1179px){
-  .lab-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* tab bar: six tabs — 3 × 2 from tablet up (2026-12-17), 2 × 3 on a phone */
+@media (min-width:761px){
   .lab-tab:nth-child(3n+1){border-left:0}
-  .lab-tab:nth-child(3n+2),.lab-tab:nth-child(3n){border-left:1px solid var(--rule)}
   .lab-tab:nth-child(n+4){border-top:1px solid var(--rule)}
-  .lab-tab .t{font-size:clamp(14.5px,1.75vw,17px)}
+  .lab-tab{padding:15px clamp(14px,1.4vw,22px) 16px}
+  .lab-tab .t{font-size:clamp(15px,1.3vw,18.5px)}
+  .lab-tab .k{font-size:11.5px;letter-spacing:.06em}
 }
 .dd-ep{padding-top:30px}
 .dd-head{padding-bottom:22px;border-bottom:1px solid var(--ink)}
