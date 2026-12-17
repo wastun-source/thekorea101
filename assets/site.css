@@ -1773,6 +1773,7 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .dd-tell-s{margin:0;font-family:var(--serif-kr);font-size:15px;line-height:1.45;color:var(--ink);word-break:keep-all}
 .dd-tell-r{font-size:11.8px;line-height:1.75;color:var(--muted);margin:5px 0 0;word-break:keep-all}
 .dd-tell-r span[lang="ko"]{font-family:var(--serif-kr);font-size:12.3px;color:var(--ink-2)}
+.dd-tell-r .rom,.dd-note .rom{font-family:var(--serif);font-style:italic;letter-spacing:.02em;color:var(--muted)}
 
 @media (max-width:1000px){
   .dd-cases{grid-template-columns:1fr}
