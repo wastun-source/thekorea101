@@ -281,6 +281,16 @@
     '뒤통수': 'story02-dwitongsu.mp3',
     '제 일 하느라 바쁘지.': 'story02-je-il-haneura.mp3',
     '외투가 얇네.': 'story02-oetuga-yalne.mp3',
+    /* From the Stories No. 03 — 운수 좋은 날 Part 1, 2026-12-19
+       (the wife's line in ko-kr-storyteller-9; the rest in ko-kr-assistant-5) */
+    '오늘은 나가지 말아요. 내가 이렇게 아픈데…': 'story03-oneul-nagaji-marayo.mp3',
+    '압다, 별 소리를 다 하는군.': 'story03-appa-byeol-sori.mp3',
+    '내가 집에 붙어 있으면 누가 먹여 살릴 줄 알아?': 'story03-nuguga-myeogyeo.mp3',
+    '팔십 전이라…. 오늘은 아내에게 설렁탕 한 그릇 사다 줄 수 있겠어.': 'story03-seolleongtang-han-geureut.mp3',
+    '남대문 정거장까지 얼마요?': 'story03-namdaemun-jeonggeojang.mp3',
+    '일 원 오십 전만 주십시오.': 'story03-il-won-o-sip-jeon.mp3',
+    '그러면 달라는 대로 줄 테니 빨리 가요.': 'story03-dalla-neun-daero.mp3',
+    '오늘처럼 운이 좋은 날은 다시 없을지도 모르지.': 'story03-unsu-joheun-nal.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',

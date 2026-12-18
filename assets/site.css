@@ -1896,3 +1896,59 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
   .dd-careful{padding:14px 16px 15px}
   .dd-rom{grid-column:1;font-size:11.5px}
 }
+
+/* ---------- Stories · level tags, 3-step structure & K-Culture Roots (2026-12-19) ---------- */
+.lv-tag{display:inline-flex;align-items:center;gap:7px;padding:4px 9px 3px;border:1px solid var(--rule-2);background:#fff;font-family:var(--sans);font-size:9px;letter-spacing:.15em;text-transform:uppercase;line-height:1.4;color:var(--ink-2)}
+.lv-tag::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--cheong)}
+.lv-tag--2{color:var(--cheong);border-color:rgba(35,61,91,.26)}
+.lv-tag--3{color:#7A5A1F;border-color:rgba(198,147,58,.55)}
+.lv-tag--3::before{background:var(--hwang)}
+.rail-lv{margin:12px 0 0}
+.rail-lv .lv-tag{font-size:8px;letter-spacing:.13em;white-space:normal}
+.card .lv-tag{margin:10px 0 0}
+
+/* K-Culture Roots — classic series culture essay */
+.k-roots{padding:92px 0 88px;border-top:1px solid var(--rule);background:var(--paper-2)}
+.k-roots-inner{max-width:920px;margin-inline:auto}
+.k-roots-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+.k-roots-eyebrow::before{content:"";width:20px;height:2px;background:var(--hwang);flex:0 0 auto}
+.k-roots-eyebrow span{font-family:var(--serif-kr);font-size:11px;letter-spacing:.18em;text-transform:none;color:var(--muted)}
+.k-roots h2{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.4vw,44px);line-height:1.08;letter-spacing:-.012em;margin:16px 0 0;max-width:22ch}
+.k-roots-lead{font-size:15.5px;line-height:1.9;color:var(--ink-2);margin:20px 0 0;max-width:64ch}
+.k-roots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:42px}
+.k-root{background:#fff;padding:26px 26px 28px;min-width:0}
+.k-root-no{margin:0;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#8A8680}
+.k-root h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.22;letter-spacing:-.005em;margin:9px 0 0}
+.k-root p:last-child{font-size:13px;line-height:1.86;color:var(--ink-2);margin:12px 0 0;word-break:keep-all}
+.k-roots-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 0}
+.k-roots-terms div{background:#fff;padding:14px 18px 15px;min-width:0}
+.k-roots-terms dt{margin:0;font-family:var(--serif-kr);font-size:15px;line-height:1.35;color:var(--ink)}
+.k-roots-terms dt span{font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.03em;color:var(--muted);margin-left:7px}
+.k-roots-terms dd{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+@media (max-width:760px){
+  .k-roots{padding:64px 0 60px}
+  .k-roots-grid{grid-template-columns:1fr;margin-top:30px}
+  .k-root{padding:22px 20px 24px}
+  .k-roots-terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){
+  .k-roots-terms{grid-template-columns:1fr}
+}
+
+/* Learn Korean · From the Stories — three story cards & Story 03 vocabulary grid (2026-12-19) */
+@media (min-width:761px){
+  .st-switch{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.st-vocab{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.st-v{background:#fff;padding:20px 22px 22px;min-width:0;display:flex;flex-direction:column}
+.st-v-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.st-v-word{margin:0;font-family:var(--serif-kr);font-weight:500;font-size:20px;line-height:1.3;color:var(--ink)}
+.st-v-word span{font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.03em;color:var(--muted);margin-left:8px}
+.st-v-tag{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--cheong);white-space:nowrap}
+.st-v-en{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.st-v-note{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:12px;line-height:1.78;color:var(--muted);word-break:keep-all}
+.st-v-note b{font-weight:500;color:var(--ink-2)}
+@media (max-width:760px){
+  .st-vocab{grid-template-columns:1fr}
+  .st-v{padding:18px 18px 19px}
+}

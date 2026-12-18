@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stories — The Korea 101</title>
-<meta name="description" content="Short stories from Seoul, printed in English and in the Korean original. Read today’s story or start from the archive.">
+<meta name="description" content="Short stories from Seoul in three reading levels — First Steps, Deeper Nuance and Reimagined Classics — in English and in Korean, sentence for sentence.">
 <link rel="canonical" href="https://thekorea101.com/stories/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Korea 101">
@@ -20,6 +20,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<style id="stories-levels">
+/* ===== Stories · level filter structure (2026-12-19) ===== */
+#sfTop{scroll-margin-top:96px;margin-bottom:0}
+.sf .sf-t{font-size:8px;letter-spacing:.1em;color:#B4B1A9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sf[aria-pressed="true"] .sf-t{color:var(--muted)}
+.gf::after{background:var(--cheong)}
+.gf[aria-pressed="true"] .n{color:var(--cheong)}
+.sf[data-filter="level-3"]::after{background:var(--hwang)}
+.sf[data-filter="level-3"][aria-pressed="true"] .n{color:var(--hwang)}
+.sf-guide{margin:0 0 40px;padding:13px 0 0;border-top:1px solid var(--rule);font-size:11.5px;line-height:1.8;color:var(--muted)}
+@media (max-width:760px){
+  .sf .sf-t{display:none}
+  .sf-guide{margin-bottom:30px;font-size:11px}
+}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9839670879213811" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NSJXL3MMB3"></script>
@@ -76,7 +91,7 @@
     <div class="wrap">
       <p class="ph-eyebrow">Stories <span>이야기</span></p>
       <h1 class="ph-title" id="pageTitle">Every story, in two languages</h1>
-      <p class="ph-sub">One short story from Seoul — English first, then the Korean original, sentence for sentence. Free to read, no sign-up.</p>
+      <p class="ph-sub">One short story from Seoul — English first, then the Korean original, sentence for sentence. Three reading levels, free to read, no sign-up.</p>
     </div>
   </section>
 
@@ -84,29 +99,53 @@
     <div class="wrap">
       <div class="section-head">
         <h2>The archive <span class="sub">Stories</span></h2>
-        <span class="archive">Two stories to date</span>
+        <span class="archive">Three stories · three levels</span>
       </div>
 
-      <div class="cards cards--two">
-        <article class="card">
+      <div class="gfhead" id="sfTop">
+        <div class="gfilters" role="group" aria-label="Filter stories by level">
+          <button class="gf sf" type="button" data-filter="all" aria-pressed="true">All<span class="sf-t">Every level</span><span class="n">3</span></button>
+          <button class="gf sf" type="button" data-filter="level-1" aria-pressed="false">Level 1 · First Steps<span class="sf-t">TOPIK 2–3</span><span class="n">0</span></button>
+          <button class="gf sf" type="button" data-filter="level-2" aria-pressed="false">Level 2 · Deeper Nuance<span class="sf-t">TOPIK 3–4</span><span class="n">2</span></button>
+          <button class="gf sf" type="button" data-filter="level-3" aria-pressed="false">Level 3 · Reimagined Classics<span class="sf-t">TOPIK 4–5</span><span class="n">1</span></button>
+        </div>
+        <p class="gf-status" id="sfStatus" role="status" aria-live="polite">3 stories</p>
+      </div>
+      <p class="sf-guide" id="sfGuide">Level 1 · First Steps (TOPIK 2–3) — 800–1,000 Korean characters · 3 min   ·   Level 2 · Deeper Nuance (TOPIK 3–4) — 1,500–2,000 · 5 min   ·   Level 3 · Reimagined Classics (TOPIK 4–5) — 1,200–1,500 per part · 4 min</p>
+
+      <div class="cards cards--two" id="scards">
+        <article class="card" data-level="level-3">
+          <a class="card-link" href="/stories/lucky-day-01/">
+            <span class="card-media"><img src="/assets/issue-03.jpg" alt="Watercolour illustration of a rainy 1920s Gyeongseong alley: a thin rickshaw puller in a patched jacket and cloth cap, seen from behind, hauls a wooden rickshaw over wet stone paving between tiled-roof houses toward an old city gate in the mist." loading="lazy"></span>
+            <span class="card-kind is-story">Story<span class="dot"></span>No. 03</span>
+            <span class="lv-tag lv-tag--3">Level 3 · Classic Series · Part 1 of 3</span>
+            <h3>운수 좋은 날 — 1부: 비 오는 날 아침, 뜻밖의 손님<span class="en">A Lucky Day — Part 1: Rainy Morning &amp; an Unexpected Fare</span></h3>
+            <p class="deck-sm">A half-frozen rain falls on Gyeongseong, and a rickshaw puller with a sick wife at home steps out to meet his luck — thirty jeon, fifty jeon, and then a student who must catch a train.</p>
+            <span class="card-foot"><span>Dec 19, 2026 · 4 min</span><i aria-hidden="true">→</i></span>
+          </a>
+        </article>
+        <article class="card" data-level="level-2">
           <a class="card-link" href="/stories/barbers-mirror/">
             <span class="card-media"><img src="/assets/issue-02.jpg" alt="Watercolour: an old barber cutting a man’s hair in a small shop, seen through a mirror." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 02</span>
+            <span class="lv-tag lv-tag--2">Level 2 · TOPIK 3–4</span>
             <h3>이발소 거울 속의 뒤통수<span class="en">The Back of His Head in the Barber’s Mirror</span></h3>
             <p class="deck-sm">A father, a son, and thirty years of the same chair beneath the same clock.</p>
             <span class="card-foot"><span>Dec 17, 2026 · 5 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-level="level-2">
           <a class="card-link" href="/stories/seoul-station/">
             <span class="card-media"><img src="/hero-01.jpg" alt="Watercolour illustration: a traveller with a suitcase holding two tangerines under the lights of a Seoul Station exit, as a woman in a navy quilted coat walks away with a bag of green onions." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 01</span>
+            <span class="lv-tag lv-tag--2">Level 2 · TOPIK 3–4</span>
             <h3>서울역의 잘못된 출구<span class="en">The Wrong Exit at Seoul Station</span></h3>
             <p class="deck-sm">A stranger carrying green onions and tangerines walked her across a station the size of a small town — then pressed two pieces of fruit into her hand.</p>
             <span class="card-foot"><span>Dec 14, 2026 · 5 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
       </div>
+      <p class="gf-empty" id="sfEmpty" hidden>No stories at this level yet — the first ones are being written.</p>
     </div>
   </section>
 </main>
@@ -149,5 +188,80 @@
   </div>
 </footer>
 
+<script id="stories-levels-js">/* ===== Stories · level filter (2026-12-19) ===== */
+(function(){
+  'use strict';
+  function init(){
+    var grid = document.getElementById('scards');
+    if(!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-level]'));
+    var btns = Array.prototype.slice.call(document.querySelectorAll('.sf'));
+    var statusEl = document.getElementById('sfStatus');
+    var guideEl = document.getElementById('sfGuide');
+    var emptyEl = document.getElementById('sfEmpty');
+    var NAMES = { 'all':'All stories', 'level-1':'Level 1 · First Steps', 'level-2':'Level 2 · Deeper Nuance', 'level-3':'Level 3 · Reimagined Classics' };
+    var GUIDES = {
+      'all':'Level 1 · First Steps (TOPIK 2–3) — 800–1,000 Korean characters · 3 min   ·   Level 2 · Deeper Nuance (TOPIK 3–4) — 1,500–2,000 · 5 min   ·   Level 3 · Reimagined Classics (TOPIK 4–5) — 1,200–1,500 per part · 4 min',
+      'level-1':'Level 1 · First Steps (TOPIK 2–3) — 800–1,000 Korean characters, about 3 minutes. Short sentences and everyday words.',
+      'level-2':'Level 2 · Deeper Nuance (TOPIK 3–4) — 1,500–2,000 Korean characters, about 5 minutes. Feelings and meanings beneath the surface.',
+      'level-3':'Level 3 · Reimagined Classics (TOPIK 4–5) — 1,200–1,500 Korean characters per part, about 4 minutes. Korean modern classics retold in three parts, with K-Culture Roots.'
+    };
+
+    var counts = { all: cards.length };
+    cards.forEach(function(c){ var k = c.getAttribute('data-level'); counts[k] = (counts[k] || 0) + 1; });
+    btns.forEach(function(b){
+      var n = b.querySelector('.n'), k = b.getAttribute('data-filter');
+      if(n && typeof counts[k] === 'number') n.textContent = String(counts[k]);
+    });
+
+    var current = 'all';
+    function apply(key){
+      var shown = 0;
+      cards.forEach(function(card){
+        var on = (key === 'all' || card.getAttribute('data-level') === key);
+        card.hidden = !on;
+        if(on) shown++;
+      });
+      if(statusEl) statusEl.textContent = (key === 'all')
+        ? shown + (shown === 1 ? ' story' : ' stories')
+        : NAMES[key] + ' · ' + shown + (shown === 1 ? ' story' : ' stories');
+      if(guideEl) guideEl.textContent = GUIDES[key] || GUIDES.all;
+      if(emptyEl) emptyEl.hidden = (shown !== 0);
+      current = key;
+    }
+
+    var busy = false;
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var key = btn.getAttribute('data-filter');
+        if(!key || key === current || busy) return;
+        busy = true;
+        btns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        grid.classList.add('is-swapping');
+        window.setTimeout(function(){
+          apply(key);
+          void grid.offsetWidth;
+          grid.classList.remove('is-swapping');
+          window.setTimeout(function(){ busy = false; }, 190);
+        }, 170);
+      });
+    });
+
+    /* deep link: /stories/?level=level-3 */
+    try{
+      var p = new URLSearchParams(window.location.search || '');
+      var want = (p.get('level') || '').toLowerCase();
+      var hit = btns.filter(function(b){ return b.getAttribute('data-filter') === want; })[0];
+      if(hit){
+        btns.forEach(function(b){ b.setAttribute('aria-pressed', b === hit ? 'true' : 'false'); });
+        apply(want);
+        return;
+      }
+    }catch(e){}
+    apply('all');
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();</script>
 </body>
 </html>
