@@ -1925,6 +1925,7 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .k-roots-terms dt{margin:0;font-family:var(--serif-kr);font-size:15px;line-height:1.35;color:var(--ink)}
 .k-roots-terms dt span{font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.03em;color:var(--muted);margin-left:7px}
 .k-roots-terms dd{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.k-roots-src{margin:22px 0 0;font-size:11px;line-height:1.75;color:var(--muted);word-break:keep-all}
 @media (max-width:760px){
   .k-roots{padding:64px 0 60px}
   .k-roots-grid{grid-template-columns:1fr;margin-top:30px}
