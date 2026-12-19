@@ -1953,3 +1953,24 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
   .st-vocab{grid-template-columns:1fr}
   .st-v{padding:18px 18px 19px}
 }
+
+/* Stories · A Lucky Day series navigation + continue links (2026-12-19) */
+.continue-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.series-nav{padding:56px 0 60px;border-top:1px solid var(--rule);background:#fff}
+.series-eyebrow{margin:0;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+.series-eyebrow span{font-family:var(--serif-kr);font-size:11px;letter-spacing:.18em;text-transform:none;color:var(--muted);margin-left:10px}
+.series-title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.008em;margin:10px 0 0}
+.series-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
+.series-item{display:flex;flex-direction:column;gap:4px;min-width:0;padding:18px 20px 17px;background:#fff;text-decoration:none;color:var(--ink);transition:background .3s}
+a.series-item:hover{background:var(--paper-3)}
+.series-no{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cheong)}
+.series-name{font-family:var(--serif);font-size:clamp(16px,1.5vw,19px);line-height:1.25;letter-spacing:.005em}
+.series-kr{font-family:var(--serif-kr);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.series-go{margin-top:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.series-item.is-current{background:var(--paper-3);box-shadow:inset 0 -2px 0 var(--cheong)}
+.series-item.is-current .series-no{color:var(--ink)}
+@media (max-width:760px){
+  .series-nav{padding:44px 0 46px}
+  .series-list{grid-template-columns:1fr}
+  .series-item{padding:15px 16px 14px}
+}

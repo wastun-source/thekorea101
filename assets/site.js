@@ -291,6 +291,29 @@
     '일 원 오십 전만 주십시오.': 'story03-il-won-o-sip-jeon.mp3',
     '그러면 달라는 대로 줄 테니 빨리 가요.': 'story03-dalla-neun-daero.mp3',
     '오늘처럼 운이 좋은 날은 다시 없을지도 모르지.': 'story03-unsu-joheun-nal.mp3',
+    /* From the Stories No. 04 — 운수 좋은 날 Part 2, 2026-12-19
+       (the caped woman's snaps in ko-kr-storyteller-9; the rest in ko-kr-assistant-5) */
+    '아씨, 인력거 아니 타시랍시요?': 'story04-assi-innyeokgeo.mp3',
+    '왜 이래, 남 귀찮게!': 'story04-nam-gwichanke.mp3',
+    '거스름돈은 됐소. 비 오는 날 고생했소.': 'story04-geoseureumdon.mp3',
+    '오늘 내가 돈을 막 벌었어. 참 오늘 운수가 좋았느니.': 'story04-unsu-joanneuni.mp3',
+    '우리 마누라가 죽었다네.': 'story04-manura-jugeotdanne.mp3',
+    '죽기는 누가 죽어. 생때같이 살아만 있단다.': 'story04-saengttaegachi.mp3',
+    '이놈아, 내가 미쳤다고 집에 안 들어가니?': 'story04-michyeotdago.mp3',
+    '왜 남을 이렇게 귀찮게 굴어!': 'story04-gwichanke-gulgeo.mp3',
+    '아따 이놈아, 사십 전이 그리 끔찍하냐.': 'story04-sasip-jeon.mp3',
+    /* From the Stories No. 05 — 운수 좋은 날 Part 3 (완결), 2026-12-19, ko-kr-assistant-5 */
+    '취하지 않았더라면, 대문에 한 발을 들여놓는 순간 그의 다리가 떨렸으리라.': 'story05-dari-tteollyeosseurira.mp3',
+    '이 년아, 말을 해, 말을! 입이 붙었어, 이 오라질 년!': 'story05-mareul-hae.mp3',
+    '이 눈깔! 이 눈깔! 왜 나를 바라보지 못하고 천장만 보느냐, 응.': 'story05-i-nunggal.mp3',
+    '설렁탕을 사다 놓았는데 왜 먹지를 못하니…': 'story05-seolleongtang-sada.mp3',
+    '개똥이가 엄마의 젖을 빼어 놓고 우는 것이었다.': 'story05-gaettongi-jeot.mp3',
+    '그는 아내의 손을 잡아 제 이마에 대었다. 얼음장처럼 차가웠다.': 'story05-eoreumjang-chagawotda.mp3',
+    '괴상하게도 오늘은, 운수가 좋더니만…': 'story05-unsuga-jotdeoniman.mp3',
+    '이 난장맞을 년, 남편이 들어오는데 나와 보지도 않아!': 'story05-nampyeon-deureooneunde.mp3',
+    '쿨룩거리는 기침 소리도, 그르렁거리는 숨소리도 들리지 않았다.': 'story05-kullukgeorineun-gichim.mp3',
+    '그는 다급하게 얼굴을 들여다보다가 그만 숨이 멎었다.': 'story05-sumi-meomjeotda.mp3',
+    '하얗게 식어 가는 국물 위로 마지막 김이 한 줄기 떠올랐다.': 'story05-majimak-gim.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
