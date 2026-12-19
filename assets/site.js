@@ -8,25 +8,6 @@
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   }
 
-  /* ---------- mobile menu ---------- */
-  var menu = document.getElementById('mobileMenu');
-  var menuBtn = document.getElementById('menuBtn');
-  var menuClose = document.getElementById('menuClose');
-  if(menu && menuBtn){
-    var setMenu = function(open){
-      menu.classList.toggle('is-open', open);
-      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.style.overflow = open ? 'hidden' : '';
-    };
-    menuBtn.addEventListener('click', function(){ setMenu(true); });
-    if(menuClose) menuClose.addEventListener('click', function(){ setMenu(false); });
-    Array.prototype.forEach.call(menu.querySelectorAll('a'), function(a){
-      a.addEventListener('click', function(){ setMenu(false); });
-    });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
-  }
-
   /* ---------- live Seoul clock ---------- */
   function seoulTime(){
     try{

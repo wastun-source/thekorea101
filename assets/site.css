@@ -64,19 +64,6 @@ section[id]{scroll-margin-top:92px}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--ink);transition:width .35s cubic-bezier(.2,.7,.2,1)}
 .nav a:hover::after,.nav a:focus-visible::after,.nav a.is-current::after{width:100%}
 .nav a.is-current{color:var(--ink)}
-.menu-btn{display:none;align-items:center;gap:10px;border:0;background:none;padding:8px 0;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer}
-.menu-btn .bars{display:inline-block;width:18px;height:7px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-
-/* mobile menu */
-.mobile-menu{position:fixed;inset:0;z-index:90;background-color:var(--paper);padding:22px;display:flex;flex-direction:column;visibility:hidden;transform:translateY(-102%);transition:transform .6s cubic-bezier(.76,0,.24,1),visibility .6s}
-.mobile-menu.is-open{visibility:visible;transform:none}
-.mm-top{display:flex;justify-content:space-between;align-items:center}
-.mm-close{border:0;background:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer;padding:8px 0}
-.mm-links{list-style:none;margin:auto 0;padding:0}
-.mm-links li{border-bottom:1px solid var(--rule);overflow:hidden}
-.mm-links a{display:flex;align-items:baseline;gap:16px;padding:20px 0;text-decoration:none;font-family:var(--serif);font-size:clamp(30px,9vw,42px);font-weight:400;line-height:1;color:var(--ink)}
-.mm-links .idx{font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:var(--muted)}
-.mm-foot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 
 /* ---------- hero ---------- */
 .hero{padding-top:46px}
@@ -513,9 +500,13 @@ section[id]{scroll-margin-top:92px}
 }
 @media (max-width:760px){
   .wrap{width:calc(100% - 44px)}
-  .header-inner{height:64px}
-  .nav{display:none}
-  .menu-btn{display:inline-flex}
+  /* mobile header — centred masthead + slim one-line nav bar (no drawer) */
+  .header-inner{height:auto;padding:14px 0 0;flex-direction:column;align-items:stretch;gap:11px}
+  .brand{align-self:center;align-items:center;gap:7px}
+  .logo{font-size:18px;letter-spacing:.22em}
+  .nav{display:flex;justify-content:space-between;gap:clamp(8px,3vw,40px);border-top:1px solid var(--rule);padding:0 2px}
+  .nav a{white-space:nowrap;text-align:center;font-size:clamp(11.5px,3.4vw,13px);letter-spacing:.06em;padding:10px 0 11px}
+  section[id]{scroll-margin-top:112px}
   .hero{padding-top:28px}
   .issue-bar{font-size:9px;letter-spacing:.16em;padding-bottom:11px}
   .issue-bar .ib-r{display:none}
