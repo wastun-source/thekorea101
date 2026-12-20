@@ -70,7 +70,7 @@
     "url": "https://thekorea101.com/about/"
   },
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-21",
   "hasPart": [
     {
       "@type": "LearningResource",
@@ -140,7 +140,7 @@
     <div class="wrap lab-inner">
       <div class="lab-head">
         <div>
-          <p class="lab-eyebrow">Learn Korean <span>중급 · 뉘앙스와 장면</span></p>
+          <p class="lab-eyebrow">Learn Korean <span>Intermediate · Nuance &amp; Scenes</span></p>
           <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
           <p class="lab-decl">No 'hello' or 'apple.' Just the nuance, timing, and unspoken rules subtitles leave out — three minutes a day for intermediate learners.</p>
         </div>
@@ -172,15 +172,17 @@
         </button>
       </div>
 
-      <!-- 01 · DAILY SCENE — Week 1 · scene list 01–07 -->
+      <!-- 01 · DAILY SCENE — Week 1 · one scene a day (Mon–Sun), rotates by Seoul date -->
       <div class="lab-panel" id="labpanel-daily" role="tabpanel" aria-labelledby="labtab-daily">
+        <p class="lab-lead">One scene a day, three minutes each — the line, what the subtitle misses, one card for your passport.</p>
+        <div class="pick-bar" id="dsPicks" role="group" aria-label="Choose a scene"></div>
         <div class="ds-stage" id="dsStage"></div>
         <noscript><p class="ds-noscript">The seven scenes need JavaScript. Every scene is also in the archive under <a href="/stories/">Stories</a> and <a href="/guides/">101 Guides</a>.</p></noscript>
       </div>
 
       <!-- 02 · K-NUANCE 50 -->
       <div class="lab-panel" id="labpanel-nu50" role="tabpanel" aria-labelledby="labtab-nu50" hidden>
-        <p class="lab-lead">Ten words from each of the five chapters of <b>50 Korean Words</b> — the ones whose English translation is a lie of omission. Pick a chapter, or take all fifty. Every card carries a native line and audio.</p>
+        <p class="lab-lead">Fifty words whose English translation is a lie of omission — ten to a chapter, each with native audio.</p>
 
         <div class="nfilter">
           <div class="nfilter-row" role="group" aria-label="Filter words by chapter">
@@ -1020,12 +1022,19 @@
 
       <!-- 03 · SCENE VOCABULARY -->
       <div class="lab-panel" id="labpanel-scenes" role="tabpanel" aria-labelledby="labtab-scenes" hidden>
-        <p class="lab-lead">Four places from the Korea 101 archive, with the words you would need standing in them. Every line here is spoken by the same native voice; every scene links to the piece it came from.</p>
+        <p class="lab-lead">Four places from the archive, with the words you need standing in them.</p>
 
-        <div class="sv-grid">
+        <div class="pick-bar" role="group" aria-label="Choose a scene">
+          <button class="pk" type="button" data-pick-target="scene-01" aria-pressed="true" title="Convenience Store Morning"><span class="pk-n">01</span> <span class="pk-t">Convenience Store</span></button>
+          <button class="pk" type="button" data-pick-target="scene-02" aria-pressed="false" title="Seoul Station at Night"><span class="pk-n">02</span> <span class="pk-t">Seoul Station</span></button>
+          <button class="pk" type="button" data-pick-target="scene-03" aria-pressed="false" title="Craft &amp; Museum"><span class="pk-n">03</span> <span class="pk-t">Craft &amp; Museum</span></button>
+          <button class="pk" type="button" data-pick-target="scene-04" aria-pressed="false" title="Understanding Jeong"><span class="pk-n">04</span> <span class="pk-t">Jeong</span></button>
+        </div>
 
-          <article class="sv" id="scene-01">
-            <div class="sv-top"><span class="sv-no">Scene 01</span><span>Convenience store · 07:40</span></div>
+        <div class="sv-grid sv-grid--one">
+
+          <article class="sv" id="scene-01" data-pick-item>
+            <div class="sv-top"><span class="sv-no">Scene 01</span><span class="sv-meta"><span>Convenience store · 07:40</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></span></div>
             <h3>Convenience Store Morning <span lang="ko">편의점, 아침 일곱 시 마흔 분</span></h3>
             <p class="sv-lead">One triangle kimbap, one coffee, and a clerk who has done this ten thousand times. This is the first Korean most visitors say out loud.</p>
             <ul class="sv-list">
@@ -1090,8 +1099,8 @@
             <p class="sv-go"><a class="arrow-link" href="/guides/triangle-kimbap/">Read the guide <i aria-hidden="true">→</i></a></p>
           </article>
 
-          <article class="sv" id="scene-02">
-            <div class="sv-top"><span class="sv-no">Scene 02</span><span>Seoul Station · 21:40</span></div>
+          <article class="sv" id="scene-02" data-pick-item>
+            <div class="sv-top"><span class="sv-no">Scene 02</span><span class="sv-meta"><span>Seoul Station · 21:40</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></span></div>
             <h3>Seoul Station at Night <span lang="ko">서울역, 밤 아홉 시 마흔 분</span></h3>
             <p class="sv-lead">Emma, a phone at four percent, a suitcase — and a woman with green onions who turned her around at the wrong exit and then gave her a tangerine.</p>
             <ul class="sv-list">
@@ -1156,8 +1165,8 @@
             <p class="sv-go"><a class="arrow-link" href="/stories/seoul-station/">Read the story <i aria-hidden="true">→</i></a></p>
           </article>
 
-          <article class="sv" id="scene-03">
-            <div class="sv-top"><span class="sv-no">Scene 03</span><span>Craft workshop · afternoon</span></div>
+          <article class="sv" id="scene-03" data-pick-item>
+            <div class="sv-top"><span class="sv-no">Scene 03</span><span class="sv-meta"><span>Craft workshop · afternoon</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></span></div>
             <h3>Craft &amp; Museum <span lang="ko">화각장, 오후의 작업실</span></h3>
             <p class="sv-lead">A craftsman bends a strip of ox horn around a wooden frame until the pattern closes. None of these words are on a menu; they are the ones on the label in the case.</p>
             <ul class="sv-list">
@@ -1222,8 +1231,8 @@
             <p class="sv-go"><a class="arrow-link" href="/guides/hwagakjang/">Read the guide <i aria-hidden="true">→</i></a></p>
           </article>
 
-          <article class="sv" id="scene-04">
-            <div class="sv-top"><span class="sv-no">Scene 04</span><span>Any kitchen · any night</span></div>
+          <article class="sv" id="scene-04" data-pick-item>
+            <div class="sv-top"><span class="sv-no">Scene 04</span><span class="sv-meta"><span>Any kitchen · any night</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></span></div>
             <h3>Understanding Jeong <span lang="ko">정, 그리고 덤</span></h3>
             <p class="sv-lead">The essay that opened 101 Guides. Seven expressions that only make sense after you have been fed by someone you barely know — and handed one extra thing you did not pay for.</p>
             <ul class="sv-list">
@@ -1289,11 +1298,17 @@
           </article>
 
         </div>
+
+        <div class="pick-foot">
+          <button class="pick-step" type="button" data-pick-dir="prev">← Previous</button>
+          <span class="pick-pos" data-pick-pos><b>01</b> / 04</span>
+          <button class="pick-step" type="button" data-pick-dir="next">Next →</button>
+        </div>
       </div>
 
       <!-- 04 · NUANCE QUIZ -->
       <div class="lab-panel" id="labpanel-quiz" role="tabpanel" aria-labelledby="labtab-quiz" hidden>
-        <p class="lab-lead">Five situations from the scenes above. Choose the answer a native speaker would give, then read why — the honest one, not the textbook one. No timer. Answer all five and your score card appears, ready to share.</p>
+        <p class="lab-lead">Five situations from the scenes above. Pick the answer a native speaker would give, then read why.</p>
 
         <div class="nq-top">
           <p class="nq-score">Answered <b id="nqDone">0 / 5</b><span>·</span>Correct <b id="nqRight">0</b></p>
@@ -1395,41 +1410,21 @@
 
       <!-- 05 · FROM THE STORIES -->
       <div class="lab-panel" id="labpanel-stories" role="tabpanel" aria-labelledby="labtab-stories" hidden>
-        <p class="lab-lead">Every Korea 101 story has a set of lines worth keeping. This is where they live — the dialogue in story order, the grammar hiding inside it, and three questions to check you caught it. The story itself stays clean; the Korean comes here.</p>
+        <p class="lab-lead">Five stories, one set of lines at a time — the dialogue, the grammar, and a quick check.</p>
 
-        <div class="st-switch" role="group" aria-label="Choose a story">
-          <button class="st-sw" type="button" data-story="01" aria-pressed="true">
-            <span class="n">Story 01</span>
-            <span class="t">The Wrong Exit at Seoul Station</span>
-            <span class="k" lang="ko">서울역의 잘못된 출구</span>
-          </button>
-          <button class="st-sw" type="button" data-story="02" aria-pressed="false">
-            <span class="n">Story 02</span>
-            <span class="t">The Back of His Head in the Barber’s Mirror</span>
-            <span class="k" lang="ko">이발소 거울 속의 뒤통수</span>
-          </button>
-          <button class="st-sw" type="button" data-story="03" aria-pressed="false">
-            <span class="n">Story 03</span>
-            <span class="t">03 · A Lucky Day (Part 1)</span>
-            <span class="k" lang="ko">운수 좋은 날 · Part 1</span>
-          </button>
-          <button class="st-sw" type="button" data-story="04" aria-pressed="false">
-            <span class="n">Story 04</span>
-            <span class="t">04 · A Lucky Day (Part 2)</span>
-            <span class="k" lang="ko">운수 좋은 날 · Part 2</span>
-          </button>
-          <button class="st-sw" type="button" data-story="05" aria-pressed="false">
-            <span class="n">Story 05</span>
-            <span class="t">05 · A Lucky Day (Part 3)</span>
-            <span class="k" lang="ko">운수 좋은 날 · Part 3</span>
-          </button>
+        <div class="pick-bar" role="group" aria-label="Choose a story">
+          <button class="pk" type="button" data-pick-target="story-01" aria-pressed="true" title="The Wrong Exit at Seoul Station"><span class="pk-n">01</span> <span class="pk-t">Wrong Exit</span></button>
+          <button class="pk" type="button" data-pick-target="story-02" aria-pressed="false" title="The Back of His Head in the Barber’s Mirror"><span class="pk-n">02</span> <span class="pk-t">Barber’s Mirror</span></button>
+          <button class="pk" type="button" data-pick-target="story-03" aria-pressed="false" title="A Lucky Day (Part 1)"><span class="pk-n">03</span> <span class="pk-t">Lucky Day 1</span></button>
+          <button class="pk" type="button" data-pick-target="story-04" aria-pressed="false" title="A Lucky Day (Part 2)"><span class="pk-n">04</span> <span class="pk-t">Lucky Day 2</span></button>
+          <button class="pk" type="button" data-pick-target="story-05" aria-pressed="false" title="A Lucky Day (Part 3)"><span class="pk-n">05</span> <span class="pk-t">Lucky Day 3</span></button>
         </div>
 
         <!-- ============ STORY 01 ============ -->
-        <article class="st-story" id="story-01" data-story="01">
+        <article class="st-story" id="story-01" data-story="01" data-pick-item>
           <header class="st-head">
             <div class="st-top">
-              <p class="st-kicker">From the Stories <span>· Story No. 01</span></p>
+              <p class="st-kicker">From the Stories <span>· Story No. 01</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
               <p class="st-level">TOPIK <b>3</b></p>
             </div>
             <h2 class="st-title">The Wrong Exit at Seoul Station</h2>
@@ -1609,10 +1604,10 @@
         </article>
 
         <!-- ============ STORY 02 ============ -->
-        <article class="st-story" id="story-02" data-story="02" hidden>
+        <article class="st-story" id="story-02" data-story="02" data-pick-item hidden>
           <header class="st-head">
             <div class="st-top">
-              <p class="st-kicker">From the Stories <span>· Story No. 02</span></p>
+              <p class="st-kicker">From the Stories <span>· Story No. 02</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
               <p class="st-level">TOPIK <b>3</b></p>
             </div>
             <h2 class="st-title">The Back of His Head in the Barber’s Mirror</h2>
@@ -1770,10 +1765,10 @@
         </article>
 
         <!-- ============ STORY 03 ============ -->
-        <article class="st-story" id="story-03" data-story="03" hidden>
+        <article class="st-story" id="story-03" data-story="03" data-pick-item hidden>
           <header class="st-head">
             <div class="st-top">
-              <p class="st-kicker">From the Stories <span>· Story No. 03</span></p>
+              <p class="st-kicker">From the Stories <span>· Story No. 03</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
               <p class="st-level">TOPIK <b>4–5</b></p>
             </div>
             <h2 class="st-title">A Lucky Day — Part 1: An Unexpected Fare</h2>
@@ -1991,10 +1986,10 @@
         </article>
 
         <!-- ============ STORY 04 ============ -->
-        <article class="st-story" id="story-04" data-story="04" hidden>
+        <article class="st-story" id="story-04" data-story="04" data-pick-item hidden>
           <header class="st-head">
             <div class="st-top">
-              <p class="st-kicker">From the Stories <span>· Story No. 04</span></p>
+              <p class="st-kicker">From the Stories <span>· Story No. 04</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
               <p class="st-level">TOPIK <b>4–5</b></p>
             </div>
             <h2 class="st-title">A Lucky Day — Part 2: Silver Coins &amp; a Drink with Chi-sam</h2>
@@ -2202,10 +2197,10 @@
         </article>
 
         <!-- ============ STORY 05 ============ -->
-        <article class="st-story" id="story-05" data-story="05" hidden>
+        <article class="st-story" id="story-05" data-story="05" data-pick-item hidden>
           <header class="st-head">
             <div class="st-top">
-              <p class="st-kicker">From the Stories <span>· Story No. 05</span></p>
+              <p class="st-kicker">From the Stories <span>· Story No. 05</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
               <p class="st-level">TOPIK <b>4–5</b></p>
             </div>
             <h2 class="st-title">A Lucky Day — Part 3: The Bowl of Seolleongtang</h2>
@@ -2411,35 +2406,29 @@
             </ol>
           </section>
         </article>
+
+        <div class="pick-foot">
+          <button class="pick-step" type="button" data-pick-dir="prev">← Previous</button>
+          <span class="pick-pos" data-pick-pos><b>01</b> / 05</span>
+          <button class="pick-step" type="button" data-pick-dir="next">Next →</button>
+        </div>
       </div>
 
       <!-- 06 · DRAMA DECODER -->
       <div class="lab-panel" id="labpanel-drama" role="tabpanel" aria-labelledby="labtab-drama" hidden>
-        <p class="lab-lead">A drama is not hard because the words are hard. It is hard because one word carries three meanings and the subtitle picks one. <b>Drama Decoder</b> takes a single word from a K-drama and pulls it apart — where you have heard it, what it really does, how it changes with politeness, what it is confused with, and the thing nobody says out loud. One word an episode, in the order your ears meet it.</p>
+        <p class="lab-lead">One word from a K-drama per episode — where you’ve heard it, what it really does, and what the subtitle left out.</p>
 
-        <div class="dd-switch" role="group" aria-label="Choose an episode">
-          <button class="dd-sw" type="button" data-ep="01" aria-pressed="true">
-            <span class="n">Episode 01</span>
-            <span class="t">괜찮아요 — I’m fine (when it actually means no)</span>
-            <span class="k" lang="ko">괜찮아요 · 한 단어, 세 가지 온도</span>
-          </button>
-          <button class="dd-sw" type="button" data-ep="02" aria-pressed="false">
-            <span class="n">Episode 02</span>
-            <span class="t">어이가 없네 — Unbelievable</span>
-            <span class="k" lang="ko">어이가 없네 · 어이없다, 그 순간</span>
-          </button>
-          <button class="dd-sw" type="button" data-ep="03" aria-pressed="false">
-            <span class="n">Episode 03</span>
-            <span class="t">아들아, 너는 계획이 다 있구나 — Son, you have a plan</span>
-            <span class="k" lang="ko">계획이 다 있구나 · 기특함과 체념 사이</span>
-          </button>
+        <div class="pick-bar" role="group" aria-label="Choose an episode">
+          <button class="pk" type="button" data-pick-target="drama-01" aria-pressed="true" title="괜찮아요 — I’m fine (when it actually means no)"><span class="pk-n">01</span> <span class="pk-t">괜찮아요</span></button>
+          <button class="pk" type="button" data-pick-target="drama-02" aria-pressed="false" title="어이가 없네 — Unbelievable"><span class="pk-n">02</span> <span class="pk-t">어이가 없네</span></button>
+          <button class="pk" type="button" data-pick-target="drama-03" aria-pressed="false" title="아들아, 너는 계획이 다 있구나 — Son, you have a plan"><span class="pk-n">03</span> <span class="pk-t">계획이 다 있구나</span></button>
         </div>
 
         <!-- ============ EPISODE 01 · 괜찮아요 ============ -->
-        <article class="dd-ep" id="drama-01" data-ep="01">
+        <article class="dd-ep" id="drama-01" data-ep="01" data-pick-item>
           <header class="dd-head">
             <div class="dd-top">
-              <p class="dd-kicker">Drama Decoder <span>· Episode No. 01</span></p>
+              <p class="dd-kicker">Drama Decoder <span>· Episode No. 01</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
             </div>
             <h2 class="dd-title"><span lang="ko">괜찮아요</span> — I’m fine <em>(when it actually means no)</em></h2>
             <p class="dd-sub" lang="ko">괜찮아요 · 자막은 언제나 “I’m fine”이라고 씁니다</p>
@@ -2782,10 +2771,10 @@
         </article>
 
         <!-- ============ EPISODE 02 · 어이가 없네 ============ -->
-        <article class="dd-ep" id="drama-02" data-ep="02" hidden>
+        <article class="dd-ep" id="drama-02" data-ep="02" data-pick-item hidden>
           <header class="dd-head">
             <div class="dd-top">
-              <p class="dd-kicker">Drama Decoder <span>· Episode No. 02</span></p>
+              <p class="dd-kicker">Drama Decoder <span>· Episode No. 02</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
             </div>
             <h2 class="dd-title"><span lang="ko">어이가 없네</span> — Unbelievable <em>(the “…seriously?” moment)</em></h2>
             <p class="dd-sub" lang="ko">어이가 없네 · 자막은 “Unbelievable”이라고 씁니다</p>
@@ -3078,10 +3067,10 @@
         </article>
 
         <!-- ============ EPISODE 03 · 아들아, 너는 계획이 다 있구나 ============ -->
-        <article class="dd-ep" id="drama-03" data-ep="03" hidden>
+        <article class="dd-ep" id="drama-03" data-ep="03" data-pick-item hidden>
           <header class="dd-head">
             <div class="dd-top">
-              <p class="dd-kicker">Drama Decoder <span>· Episode No. 03</span></p>
+              <p class="dd-kicker">Drama Decoder <span>· Episode No. 03</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
             </div>
             <h2 class="dd-title"><span lang="ko">아들아, 너는 계획이 다 있구나</span> — Son, you have a plan <em>(the compliment with a sigh inside)</em></h2>
             <p class="dd-sub" lang="ko">계획이 다 있구나 · 자막은 “You have a plan”이라고 씁니다</p>
@@ -3400,6 +3389,12 @@
             </ol>
           </section>
         </article>
+
+        <div class="pick-foot">
+          <button class="pick-step" type="button" data-pick-dir="prev">← Previous</button>
+          <span class="pick-pos" data-pick-pos><b>01</b> / 03</span>
+          <button class="pick-step" type="button" data-pick-dir="next">Next →</button>
+        </div>
       </div>
     </div>
   </section>

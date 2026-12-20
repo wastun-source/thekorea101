@@ -496,33 +496,97 @@
     });
   });
 
-  /* ---------- From the Stories — the story switcher (2026-12-17) ---------- */
-  var stBtns = Array.prototype.slice.call(document.querySelectorAll('.st-sw'));
-  var stStories = Array.prototype.slice.call(document.querySelectorAll('.st-story'));
-  function selectStory(id){
-    var target = null;
-    stStories.forEach(function(s){ if(s.getAttribute('data-story') === String(id)) target = s; });
-    if(!target) return;
-    stStories.forEach(function(s){ s.hidden = (s !== target); });
-    stBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-story') === target.getAttribute('data-story') ? 'true' : 'false'); });
+  /* ---------- Learn Korean — one piece at a time + daily rotation (2026-12-21) ----------
+     Tabs that hold several pieces (Daily Scene, Scene Vocabulary, From the Stories,
+     Drama Decoder) show exactly one at a time. The piece opened by default is
+     chosen by the Seoul date (dayIndex % count) so it changes every day; a URL
+     hash (#story-05, #drama-02, #scene-03) opens that piece instead of today's pick. */
+  function k101SeoulDayIndex(){
+    try{
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function(p){ o[p.type] = p.value; });
+      if(o.year && o.month && o.day) return Math.floor(Date.UTC(+o.year, +o.month - 1, +o.day) / 86400000);
+    }catch(e){}
+    var d = new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
   }
-  var stSwitch = document.querySelector('.st-switch');
-  function scrollToSwitch(){
-    if(!stSwitch) return;
-    var r = stSwitch.getBoundingClientRect();
-    if(r.top >= 88 && r.bottom <= window.innerHeight) return;
-    var top = Math.max(0, r.top + window.scrollY - 92);
-    try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
+  var k101DayIndex = k101SeoulDayIndex();
+  var k101Pickers = [];
+  /* the page header is fixed; keep scroll landings below it (its height differs on mobile) */
+  function k101ScrollOffset(){
+    var header = document.getElementById('siteHeader');
+    var hb = header ? header.getBoundingClientRect().bottom : 0;
+    return Math.max(72, Math.min(hb || 0, 140)) + 10;
   }
-  stBtns.forEach(function(stBtn){
-    stBtn.addEventListener('click', function(){
-      var id = stBtn.getAttribute('data-story');
-      selectStory(id);
-      try{ history.replaceState(null, '', '#story-' + id); }catch(e){}
-      /* after the swap, let layout settle, then bring the switch back into view */
-      window.setTimeout(scrollToSwitch, 80);
+
+  function k101PickInit(panel){
+    if(!panel) return null;
+    var items = Array.prototype.slice.call(panel.querySelectorAll('[data-pick-item]'));
+    if(items.length < 2) return null;
+    var pills = Array.prototype.slice.call(panel.querySelectorAll('[data-pick-target]'));
+    var bar = panel.querySelector('.pick-bar');
+    var prevBtn = panel.querySelector('[data-pick-dir="prev"]');
+    var nextBtn = panel.querySelector('[data-pick-dir="next"]');
+    var posEl = panel.querySelector('[data-pick-pos]');
+    var count = items.length;
+    var todayIdx = ((k101DayIndex % count) + count) % count;
+    var cur = 0;
+    var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    var idxOfId = function(id){
+      for(var i = 0; i < count; i++){ if(items[i].id === id) return i; }
+      return -1;
+    };
+    var paint = function(){
+      items.forEach(function(it, i){ it.hidden = (i !== cur); });
+      pills.forEach(function(p){
+        var on = (idxOfId(p.getAttribute('data-pick-target')) === cur);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if(on && bar && bar.scrollWidth > bar.clientWidth + 2){
+          var pr = p.getBoundingClientRect(), br = bar.getBoundingClientRect();
+          try{ bar.scrollTo({ left: Math.max(0, bar.scrollLeft + (pr.left - br.left) - 12), behavior:'smooth' }); }catch(e){}
+        }
+      });
+      items.forEach(function(it, i){
+        var badge = it.querySelector('[data-pick-badge]');
+        if(badge) badge.hidden = !(i === cur && i === todayIdx);
+      });
+      if(posEl) posEl.innerHTML = '<b>' + pad2(cur + 1) + '</b> / ' + pad2(count);
+    };
+    var scrollToBar = function(){
+      if(!bar) return;
+      var r = bar.getBoundingClientRect();
+      var off = k101ScrollOffset();
+      if(r.top >= off && r.bottom <= window.innerHeight) return;
+      var top = Math.max(0, r.top + window.scrollY - off);
+      try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTo(0, top); }
+    };
+    var show = function(idx, opt){
+      idx = ((idx % count) + count) % count;
+      cur = idx;
+      paint();
+      if(opt && opt.hash){
+        try{ history.replaceState(null, '', '#' + items[cur].id); }catch(e){}
+      }
+      if(opt && opt.scroll) window.setTimeout(scrollToBar, 60);
+    };
+    pills.forEach(function(p){
+      p.addEventListener('click', function(){
+        var i = idxOfId(p.getAttribute('data-pick-target'));
+        if(i !== -1) show(i, { hash:true, scroll:true });
+      });
     });
+    if(prevBtn) prevBtn.addEventListener('click', function(){ show(cur - 1, { hash:true, scroll:true }); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ show(cur + 1, { hash:true, scroll:true }); });
+    show(todayIdx, null);
+    var picker = { panel: panel, items: items, bar: bar, show: show, todayIdx: todayIdx, current: function(){ return cur; } };
+    k101Pickers.push(picker);
+    return picker;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#labpanel-scenes, #labpanel-stories, #labpanel-drama'), function(panel){
+    k101PickInit(panel);
   });
+
   /* Quick check — the summary says what the tap will do */
   Array.prototype.forEach.call(document.querySelectorAll('.st-qa'), function(d){
     var sm = d.querySelector('summary');
@@ -530,36 +594,6 @@
     var showText = sm.textContent;
     d.addEventListener('toggle', function(){
       sm.textContent = d.open ? 'Hide answer' : showText;
-    });
-  });
-
-  /* ---------- Drama Decoder — the episode switcher (2026-12-17) ---------- */
-  var ddBtns = Array.prototype.slice.call(document.querySelectorAll('.dd-sw'));
-  var ddEps = Array.prototype.slice.call(document.querySelectorAll('.dd-ep'));
-  function selectEpisode(id){
-    var key = String(id);
-    if(key.length === 1) key = '0' + key;   /* #drama-2 and #drama-02 both land */
-    var target = null;
-    ddEps.forEach(function(e){ if(e.getAttribute('data-ep') === key) target = e; });
-    if(!target) return false;
-    ddEps.forEach(function(e){ e.hidden = (e !== target); });
-    ddBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-ep') === target.getAttribute('data-ep') ? 'true' : 'false'); });
-    return true;
-  }
-  var ddSwitch = document.querySelector('.dd-switch');
-  function scrollToDdSwitch(){
-    if(!ddSwitch) return;
-    var r = ddSwitch.getBoundingClientRect();
-    if(r.top >= 88 && r.bottom <= window.innerHeight) return;
-    var top = Math.max(0, r.top + window.scrollY - 92);
-    try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
-  }
-  ddBtns.forEach(function(ddBtn){
-    ddBtn.addEventListener('click', function(){
-      var id = ddBtn.getAttribute('data-ep');
-      if(!selectEpisode(id)) return;
-      try{ history.replaceState(null, '', '#drama-' + id); }catch(e){}
-      window.setTimeout(scrollToDdSwitch, 80);
     });
   });
 
@@ -596,7 +630,25 @@
     });
   }
 
-  /* deep link — /learn/?tab=scenes#scene-02 opens 03 Scene Vocabulary on that scene */
+  /* deep link — /learn/?tab=stories#story-05 opens 05 From the Stories on that story.
+     A hash target always wins over today's auto pick. */
+  function k101NormalizeHash(hash){
+    var h = String(hash || '').replace(/^#/, '');
+    var m = /^(story|drama|scene)-0?(\d+)$/.exec(h);
+    if(!m) return '';
+    var num = m[2];
+    if(num.length < 2) num = '0' + num;
+    return m[1] + '-' + num;
+  }
+  function k101FindPickerItem(id){
+    for(var i = 0; i < k101Pickers.length; i++){
+      var pk = k101Pickers[i];
+      for(var j = 0; j < pk.items.length; j++){
+        if(pk.items[j].id === id) return { picker: pk, idx: j };
+      }
+    }
+    return null;
+  }
   function labDeepLink(){
     var params = null;
     try{ params = new URLSearchParams(window.location.search || ''); }catch(e){ params = null; }
@@ -606,54 +658,52 @@
                      stories:'stories', story:'stories', 'from-the-stories':'stories', 'from-the-story':'stories',
                      drama:'drama', 'drama-decoder':'drama', decoder:'drama' };
     var hash = (window.location.hash || '').replace(/^#/, '');
-    var target = hash ? document.getElementById(hash) : null;
-    var panel = target && target.closest ? target.closest('.lab-panel') : null;
+    var normalized = k101NormalizeHash(hash);
+    var direct = hash ? document.getElementById(hash) : null;
+    var hit = normalized ? k101FindPickerItem(normalized) : null;
+    if(!hit && direct && direct.closest){
+      var host = direct.closest('[data-pick-item]');
+      if(host) hit = k101FindPickerItem(host.id);
+    }
     var lab = tabAlias[want] || '';
-    if(!lab && panel){
-      var owner = labTabs.filter(function(t){ return t.getAttribute('aria-controls') === panel.id; })[0];
-      if(owner) lab = owner.getAttribute('data-lab');
+    if(!lab && hit){
+      var ownerTab = labTabs.filter(function(t){ return t.getAttribute('aria-controls') === hit.picker.panel.id; })[0];
+      if(ownerTab) lab = ownerTab.getAttribute('data-lab');
+    }
+    if(!lab && direct && direct.closest){
+      var panel = direct.closest('.lab-panel');
+      if(panel){
+        var pt = labTabs.filter(function(t){ return t.getAttribute('aria-controls') === panel.id; })[0];
+        if(pt) lab = pt.getAttribute('data-lab');
+      }
     }
     if(!lab) return;
     var tab = labTabs.filter(function(t){ return t.getAttribute('data-lab') === lab; })[0];
     if(tab) selectLabTab(tab);
-    /* #drama-01 / #drama-02 / #drama-03 — open that episode inside Drama Decoder */
-    var ddHit = /^drama-0?([123])$/.exec(hash || '');
-    if(lab === 'drama' && ddHit){
-      if(selectEpisode(ddHit[1])){
-        var ddLand = function(){
-          var sw = document.querySelector('.dd-switch');
-          if(!sw) return;
-          var top = sw.getBoundingClientRect().top + window.scrollY - 92;
-          try{ window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }catch(e){ window.scrollTo(0, Math.max(0, top)); }
-        };
-        window.setTimeout(ddLand, 90);
-        window.setTimeout(ddLand, 700);
+    if(hit) hit.picker.show(hit.idx, null);
+    var land = function(){
+      /* a deeper anchor inside a piece (e.g. #st01-quiz) keeps its own target */
+      if(direct && direct.closest && !normalized && direct.closest('[data-pick-item]')){
+        try{ direct.scrollIntoView({ behavior:'smooth', block:'center' }); }
+        catch(e){ try{ direct.scrollIntoView(); }catch(e2){} }
+        direct.classList.remove('is-target'); void direct.offsetWidth; direct.classList.add('is-target');
+        return;
       }
-      return;
-    }
-    /* #story-01 / #story-02 — open that story inside From the Stories */
-    var story = target && target.closest ? target.closest('.st-story') : null;
-    if(story){
-      selectStory(story.getAttribute('data-story'));
-      /* a story block is taller than the screen — land on its header, not its middle.
-         Twice: fonts and the panel's own reflow can shift the page after the first pass. */
-      var landOnHead = function(){
-        var head = story.querySelector('.st-head') || story;
-        var top = head.getBoundingClientRect().top + window.scrollY - 92;
-        try{ window.scrollTo({ top: top, behavior: 'smooth' }); }catch(e){ window.scrollTo(0, top); }
-      };
-      window.setTimeout(landOnHead, 90);
-      window.setTimeout(landOnHead, 800);
-      return;
-    }
-    if(target){
-      window.setTimeout(function(){
-        if(!target.getBoundingClientRect) return;
-        try{ target.scrollIntoView({ behavior:'smooth', block:'center' }); }
-        catch(e){ target.scrollIntoView(); }
-        target.classList.remove('is-target'); void target.offsetWidth; target.classList.add('is-target');
-      }, 90);
-    }
+      if(hit){
+        var bar = hit.picker.bar;
+        if(!bar) return;
+        var y = Math.max(0, bar.getBoundingClientRect().top + window.scrollY - k101ScrollOffset());
+        try{ window.scrollTo({ top: y, behavior:'smooth' }); }catch(e){ window.scrollTo(0, y); }
+        return;
+      }
+      if(direct && direct.scrollIntoView){
+        try{ direct.scrollIntoView({ behavior:'smooth', block:'center' }); }
+        catch(e){ try{ direct.scrollIntoView(); }catch(e2){} }
+        direct.classList.remove('is-target'); void direct.offsetWidth; direct.classList.add('is-target');
+      }
+    };
+    window.setTimeout(land, 90);
+    window.setTimeout(land, 700);
   }
   if(labTabs.length){
     labDeepLink();
@@ -1174,53 +1224,55 @@
       if(note) note.hidden = (done < rqs.length);
     };
 
-    var scrollToStage = function(){
+    var WD_ORDER = ['mon','tue','wed','thu','fri','sat','sun'];
+    var wdIdx = ((k101DayIndex % 7) + 3) % 7;   /* 1970-01-01 was a Thursday (index 3) */
+    var todayIdx = -1;
+    days.forEach(function(d, i){ if(d.key === WD_ORDER[wdIdx]) todayIdx = i; });
+    if(todayIdx < 0) todayIdx = ((k101DayIndex % days.length) + days.length) % days.length;
+
+    var picksEl = document.getElementById('dsPicks');
+    var paintPicks = function(){
+      if(!picksEl) return;
+      picksEl.innerHTML = days.map(function(d, i){
+        return '<button class="pk" type="button" data-day="' + d.key + '" aria-pressed="false" title="' + d.name + ' · ' + kindLabel(d) + '">' +
+          '<span class="pk-n">' + pad2(i + 1) + '</span> ' +
+          '<span class="pk-t">' + (d.label ? d.label + ' · ' : '') + (d.short || kindLabel(d)) + '</span></button>';
+      }).join('');
+    };
+    var syncPicks = function(i){
+      if(!picksEl) return;
+      Array.prototype.forEach.call(picksEl.querySelectorAll('.pk'), function(p, j){
+        var on = (j === i);
+        p.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if(on && picksEl.scrollWidth > picksEl.clientWidth + 2){
+          var pr = p.getBoundingClientRect(), br = picksEl.getBoundingClientRect();
+          try{ picksEl.scrollTo({ left: Math.max(0, picksEl.scrollLeft + (pr.left - br.left) - 12), behavior:'smooth' }); }catch(e){}
+        }
+      });
+    };
+
+    var scrollToPicks = function(){
+      if(picksEl){
+        var r = picksEl.getBoundingClientRect();
+        var off = k101ScrollOffset();
+        if(r.top >= off && r.bottom <= window.innerHeight) return;
+        var top = Math.max(0, r.top + window.scrollY - off);
+        try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTo(0, top); }
+        return;
+      }
       try{ stage.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){}
     };
 
-    /* list view — the default: 01–07 editorial rows */
-    var renderList = function(doScroll){
-      var rows = days.map(function(d, i){
-        var c = dayCard[d.key];
-        var on = c ? hasCard(c.id) : false;
-        var kr = keyKrOf(d);
-        if(kr && kr === d.title) kr = '';
-        return '<li class="ds-row-li"><button class="ds-row" type="button" data-day="' + d.key + '">' +
-          '<span class="ds-row-no">' + pad2(i + 1) + '</span>' +
-          '<span class="ds-row-kind">' + kindLabel(d) + '</span>' +
-          '<span class="ds-row-main">' +
-            '<span class="ds-row-title">' + d.title + '</span>' +
-            (kr ? '<span class="ds-row-kr" lang="ko">' + kr + '</span>' : '') +
-          '</span>' + goHtml(on) + '</button></li>';
-      }).join('');
-      stage.setAttribute('data-view', 'list');
-      stage.innerHTML = '<div class="ds-list">' +
-        '<div class="ds-list-head">' +
-          '<p class="ds-list-eyebrow">Week ' + data.week + ' · ' + days.length + ' scenes</p>' +
-          '<p class="ds-list-lead">One scene a day, three minutes each — the line, what the subtitle misses, one card for your passport. Open any scene below.</p>' +
-        '</div>' +
-        '<ol class="ds-rows">' + rows + '</ol>' +
-        '<p class="ds-list-foot">Word cards you collect stay in this browser. No account needed.</p>' +
-        '</div>';
-      if(doScroll) scrollToStage();
-    };
-
-    /* detail view — one scene, with back and Prev / Next */
+    /* one scene at a time — the pill bar above switches scenes; Prev / Next sit at the foot */
     var currentKey = null;
     var renderDetail = function(key, doScroll){
       var d = dayByKey[key] || days[0];
       var i = days.indexOf(d);
       currentKey = d.key;
-      var h = '<div class="ds-nav">' +
-        '<button class="ds-back" type="button" data-ds-act="back">← All Scenes (' + days.length + ')</button>' +
-        '<div class="ds-pager">' +
-          '<button class="ds-step" type="button" data-ds-act="prev"' + (i === 0 ? ' disabled' : '') + ' aria-label="Previous scene">← Prev</button>' +
-          '<span class="ds-pager-n"><b>' + pad2(i + 1) + ' / ' + pad2(days.length) + '</b><span class="ds-pager-kind"> · ' + kindLabel(d) + '</span></span>' +
-          '<button class="ds-step" type="button" data-ds-act="next"' + (i === days.length - 1 ? ' disabled' : '') + ' aria-label="Next scene">Next →</button>' +
-        '</div></div>';
-      h += '<article class="ds" data-day="' + d.key + '">';
+      var h = '<article class="ds" data-day="' + d.key + '">';
       h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + kindLabel(d) + '</span>' +
-        '<span class="ds-weektag">Week ' + data.week + '</span></div>' +
+        '<span class="ds-tags-r">' + (i === todayIdx ? '<span class="pick-badge" data-pick-badge>Today’s Pick</span>' : '') +
+        '<span class="ds-weektag">Week ' + data.week + '</span></span></div>' +
         '<h2 class="ds-title">' + d.title + '</h2>';
       if(d.head){
         h += '<div class="ds-word">';
@@ -1242,29 +1294,39 @@
         else mainHtml += renderBlock(b);
       });
       h += '<div class="ds-grid' + (asideHtml ? '' : ' ds-grid--single') + '"><div class="ds-main">' + mainHtml + '</div>' +
-        (asideHtml ? '<aside class="ds-aside">' + asideHtml + '</aside>' : '') + '</div></article>';
+        (asideHtml ? '<aside class="ds-aside">' + asideHtml + '</aside>' : '') + '</div>';
+      h += '<div class="pick-foot">' +
+        '<button class="pick-step" type="button" data-ds-act="prev" aria-label="Previous scene">← Previous</button>' +
+        '<span class="pick-pos"><b>' + pad2(i + 1) + '</b> / ' + pad2(days.length) + '</span>' +
+        '<button class="pick-step" type="button" data-ds-act="next" aria-label="Next scene">Next →</button>' +
+        '</div></article>';
       stage.setAttribute('data-view', 'detail');
       stage.innerHTML = h;
+      syncPicks(i);
       paintPassport();
-      if(doScroll) scrollToStage();
+      if(doScroll) scrollToPicks();
     };
+
+    if(picksEl){
+      picksEl.addEventListener('click', function(e){
+        var p = e.target && e.target.closest ? e.target.closest('.pk[data-day]') : null;
+        if(!p) return;
+        var k = p.getAttribute('data-day');
+        if(dayByKey[k]) renderDetail(k, true);
+      });
+    }
 
     stage.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
-      var row = t.closest('.ds-row');
-      if(row && stage.contains(row)){
-        renderDetail(row.getAttribute('data-day'), true);
-        return;
-      }
       var act = t.closest('[data-ds-act]');
       if(act && stage.contains(act)){
         var a = act.getAttribute('data-ds-act');
-        if(a === 'back'){ renderList(true); return; }
         if(a === 'prev' || a === 'next'){
           var at = days.indexOf(dayByKey[currentKey]);
-          var n = at + (a === 'next' ? 1 : -1);
-          if(n >= 0 && n < days.length) renderDetail(days[n].key, false);
+          if(at < 0) at = 0;
+          var n = (at + (a === 'next' ? 1 : -1) + days.length) % days.length;
+          renderDetail(days[n].key, true);
           return;
         }
       }
@@ -1325,7 +1387,8 @@
       }
     });
 
-    renderList(false);
+    paintPicks();
+    renderDetail(days[todayIdx].key, false);
   })();
 
   /* ---------- newsletter ---------- */
