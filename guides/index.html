@@ -79,22 +79,26 @@
 .gcat:hover .n{color:var(--jeok)}
 .gcat:hover b{transform:translateX(3px)}
 
-/* category list view */
+/* category list view — thumbnail + title/meta per row (2026-12-21) */
 .glist-view{border-top:1px solid var(--ink);animation:glistIn .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes glistIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .glist{list-style:none;margin:0;padding:0}
 .grow{border-bottom:1px solid var(--rule)}
-.grow-hit{display:grid;grid-template-columns:126px minmax(0,1fr) minmax(180px,236px) 98px 74px;grid-template-areas:"meta title kr time go";align-items:center;gap:10px 24px;padding:21px 8px 20px 2px;text-decoration:none;color:inherit;transition:background .3s}
+.grow-hit{display:grid;grid-template-columns:208px minmax(0,1fr) 96px 76px;grid-template-areas:"thumb body time go";align-items:center;gap:12px 28px;padding:22px 8px 21px 2px;text-decoration:none;color:inherit;transition:background .3s}
 a.grow-hit:hover{background:linear-gradient(to right,rgba(184,67,54,.06),rgba(184,67,54,0) 78%)}
-.grow-meta{grid-area:meta;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.grow-thumb{grid-area:thumb;position:relative;display:block;align-self:center;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
+.grow-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:saturate(.95);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+a.grow-hit:hover .grow-thumb img{transform:scale(1.045);filter:saturate(1)}
+.grow-body{grid-area:body;display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:9px}
+.grow-meta{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 9px}
 .grow-no{font-family:var(--serif);font-size:15px;line-height:1.1;letter-spacing:.07em;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .grow-flag{display:inline-flex;padding:4px 7px 3px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
 .grow-flag--new{background:var(--jeok);color:#fff}
 .grow-flag--published{box-shadow:inset 0 0 0 1px var(--rule-2);color:var(--muted)}
 .grow-flag--planned{box-shadow:inset 0 0 0 1px var(--rule);color:#A8A59D}
-.grow-title{grid-area:title;font-family:var(--serif);font-weight:500;font-size:clamp(19px,1.75vw,24px);line-height:1.24;letter-spacing:-.002em;color:var(--ink);text-wrap:pretty}
+.grow-title{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.8vw,25px);line-height:1.24;letter-spacing:-.002em;color:var(--ink);text-wrap:pretty}
 a.grow-hit:hover .grow-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(184,67,54,.5)}
-.grow-kr{grid-area:kr;min-width:0}
+.grow-kr{min-width:0}
 .grow-kr .kr{font-family:var(--serif-kr);font-size:16px;line-height:1.4;color:var(--ink)}
 .grow-kr .rom{font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin-left:8px;white-space:nowrap}
 .grow-kr .mean{display:block;font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:2px}
@@ -104,11 +108,24 @@ a.grow-hit:hover .grow-title{text-decoration:underline;text-decoration-thickness
 a.grow-hit:hover .grow-go i{transform:translateX(4px)}
 .grow-go--soon{color:#A8A59D}
 .grow--planned .grow-title{color:var(--ink-2)}
+/* K-Art uses the aged-horn gold accent, as on the card */
+.grow--k-art .grow-go{color:#A97C2C}
+.grow--k-art a.grow-hit:hover{background:linear-gradient(to right,rgba(198,147,58,.07),rgba(198,147,58,0) 78%)}
+.grow--k-art a.grow-hit:hover .grow-title{text-decoration-color:rgba(198,147,58,.55)}
+/* a category that holds a single guide gets a wider photo and title */
+.grow:only-child .grow-hit{grid-template-columns:minmax(0,320px) minmax(0,1fr) 96px 76px;padding-top:28px;padding-bottom:28px}
+.grow:only-child .grow-title{font-size:clamp(23px,2.1vw,29px)}
 
 @media (max-width:1080px){
-  .grow-hit{grid-template-columns:104px minmax(0,1fr) 92px 70px;grid-template-areas:"meta title time go" "meta kr time go";gap:6px 18px}
+  .grow-hit{grid-template-columns:168px minmax(0,1fr) 84px 68px;gap:10px 20px;padding:19px 4px 18px 0}
+  .grow:only-child .grow-hit{grid-template-columns:220px minmax(0,1fr) 84px 68px}
   .tp-body{padding:36px 38px 34px 36px}
   .tp-title{max-width:22ch}
+}
+@media (max-width:760px){
+  .grow:only-child .grow-hit{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"thumb thumb" "body body" "time go";gap:14px 10px;padding:18px 2px 20px}
+  .grow:only-child .grow-thumb{aspect-ratio:16/10}
+  .grow:only-child .grow-title{font-size:clamp(23px,4.4vw,28px)}
 }
 @media (max-width:980px){
   .tp-card{grid-template-columns:1fr}
@@ -130,11 +147,17 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
   .gcat{padding:11px 13px 10px;font-size:9.5px;letter-spacing:.13em}
 }
 @media (max-width:640px){
-  .grow-hit{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"meta time go" "title title title" "kr kr kr";gap:9px 10px;padding:18px 2px 17px}
-  .grow-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 8px}
-  .grow-title{font-size:21px}
-  .grow-time{align-self:center}
-  .grow-go{align-self:center}
+  .grow-hit{grid-template-columns:112px minmax(0,1fr) auto;grid-template-areas:"thumb body body" "thumb time go";align-items:start;gap:10px 14px;padding:18px 2px 17px}
+  .grow-thumb{align-self:start}
+  .grow-body{gap:7px}
+  .grow-meta{gap:5px 8px}
+  .grow-title{font-size:20px}
+  .grow-kr .kr{font-size:15px}
+  .grow-kr .mean{font-size:11px}
+  .grow-time{align-self:end}
+  .grow-go{align-self:end}
+  .grow:only-child .grow-title{font-size:24px}
+  .grow:only-child .grow-kr .kr{font-size:17px}
 }
 /* card title above the cover (2026-12-17) */
 .cards .card--essay h3{margin:0 0 14px;min-height:calc(1.32em * 2)}
@@ -786,15 +809,33 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
     var row = function(card){
       var a = cardLink(card);
       var st = card.getAttribute('data-status') || 'planned';
+      var cat = card.getAttribute('data-cat') || '';
       var kr = cardKorean(card);
       var min = card.getAttribute('data-min') || '';
+      var srcImg = card.querySelector('.icover img');
 
       var li = document.createElement('li');
-      li.className = 'grow grow--' + st;
+      li.className = 'grow grow--' + st + (cat ? ' grow--' + cat : '');
 
       var hit = document.createElement(a ? 'a' : 'div');
       hit.className = 'grow-hit';
       if(a) hit.setAttribute('href', a.getAttribute('href'));
+
+      /* thumbnail — same representative image as the card and the guide page */
+      var thumb = document.createElement('span');
+      thumb.className = 'grow-thumb';
+      if(srcImg && srcImg.getAttribute('src')){
+        var im = document.createElement('img');
+        im.setAttribute('src', srcImg.getAttribute('src'));
+        im.setAttribute('alt', srcImg.getAttribute('alt') || '');
+        im.setAttribute('decoding', 'async');
+        if(srcImg.getAttribute('width')) im.setAttribute('width', srcImg.getAttribute('width'));
+        if(srcImg.getAttribute('height')) im.setAttribute('height', srcImg.getAttribute('height'));
+        thumb.appendChild(im);
+      }
+
+      var body = document.createElement('span');
+      body.className = 'grow-body';
 
       var meta = document.createElement('span');
       meta.className = 'grow-meta';
@@ -820,6 +861,8 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
       meanT.className = 'mean'; meanT.textContent = kr.mean;
       krBox.appendChild(krT); krBox.appendChild(romT); krBox.appendChild(meanT);
 
+      body.appendChild(meta); body.appendChild(title); body.appendChild(krBox);
+
       var time = document.createElement('span');
       time.className = 'grow-time';
       time.textContent = (st !== 'planned' && min) ? min + ' min read' : '—';
@@ -836,7 +879,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         go.textContent = 'Soon';
       }
 
-      hit.appendChild(meta); hit.appendChild(title); hit.appendChild(krBox); hit.appendChild(time); hit.appendChild(go);
+      hit.appendChild(thumb); hit.appendChild(body); hit.appendChild(time); hit.appendChild(go);
       li.appendChild(hit);
       return li;
     };
