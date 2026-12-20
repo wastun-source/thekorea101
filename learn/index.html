@@ -22,6 +22,34 @@
 <link rel="preload" as="audio" href="/assets/audio/word-sseomtada.mp3" type="audio/mpeg">
 <link rel="preload" as="audio" href="/assets/audio/n-mildang.mp3" type="audio/mpeg">
 <link rel="stylesheet" href="/assets/site.css">
+<style id="learn-simple-tabs">
+/* Learn Korean — 101-style simple text tabs + one-line header (2026-12-21) */
+.lab-head{grid-template-columns:minmax(0,1fr)}
+.lab-head .lab-badges{display:none !important}
+.lab-decl{max-width:64ch}
+.lab-panel > .lab-lead{display:none}
+
+.lab-tabs{display:flex;flex-wrap:wrap;align-items:baseline;margin:10px 0 0 -12px;border-bottom:0}
+.lab-tabs .lab-tab{position:relative;display:inline-flex;align-items:baseline;min-width:0;padding:12px 12px 11px;border:0;background:none;box-shadow:none;cursor:pointer;text-align:left;font-family:var(--sans);font-size:10.5px;font-weight:400;letter-spacing:.17em;text-transform:uppercase;line-height:1.3;color:var(--muted);transition:color .3s}
+.lab-tabs .lab-tab .t{display:inline;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;overflow-wrap:normal;word-break:keep-all}
+.lab-tabs .lab-tab + .lab-tab{border-left:0}
+.lab-tabs .lab-tab:hover{color:var(--ink-2);background:none;box-shadow:none}
+.lab-tabs .lab-tab::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--hwang);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.75,.2,1)}
+.lab-tabs .lab-tab:hover::after{transform:scaleX(1)}
+.lab-tabs .lab-tab[aria-selected="true"],.lab-tabs .lab-tab[aria-selected="true"]:hover{color:var(--ink);background:none;box-shadow:none}
+.lab-tabs .lab-tab[aria-selected="true"]::after{transform:none;background:var(--hwang);height:2px}
+.lab-tabs .lab-tab:focus-visible{outline:2px solid var(--hwang);outline-offset:-2px}
+@media (max-width:760px){
+  .lab{padding-top:40px}
+  .lab-head{padding-bottom:12px}
+  .lab-title{margin-top:8px}
+  .lab-decl{display:none}
+  .lab-tabs{margin:4px 0 0 -10px}
+  .lab-tabs .lab-tab{padding:11px 10px 10px;font-size:9.5px;letter-spacing:.13em}
+  .lab-tabs .lab-tab::after{left:10px;right:10px;bottom:3px}
+  .lab-panel{padding-top:22px}
+}
+</style>
 <script src="/assets/site.js" defer></script>
 <script type="application/ld+json">
 {
@@ -142,9 +170,10 @@
         <div>
           <p class="lab-eyebrow">Learn Korean <span>Intermediate · Nuance &amp; Scenes</span></p>
           <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
-          <p class="lab-decl">No 'hello' or 'apple.' Just the nuance, timing, and unspoken rules subtitles leave out — three minutes a day for intermediate learners.</p>
+          <p class="lab-decl">The nuance subtitles leave out — three minutes a day.</p>
         </div>
-        <div class="lab-badges" aria-label="Your progress">
+        <!-- progress boxes hidden 2026-12-21 by user request; IDs kept for site.js (streakCount, passportCount) -->
+        <div class="lab-badges" aria-label="Your progress" hidden>
           <p class="lab-badge" id="streakBadge"><span class="lb-ico" aria-hidden="true">🔥</span><span class="lb-txt"><b>Streak:</b> <span id="streakCount">1 day</span></span></p>
           <p class="lab-badge" id="passportBadge"><span class="lb-ico" aria-hidden="true">🪪</span><span class="lb-txt"><b>Passport:</b> <span id="passportCount">0 / 56 collected</span></span></p>
           <p class="lab-badges-note">Kept in this browser — no account needed.</p>
@@ -152,24 +181,12 @@
       </div>
 
       <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
-        <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily">
-          <span class="n">01</span><span class="t">Daily Scene</span><span class="k">일곱 장면 · 하루 3분</span>
-        </button>
-        <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50">
-          <span class="n">02</span><span class="t">K-Nuance 50</span><span class="k">자막이 못 옮긴 쉰 단어</span>
-        </button>
-        <button class="lab-tab" role="tab" id="labtab-scenes" aria-controls="labpanel-scenes" aria-selected="false" data-lab="scenes">
-          <span class="n">03</span><span class="t">Scene Vocabulary</span><span class="k">장면으로 배우는 단어장</span>
-        </button>
-        <button class="lab-tab" role="tab" id="labtab-quiz" aria-controls="labpanel-quiz" aria-selected="false" data-lab="quiz">
-          <span class="n">04</span><span class="t">Nuance Quiz</span><span class="k">상황 판단 다섯 문제</span>
-        </button>
-        <button class="lab-tab" role="tab" id="labtab-stories" aria-controls="labpanel-stories" aria-selected="false" data-lab="stories">
-          <span class="n">05</span><span class="t">From the Stories</span><span class="k">스토리로 배우는 한국어</span>
-        </button>
-        <button class="lab-tab" role="tab" id="labtab-drama" aria-controls="labpanel-drama" aria-selected="false" data-lab="drama">
-          <span class="n">06</span><span class="t">Drama Decoder</span><span class="k">자막 밖 드라마 뉘앙스</span>
-        </button>
+        <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily"><span class="t">Daily Scene</span></button>
+        <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50"><span class="t">K-Nuance 50</span></button>
+        <button class="lab-tab" role="tab" id="labtab-scenes" aria-controls="labpanel-scenes" aria-selected="false" data-lab="scenes"><span class="t">Vocabulary</span></button>
+        <button class="lab-tab" role="tab" id="labtab-quiz" aria-controls="labpanel-quiz" aria-selected="false" data-lab="quiz"><span class="t">Quiz</span></button>
+        <button class="lab-tab" role="tab" id="labtab-stories" aria-controls="labpanel-stories" aria-selected="false" data-lab="stories"><span class="t">Stories</span></button>
+        <button class="lab-tab" role="tab" id="labtab-drama" aria-controls="labpanel-drama" aria-selected="false" data-lab="drama"><span class="t">Drama Decoder</span></button>
       </div>
 
       <!-- 01 · DAILY SCENE — Week 1 · one scene a day (Mon–Sun), rotates by Seoul date -->
