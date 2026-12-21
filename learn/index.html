@@ -39,10 +39,13 @@
 .lab-tabs .lab-tab[aria-selected="true"],.lab-tabs .lab-tab[aria-selected="true"]:hover{color:var(--ink);background:none;box-shadow:none}
 .lab-tabs .lab-tab[aria-selected="true"]::after{transform:none;background:var(--hwang);height:2px}
 .lab-tabs .lab-tab:focus-visible{outline:2px solid var(--hwang);outline-offset:-2px}
-/* content-first (2026-12-21): today's piece leads the page; title + tab menu sit below it */
-.lab-more{margin-top:64px;padding-top:38px;border-top:1px solid var(--rule)}
-.lab-more .lab-head{padding-bottom:20px}
-.lab-more .lab-tabs{margin-top:6px}
+/* title at the top of the page; only the 6-section menu stays at the foot (2026-12-21) */
+.lab-more{margin-top:64px;padding-top:36px;border-top:1px solid var(--rule)}
+.lab-more-label{display:flex;align-items:center;gap:10px;margin:0;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
+.lab-more-label::before{content:"";width:20px;height:2px;background:var(--hwang);flex:0 0 auto}
+.lab-more .lab-tabs{margin-top:2px}
+/* TODAY’S PICK badge + WEEK 1 label removed 2026-12-21: keep only the left label (MONDAY · DRAMA NUANCE) */
+.pick-badge,.ds-weektag{display:none !important}
 @media (max-width:760px){
   .lab{padding-top:40px}
   .lab-head{padding-bottom:12px}
@@ -52,9 +55,8 @@
   .lab-tabs .lab-tab{padding:11px 10px 10px;font-size:9.5px;letter-spacing:.13em}
   .lab-tabs .lab-tab::after{left:10px;right:10px;bottom:3px}
   .lab-panel{padding-top:22px}
-  .lab-more{margin-top:48px;padding-top:30px}
-  .lab-more .lab-head{padding-bottom:12px}
-  .lab-more .lab-tabs{margin-top:2px}
+  .lab-more{margin-top:48px;padding-top:28px}
+  .lab-more .lab-tabs{margin-top:0}
 }
 </style>
 <script src="/assets/site.js" defer></script>
@@ -173,6 +175,20 @@
 <main id="main">
 <section class="lab" id="lab" aria-labelledby="labTitle">
     <div class="wrap lab-inner">
+      <div class="lab-head">
+        <div>
+          <p class="lab-eyebrow">Learn Korean <span>Intermediate · Nuance &amp; Scenes</span></p>
+          <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
+          <p class="lab-decl">The nuance subtitles leave out — three minutes a day.</p>
+        </div>
+        <!-- progress boxes hidden 2026-12-21 by user request; IDs kept for site.js (streakCount, passportCount) -->
+        <div class="lab-badges" aria-label="Your progress" hidden>
+          <p class="lab-badge" id="streakBadge"><span class="lb-ico" aria-hidden="true">🔥</span><span class="lb-txt"><b>Streak:</b> <span id="streakCount">1 day</span></span></p>
+          <p class="lab-badge" id="passportBadge"><span class="lb-ico" aria-hidden="true">🪪</span><span class="lb-txt"><b>Passport:</b> <span id="passportCount">0 / 56 collected</span></span></p>
+          <p class="lab-badges-note">Kept in this browser — no account needed.</p>
+        </div>
+      </div>
+
       <!-- 01 · DAILY SCENE — Week 1 · one scene a day (Mon–Sun), rotates by Seoul date -->
       <div class="lab-panel" id="labpanel-daily" role="tabpanel" aria-labelledby="labtab-daily">
         <p class="lab-lead">One scene a day, three minutes each — the line, what the subtitle misses, one card for your passport.</p>
@@ -3376,22 +3392,9 @@
         </div>
       </div>
 
-      <!-- Explore more (2026-12-21): title + tab menu sit below today's piece, so the piece leads the page -->
+      <!-- Explore more (2026-12-21): the title stays at the top of the page; only the 6-section menu sits at the foot -->
       <div class="lab-more">
-        <div class="lab-head">
-          <div>
-            <p class="lab-eyebrow">Learn Korean <span>Intermediate · Nuance &amp; Scenes</span></p>
-            <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
-            <p class="lab-decl">The nuance subtitles leave out — three minutes a day.</p>
-          </div>
-          <!-- progress boxes hidden 2026-12-21 by user request; IDs kept for site.js (streakCount, passportCount) -->
-          <div class="lab-badges" aria-label="Your progress" hidden>
-            <p class="lab-badge" id="streakBadge"><span class="lb-ico" aria-hidden="true">🔥</span><span class="lb-txt"><b>Streak:</b> <span id="streakCount">1 day</span></span></p>
-            <p class="lab-badge" id="passportBadge"><span class="lb-ico" aria-hidden="true">🪪</span><span class="lb-txt"><b>Passport:</b> <span id="passportCount">0 / 56 collected</span></span></p>
-            <p class="lab-badges-note">Kept in this browser — no account needed.</p>
-          </div>
-        </div>
-
+        <p class="lab-more-label">Explore more</p>
         <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
           <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily"><span class="t">Daily Scene</span></button>
           <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50"><span class="t">K-Nuance 50</span></button>

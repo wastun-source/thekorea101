@@ -1231,10 +1231,9 @@
       var i = days.indexOf(d);
       currentKey = d.key;
       var h = '<article class="ds" data-day="' + d.key + '">';
-      h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + kindLabel(d) + '</span>' +
-        '<span class="ds-tags-r">' + (i === todayIdx ? '<span class="pick-badge" data-pick-badge>Today’s Pick</span>' : '') +
-        '<span class="ds-weektag">Week ' + data.week + '</span></span></div>' +
-        '<h2 class="ds-title">' + d.title + '</h2>';
+      /* Today's Pick badge + Week label removed 2026-12-21 — only the left label (MONDAY · DRAMA NUANCE) stays */
+      h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + kindLabel(d) + '</span></div>';
+      /* word block leads (Korean first, English below) — the English title follows it (2026-12-21) */
       if(d.head){
         h += '<div class="ds-word">';
         if(d.head.kr){
@@ -1247,6 +1246,7 @@
         }
         h += '</div>';
       }
+      h += '<h2 class="ds-title">' + d.title + '</h2>';
       if(d.lead) h += '<p class="ds-lead-intro">' + d.lead + '</p>';
       h += '</header>';
       var mainHtml = '', asideHtml = '';
