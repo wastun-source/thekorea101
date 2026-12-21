@@ -524,8 +524,6 @@
     if(!panel) return null;
     var items = Array.prototype.slice.call(panel.querySelectorAll('[data-pick-item]'));
     if(items.length < 2) return null;
-    var pills = Array.prototype.slice.call(panel.querySelectorAll('[data-pick-target]'));
-    var bar = panel.querySelector('.pick-bar');
     var prevBtn = panel.querySelector('[data-pick-dir="prev"]');
     var nextBtn = panel.querySelector('[data-pick-dir="next"]');
     var posEl = panel.querySelector('[data-pick-pos]');
@@ -533,29 +531,19 @@
     var todayIdx = ((k101DayIndex % count) + count) % count;
     var cur = 0;
     var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
-    var idxOfId = function(id){
-      for(var i = 0; i < count; i++){ if(items[i].id === id) return i; }
-      return -1;
-    };
     var paint = function(){
       items.forEach(function(it, i){ it.hidden = (i !== cur); });
-      pills.forEach(function(p){
-        var on = (idxOfId(p.getAttribute('data-pick-target')) === cur);
-        p.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if(on && bar && bar.scrollWidth > bar.clientWidth + 2){
-          var pr = p.getBoundingClientRect(), br = bar.getBoundingClientRect();
-          try{ bar.scrollTo({ left: Math.max(0, bar.scrollLeft + (pr.left - br.left) - 12), behavior:'smooth' }); }catch(e){}
-        }
-      });
       items.forEach(function(it, i){
         var badge = it.querySelector('[data-pick-badge]');
         if(badge) badge.hidden = !(i === cur && i === todayIdx);
       });
       if(posEl) posEl.innerHTML = '<b>' + pad2(cur + 1) + '</b> / ' + pad2(count);
     };
-    var scrollToBar = function(){
-      if(!bar) return;
-      var r = bar.getBoundingClientRect();
+    /* top pill bar removed (2026-12-21): Prev / Next scroll to the new piece's top instead */
+    var scrollToPiece = function(){
+      var target = items[cur];
+      if(!target) return;
+      var r = target.getBoundingClientRect();
       var off = k101ScrollOffset();
       if(r.top >= off && r.bottom <= window.innerHeight) return;
       var top = Math.max(0, r.top + window.scrollY - off);
@@ -568,18 +556,12 @@
       if(opt && opt.hash){
         try{ history.replaceState(null, '', '#' + items[cur].id); }catch(e){}
       }
-      if(opt && opt.scroll) window.setTimeout(scrollToBar, 60);
+      if(opt && opt.scroll) window.setTimeout(scrollToPiece, 60);
     };
-    pills.forEach(function(p){
-      p.addEventListener('click', function(){
-        var i = idxOfId(p.getAttribute('data-pick-target'));
-        if(i !== -1) show(i, { hash:true, scroll:true });
-      });
-    });
     if(prevBtn) prevBtn.addEventListener('click', function(){ show(cur - 1, { hash:true, scroll:true }); });
     if(nextBtn) nextBtn.addEventListener('click', function(){ show(cur + 1, { hash:true, scroll:true }); });
     show(todayIdx, null);
-    var picker = { panel: panel, items: items, bar: bar, show: show, todayIdx: todayIdx, current: function(){ return cur; } };
+    var picker = { panel: panel, items: items, show: show, scrollTo: scrollToPiece, todayIdx: todayIdx, current: function(){ return cur; } };
     k101Pickers.push(picker);
     return picker;
   }
@@ -690,10 +672,7 @@
         return;
       }
       if(hit){
-        var bar = hit.picker.bar;
-        if(!bar) return;
-        var y = Math.max(0, bar.getBoundingClientRect().top + window.scrollY - k101ScrollOffset());
-        try{ window.scrollTo({ top: y, behavior:'smooth' }); }catch(e){ window.scrollTo(0, y); }
+        hit.picker.scrollTo();
         return;
       }
       if(direct && direct.scrollIntoView){
@@ -1230,40 +1209,17 @@
     days.forEach(function(d, i){ if(d.key === WD_ORDER[wdIdx]) todayIdx = i; });
     if(todayIdx < 0) todayIdx = ((k101DayIndex % days.length) + days.length) % days.length;
 
-    var picksEl = document.getElementById('dsPicks');
-    var paintPicks = function(){
-      if(!picksEl) return;
-      picksEl.innerHTML = days.map(function(d, i){
-        return '<button class="pk" type="button" data-day="' + d.key + '" aria-pressed="false" title="' + d.name + ' · ' + kindLabel(d) + '">' +
-          '<span class="pk-n">' + pad2(i + 1) + '</span> ' +
-          '<span class="pk-t">' + (d.label ? d.label + ' · ' : '') + (d.short || kindLabel(d)) + '</span></button>';
-      }).join('');
-    };
-    var syncPicks = function(i){
-      if(!picksEl) return;
-      Array.prototype.forEach.call(picksEl.querySelectorAll('.pk'), function(p, j){
-        var on = (j === i);
-        p.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if(on && picksEl.scrollWidth > picksEl.clientWidth + 2){
-          var pr = p.getBoundingClientRect(), br = picksEl.getBoundingClientRect();
-          try{ picksEl.scrollTo({ left: Math.max(0, picksEl.scrollLeft + (pr.left - br.left) - 12), behavior:'smooth' }); }catch(e){}
-        }
-      });
+    /* top pill bar removed (2026-12-21): Prev / Next at the foot switch scenes and
+       scroll back to the top of the scene card */
+    var scrollToScene = function(){
+      var r = stage.getBoundingClientRect();
+      var off = k101ScrollOffset();
+      if(r.top >= off && r.bottom <= window.innerHeight) return;
+      var top = Math.max(0, r.top + window.scrollY - off);
+      try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTo(0, top); }
     };
 
-    var scrollToPicks = function(){
-      if(picksEl){
-        var r = picksEl.getBoundingClientRect();
-        var off = k101ScrollOffset();
-        if(r.top >= off && r.bottom <= window.innerHeight) return;
-        var top = Math.max(0, r.top + window.scrollY - off);
-        try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTo(0, top); }
-        return;
-      }
-      try{ stage.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(err){}
-    };
-
-    /* one scene at a time — the pill bar above switches scenes; Prev / Next sit at the foot */
+    /* one scene at a time — Prev / Next sit at the foot */
     var currentKey = null;
     var renderDetail = function(key, doScroll){
       var d = dayByKey[key] || days[0];
@@ -1302,19 +1258,9 @@
         '</div></article>';
       stage.setAttribute('data-view', 'detail');
       stage.innerHTML = h;
-      syncPicks(i);
       paintPassport();
-      if(doScroll) scrollToPicks();
+      if(doScroll) scrollToScene();
     };
-
-    if(picksEl){
-      picksEl.addEventListener('click', function(e){
-        var p = e.target && e.target.closest ? e.target.closest('.pk[data-day]') : null;
-        if(!p) return;
-        var k = p.getAttribute('data-day');
-        if(dayByKey[k]) renderDetail(k, true);
-      });
-    }
 
     stage.addEventListener('click', function(e){
       var t = e.target;
@@ -1387,7 +1333,6 @@
       }
     });
 
-    paintPicks();
     renderDetail(days[todayIdx].key, false);
   })();
 
