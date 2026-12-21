@@ -39,6 +39,10 @@
 .lab-tabs .lab-tab[aria-selected="true"],.lab-tabs .lab-tab[aria-selected="true"]:hover{color:var(--ink);background:none;box-shadow:none}
 .lab-tabs .lab-tab[aria-selected="true"]::after{transform:none;background:var(--hwang);height:2px}
 .lab-tabs .lab-tab:focus-visible{outline:2px solid var(--hwang);outline-offset:-2px}
+/* content-first (2026-12-21): today's piece leads the page; title + tab menu sit below it */
+.lab-more{margin-top:64px;padding-top:38px;border-top:1px solid var(--rule)}
+.lab-more .lab-head{padding-bottom:20px}
+.lab-more .lab-tabs{margin-top:6px}
 @media (max-width:760px){
   .lab{padding-top:40px}
   .lab-head{padding-bottom:12px}
@@ -48,6 +52,9 @@
   .lab-tabs .lab-tab{padding:11px 10px 10px;font-size:9.5px;letter-spacing:.13em}
   .lab-tabs .lab-tab::after{left:10px;right:10px;bottom:3px}
   .lab-panel{padding-top:22px}
+  .lab-more{margin-top:48px;padding-top:30px}
+  .lab-more .lab-head{padding-bottom:12px}
+  .lab-more .lab-tabs{margin-top:2px}
 }
 </style>
 <script src="/assets/site.js" defer></script>
@@ -166,29 +173,6 @@
 <main id="main">
 <section class="lab" id="lab" aria-labelledby="labTitle">
     <div class="wrap lab-inner">
-      <div class="lab-head">
-        <div>
-          <p class="lab-eyebrow">Learn Korean <span>Intermediate · Nuance &amp; Scenes</span></p>
-          <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
-          <p class="lab-decl">The nuance subtitles leave out — three minutes a day.</p>
-        </div>
-        <!-- progress boxes hidden 2026-12-21 by user request; IDs kept for site.js (streakCount, passportCount) -->
-        <div class="lab-badges" aria-label="Your progress" hidden>
-          <p class="lab-badge" id="streakBadge"><span class="lb-ico" aria-hidden="true">🔥</span><span class="lb-txt"><b>Streak:</b> <span id="streakCount">1 day</span></span></p>
-          <p class="lab-badge" id="passportBadge"><span class="lb-ico" aria-hidden="true">🪪</span><span class="lb-txt"><b>Passport:</b> <span id="passportCount">0 / 56 collected</span></span></p>
-          <p class="lab-badges-note">Kept in this browser — no account needed.</p>
-        </div>
-      </div>
-
-      <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
-        <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily"><span class="t">Daily Scene</span></button>
-        <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50"><span class="t">K-Nuance 50</span></button>
-        <button class="lab-tab" role="tab" id="labtab-scenes" aria-controls="labpanel-scenes" aria-selected="false" data-lab="scenes"><span class="t">Vocabulary</span></button>
-        <button class="lab-tab" role="tab" id="labtab-quiz" aria-controls="labpanel-quiz" aria-selected="false" data-lab="quiz"><span class="t">Quiz</span></button>
-        <button class="lab-tab" role="tab" id="labtab-stories" aria-controls="labpanel-stories" aria-selected="false" data-lab="stories"><span class="t">Stories</span></button>
-        <button class="lab-tab" role="tab" id="labtab-drama" aria-controls="labpanel-drama" aria-selected="false" data-lab="drama"><span class="t">Drama Decoder</span></button>
-      </div>
-
       <!-- 01 · DAILY SCENE — Week 1 · one scene a day (Mon–Sun), rotates by Seoul date -->
       <div class="lab-panel" id="labpanel-daily" role="tabpanel" aria-labelledby="labtab-daily">
         <p class="lab-lead">One scene a day, three minutes each — the line, what the subtitle misses, one card for your passport.</p>
@@ -3391,6 +3375,32 @@
           <button class="pick-step" type="button" data-pick-dir="next">Next →</button>
         </div>
       </div>
+
+      <!-- Explore more (2026-12-21): title + tab menu sit below today's piece, so the piece leads the page -->
+      <div class="lab-more">
+        <div class="lab-head">
+          <div>
+            <p class="lab-eyebrow">Learn Korean <span>Intermediate · Nuance &amp; Scenes</span></p>
+            <h1 class="lab-title" id="labTitle">Korean beyond subtitles</h1>
+            <p class="lab-decl">The nuance subtitles leave out — three minutes a day.</p>
+          </div>
+          <!-- progress boxes hidden 2026-12-21 by user request; IDs kept for site.js (streakCount, passportCount) -->
+          <div class="lab-badges" aria-label="Your progress" hidden>
+            <p class="lab-badge" id="streakBadge"><span class="lb-ico" aria-hidden="true">🔥</span><span class="lb-txt"><b>Streak:</b> <span id="streakCount">1 day</span></span></p>
+            <p class="lab-badge" id="passportBadge"><span class="lb-ico" aria-hidden="true">🪪</span><span class="lb-txt"><b>Passport:</b> <span id="passportCount">0 / 56 collected</span></span></p>
+            <p class="lab-badges-note">Kept in this browser — no account needed.</p>
+          </div>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="Learn Korean">
+          <button class="lab-tab" role="tab" id="labtab-daily" aria-controls="labpanel-daily" aria-selected="true" data-lab="daily"><span class="t">Daily Scene</span></button>
+          <button class="lab-tab" role="tab" id="labtab-nu50" aria-controls="labpanel-nu50" aria-selected="false" data-lab="nu50"><span class="t">K-Nuance 50</span></button>
+          <button class="lab-tab" role="tab" id="labtab-scenes" aria-controls="labpanel-scenes" aria-selected="false" data-lab="scenes"><span class="t">Vocabulary</span></button>
+          <button class="lab-tab" role="tab" id="labtab-quiz" aria-controls="labpanel-quiz" aria-selected="false" data-lab="quiz"><span class="t">Quiz</span></button>
+          <button class="lab-tab" role="tab" id="labtab-stories" aria-controls="labpanel-stories" aria-selected="false" data-lab="stories"><span class="t">Stories</span></button>
+          <button class="lab-tab" role="tab" id="labtab-drama" aria-controls="labpanel-drama" aria-selected="false" data-lab="drama"><span class="t">Drama Decoder</span></button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -3434,5 +3444,43 @@
 </footer>
 
 <script type="application/json" id="dailySceneData">{"week":1,"days":[{"key":"mon","label":"Mon","name":"Monday","kind":"Drama Nuance","short":"Drama","title":"\"Did you eat?\" is not about food","head":{"label":"Today's word","kr":"밥 먹었어?","rom":"bap meogeosseo?","note":"literally, \"Did you eat?\""},"blocks":[{"type":"scene","lines":[{"ko":"밥 먹었어?","rom":"Bap meogeosseo?","en":"\"Did you eat?\""},{"ko":"아직. 회의가 길어졌어.","rom":"Ajik. Hoeuiga gireojyeosseo.","en":"\"Not yet. The meeting ran long.\""},{"ko":"그럼 나와. 국밥 먹으러 가자.","rom":"Geureom nawa. Gukbap meogeureo gaja.","en":"\"Then come out. Let's get gukbap.\""},{"ko":"너 때문에 산다, 진짜.","rom":"Neo ttaemune sanda, jinjja.","en":"\"You keep me alive, seriously.\""}]},{"type":"misses","html":"\"Did you eat?\" looks like a question about food. In Korean, it is often a way of saying <em>I was thinking of you</em> or <em>Are you taking care of yourself?</em> Older people especially use it the way English speakers use \"How are you?\" — except warmer, because it comes with an offer attached. Notice the scene: the question is not answered and dropped. It turns into a meal. That is the point. In Korea, care is frequently served hot, in a bowl."},{"type":"try","html":"Say 밥 먹었어? to a close friend in 반말, and 밥 드셨어요? (bap deusyeosseoyo?) to someone older. Same care, different distance."},{"type":"card","id":"d-mon","no":"01 / 06","kr":"밥 먹었어?","en":"care, served as a question."}]},{"key":"tue","label":"Tue","name":"Tuesday","kind":"Real Life","short":"Real Life","title":"At the convenience store counter","head":{"label":"Today's phrase","kr":"봉투 필요하세요?","rom":"bongtu piryohaseyo?","note":"\"Do you need a bag?\""},"blocks":[{"type":"scene","lines":[{"ko":"봉투 필요하세요?","rom":"Bongtu piryohaseyo?","en":"\"Do you need a bag?\""},{"ko":"아니요, 괜찮아요. 여기 넣을게요.","rom":"Aniyo, gwaenchanayo. Yeogi neoeulgeyo.","en":"\"No, I'm fine. I'll put it in here.\""},{"ko":"데워 드릴까요?","rom":"Dewo deurilkkayo?","en":"\"Shall I heat it up for you?\""},{"ko":"네, 부탁드려요.","rom":"Ne, butakdeuryeoyo.","en":"\"Yes, please.\""}]},{"type":"misses","html":"Two things happen at every Korean convenience store counter, and intermediate learners miss both because they are fast and formulaic. First, bags cost extra, so 봉투 필요하세요? is a real question, not small talk. Second, 데워 드릴까요? — \"shall I heat it for you?\" — is offered for lunch boxes and kimbap. The 드릴까요 form is humble: the clerk lowers themselves to raise you. You do not need to produce it. You only need to catch it and answer 네 or 아니요 괜찮아요 before the moment passes."},{"type":"try","html":"Next time, answer before the clerk finishes: 아니요, 괜찮아요. Speed is fluency here."},{"type":"card","id":"d-tue","no":"02 / 06","kr":"데워 드릴까요?","en":"the sound of being looked after."}]},{"key":"wed","label":"Wed","name":"Wednesday","kind":"The Switch","short":"Switch","title":"Same sentence, two relationships","head":{"label":"Today's sentence","text":"\"Can you send me that file?\""},"blocks":[{"type":"scene","lead":"To a close coworker, same age, after work:","lines":[{"ko":"그 파일 좀 보내줘.","rom":"Geu pail jom bonaejwo.","en":"\"Send me that file, would you?\""},{"ko":"응, 지금 보낼게.","rom":"Eung, jigeum bonaelge.","en":"\"Yeah, sending it now.\""}]},{"type":"scene","lead":"To your team leader, the next morning:","lines":[{"ko":"팀장님, 그 파일 좀 보내 주시겠어요?","rom":"Timjangnim, geu pail jom bonae jusigesseoyo?","en":"\"Team leader, could you send me that file?\""},{"ko":"네, 바로 보내 드릴게요.","rom":"Ne, baro bonae deurilgeyo.","en":"\"Yes, I'll send it right away.\""}]},{"type":"misses","html":"English subtitles show one request twice. Korean shows two different relationships. 보내줘 is 반말 — warm between equals, rude upward. 보내 주시겠어요? adds the honorific 시 and a softening question form. Even the answers switch: 응 versus 네, 보낼게 versus 보내 드릴게요. Intermediate Korean is not mostly vocabulary. It is choosing the right version of the same sentence, fast, without thinking. That choice is the language."},{"type":"try","html":"Take one sentence you use daily and write both versions. If you can only write one, that is your next study target."},{"type":"card","id":"d-wed","no":"03 / 06","kr":"보내 주시겠어요?","en":"the same request, wearing a suit."}]},{"key":"thu","label":"Thu","name":"Thursday","kind":"요즘 말","short":"요즘 말","title":"오히려 좋아","head":{"label":"Today's expression","kr":"오히려 좋아","rom":"ohiryeo joa","note":"\"Actually, even better.\""},"blocks":[{"type":"scene","lines":[{"ko":"비 온대. 등산 취소해야겠다.","rom":"Bi ondae. Deungsan chwisohaeyagetda.","en":"\"They say it'll rain. We should cancel the hike.\""},{"ko":"오히려 좋아. 집에서 영화 보자.","rom":"Ohiryeo joa. Jibeseo yeonghwa boja.","en":"\"Actually, even better. Let's watch a movie at home.\""},{"ko":"너는 맨날 오히려 좋대.","rom":"Neoneun maennal ohiryeo jodae.","en":"\"You always say 'even better.'\""},{"ko":"인생이 원래 그런 거야.","rom":"Insaengi wollae geureon geoya.","en":"\"That's just how life is.\""}]},{"type":"misses","html":"오히려 means \"rather / on the contrary,\" a word you probably learned from textbooks in stiff sentences. In daily speech it has become a small philosophy: the plan broke, and the break is a gift. 오히려 좋아 is said with a shrug and a smile. It is optimism without effort — very Korean in the way it accepts the situation first and finds the good inside it, instead of fighting the rain."},{"type":"try","html":"Next time a plan falls through, say 오히려 좋아 before you complain. Watch the other person's face change."},{"type":"card","id":"d-thu","no":"04 / 06","kr":"오히려 좋아","en":"a shrug that turns into a smile."}]},{"key":"fri","label":"Fri","name":"Friday","kind":"Listening Quiz","short":"Quiz","title":"Catch the missing word","lead":"Listen (or read aloud) and fill the blank. Answer at the bottom — no peeking.","blocks":[{"type":"quiz","lines":[{"ko":"오늘 회식 갈 거야?","rom":"Oneul hoesik gal geoya?","en":"\"Are you going to the team dinner tonight?\""},{"ko":"가야지. 부장님이 ____ 하셨잖아.","rom":"Gayaji. Bujangnimi ____ hasyeotjana.","en":"\"I have to. The department head ____, you know.\""},{"ko":"그럼 먼저 가 있어. 나도 곧 갈게.","rom":"Geureom meonjeo ga isseo. Nado got galge.","en":"\"Then go ahead first. I'll come soon too.\""},{"ko":"늦지 마. 눈치 보여.","rom":"Neutji ma. Nunchi boyeo.","en":"\"Don't be late. It'll look bad.\""}],"choices":["오라고","가지 말라고","전화하라고"],"answer":0},{"type":"misses","reveal":"fri","html":"Two intermediate traps hide here. 가야지 is not \"I will go\" — it is \"I have to go, obviously,\" obligation with resignation inside. And 눈치 보여 means \"it will be noticed / it will look bad to the room.\" 눈치 is not only reading others; it is also being read by them. If you caught both, your Korean is already past the textbook."},{"type":"answer","reveal":"fri","html":"<b>Answer</b> ① 오라고 — \"He told us to come.\""},{"type":"card","id":"d-fri","no":"05 / 06","kr":"눈치 보여","en":"the room is watching, kindly or not."}]},{"key":"sat","label":"Sat","name":"Saturday","kind":"Story","short":"Story","title":"The Wrong Exit (3-minute read)","blocks":[{"type":"para","html":"Emma, 28, from Chicago, came up the wrong exit at Seoul Station with a suitcase, a dead phone, and the particular panic of a person who can read Korean signs but cannot make them agree with each other. 출구 1, 출구 14 — the numbers were clear. Her hotel was not."},{"type":"para","html":"An older woman with a shopping bag stopped. Not \"Can I help you?\" — she simply looked at the suitcase, then at Emma's face, and asked:"},{"type":"scene","lines":[{"ko":"어디 가요?","rom":"Eodi gayo?","en":"\"Where are you going?\""},{"ko":"호텔이요. 이 주소예요.","rom":"Hoteriyo. I jusoyeyo.","en":"\"My hotel. This is the address.\""},{"ko":"반대쪽이에요. 같이 가요.","rom":"Bandaejjogieyo. Gachi gayo.","en":"\"It's the other side. Let's go together.\""},{"ko":"정말요? 감사합니다.","rom":"Jeongmaryo? Gamsahamnida.","en":"\"Really? Thank you.\""}]},{"type":"para","html":"The woman did not point. She walked. Across the concourse, down, along, up — ten minutes of walking beside a stranger, at the stranger's pace, with the suitcase wheels rattling between them like a small shared problem. At the right exit she pointed once, nodded, and was gone into the crowd before Emma finished her second 감사합니다."},{"type":"para","html":"In Chicago, help is usually information: directions, a map, a pin. Here, help was company. 같이 가요 — \"let's go together\" — is one of the most Korean sentences there is. It does not solve your problem from a distance. It walks inside the problem with you."},{"type":"keys","heading":"Key expressions","items":[{"kr":"어디 가요?","en":"Where are you going?"},{"kr":"반대쪽이에요","en":"It's on the other side."},{"kr":"같이 가요","en":"Let's go together."},{"kr":"정말요?","en":"Really?"}]},{"type":"link","href":"/stories/seoul-station/","label":"Read the full story — Lost in Seoul, Found in Korean, Episode 1"},{"type":"card","id":"d-sat","no":"06 / 06","kr":"같이 가요","en":"help that walks beside you."}]},{"key":"sun","label":"Sun","name":"Sunday","kind":"Weekly Review","short":"Review","title":"Weekly Review Quiz","blocks":[{"type":"review","lead":"Five questions from this week.","questions":[{"q":"A grandmother asks 밥 먹었어? What is she most likely doing?","opts":["Checking your diet","Showing she cares","Inviting herself to dinner"],"answer":1},{"q":"The clerk asks 데워 드릴까요? You want it heated. You say:","opts":["아니요, 괜찮아요","네, 부탁드려요","봉투 주세요"],"answer":1},{"q":"Which is safe to say to your team leader?","opts":["파일 보내줘","파일 좀 보내 주시겠어요?","응, 보낼게"],"answer":1},{"q":"The picnic is rained out and your friend grins: 오히려 좋아. She means:","opts":["\"What a disaster\"","\"Actually, even better\"","\"Let's go anyway\""],"answer":1},{"q":"늦지 마. 눈치 보여 means:","opts":["\"Don't be late, the room will notice\"","\"Don't be late, I can't see\"","\"Don't be late, I'm hungry\""],"answer":0}],"note":"Answers: 1-b, 2-b, 3-b, 4-b, 5-a. (Yes, four b's. Next week we shuffle better.)","cards":["d-mon","d-tue","d-wed","d-thu","d-fri","d-sat"],"outro":"Next week: 설렘 (the feeling before love has a name), market Korean with a grandmother who will not let you leave hungry, and the 반말 trap that ends friendships in dramas.","closing":"Come back tomorrow. Monday's scene is already waiting."}]}]}</script>
+<script id="learn-content-first-scroll">
+/* Content-first (2026-12-21): the tab menu sits below the piece, so after a tab is picked
+   from the bottom menu the new panel is scrolled back to the top, just under the header. */
+(function(){
+  var tabs = document.querySelector('.lab-tabs');
+  if(!tabs) return;
+  function headerBottom(){
+    var h = document.getElementById('siteHeader');
+    if(!h) return 0;
+    return Math.max(0, Math.min(h.getBoundingClientRect().bottom || 0, 140));
+  }
+  function scrollToSelected(){
+    var tab = tabs.querySelector('.lab-tab[aria-selected="true"]');
+    if(!tab) return;
+    var panel = document.getElementById(tab.getAttribute('aria-controls'));
+    if(!panel || panel.hidden) return;
+    var land = headerBottom() + 14;
+    var r = panel.getBoundingClientRect();
+    /* already up at the top (loaded at scroll 0): leave the page where it is */
+    if(r.top >= land && r.top <= window.innerHeight * 0.5) return;
+    var top = Math.max(0, Math.round(r.top + (window.pageYOffset || 0) - land));
+    var reduce = false;
+    try{ reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+    try{ window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' }); }
+    catch(e){ window.scrollTo(0, top); }
+  }
+  tabs.addEventListener('click', function(e){
+    if(!e.target || !e.target.closest || !e.target.closest('.lab-tab')) return;
+    window.setTimeout(scrollToSelected, 30);
+  }, true);
+  tabs.addEventListener('keydown', function(e){
+    if(!e.target || !e.target.closest || !e.target.closest('.lab-tab')) return;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End'){
+      window.setTimeout(scrollToSelected, 40);
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
