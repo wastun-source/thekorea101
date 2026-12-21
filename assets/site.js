@@ -316,7 +316,12 @@
     /* Drama Decoder No. 03 — 아들아, 너는 계획이 다 있구나, 2026-12-17, ko-kr-storyteller-9 */
     '아들아, 너는 계획이 다 있구나.': 'drama03-casual.mp3',
     '와, 계획이 다 있으시네요.': 'drama03-polite.mp3',
-    '사실 나도 아무 계획이 없어.': 'drama03-joking.mp3'
+    '사실 나도 아무 계획이 없어.': 'drama03-joking.mp3',
+    /* 101 Guides No. 12 — 인천공항에서 부산까지, 2026-12-21, ko-kr-storyteller-9
+       (the KTX line is recorded as 케이티엑스 for a natural Korean reading) */
+    '부산행': 'guide-busanhaeng.mp3',
+    '부산 가는 KTX 타는 곳 어디예요?': 'guide-ktx-where.mp3',
+    '이 열차 부산 가요?': 'guide-train-busan.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
