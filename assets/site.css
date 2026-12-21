@@ -1200,10 +1200,19 @@ section[id]{scroll-margin-top:92px}
 .ds-lines{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .ds-line{display:flex;gap:12px;min-width:0}
 .ds-dash{flex:0 0 auto;font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--hwang)}
-.ds-line-body{min-width:0}
+.ds-line-body{min-width:0;flex:1 1 auto}
 .ds-ko{font-family:var(--serif-kr);font-weight:400;font-size:19px;line-height:1.5;letter-spacing:-.002em;color:var(--ink);margin:0;word-break:keep-all}
 .ds-rom{font-family:var(--serif);font-style:italic;font-size:13.5px;line-height:1.4;color:var(--muted);margin:2px 0 0;letter-spacing:.02em}
 .ds-en{font-size:12px;line-height:1.6;color:var(--ink-2);margin:2px 0 0}
+/* Daily Scene · Listen buttons — on the day's word, every dialogue line, key expressions (2026-12-21) */
+.ds-word-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.ds-ko-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+.ds-ko-row .ds-ko{flex:1 1 auto}
+.ds-listen{flex:0 0 auto}
+.ds-keys li{align-items:center}
+.ds-keys .ds-listen{margin-left:auto;padding:4px 13px 4px 4px;gap:8px}
+.ds-keys .ds-listen .listen-icon{width:24px;height:24px}
+.ds-keys .ds-listen .listen-text strong{font-size:9.5px;letter-spacing:.08em}
 
 .ds-para{font-size:14.5px;line-height:1.9;color:var(--ink-2);margin:0 0 16px;max-width:72ch}
 .ds-para + .ds-scene, .ds-scene + .ds-para{margin-top:18px}
@@ -1347,6 +1356,10 @@ section[id]{scroll-margin-top:92px}
   .ds-title{font-size:26px}
   .ds-scene{padding:16px 16px 18px}
   .ds-ko{font-size:17.5px}
+  .ds-ko-row{align-items:flex-start;justify-content:flex-start}
+  .ds-listen{padding:4px 12px 4px 4px;gap:7px}
+  .ds-listen .listen-icon{width:24px;height:24px}
+  .ds-listen .listen-text strong{font-size:9.5px;letter-spacing:.08em}
   .ds-para,.ds-miss p{font-size:13.5px;line-height:1.85}
   .ds-miss p em{font-size:15.5px}
   .ds-review-top{margin-bottom:14px}

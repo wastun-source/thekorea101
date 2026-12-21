@@ -321,7 +321,36 @@
        (the KTX line is recorded as 케이티엑스 for a natural Korean reading) */
     '부산행': 'guide-busanhaeng.mp3',
     '부산 가는 KTX 타는 곳 어디예요?': 'guide-ktx-where.mp3',
-    '이 열차 부산 가요?': 'guide-train-busan.mp3'
+    '이 열차 부산 가요?': 'guide-train-busan.mp3',
+    /* 01 Daily Scene — Week 1 Mon–Sat, 2026-12-21, ko-kr-storyteller-9
+       (the same line reuses its Scene Vocabulary clip; Friday's quiz line is
+       spoken complete — 가야지. 부장님이 오라고 하셨잖아. — so the blank can be heard) */
+    '밥 먹었어?': 'daily-mon-01.mp3',
+    '아직. 회의가 길어졌어.': 'daily-mon-02.mp3',
+    '그럼 나와. 국밥 먹으러 가자.': 'daily-mon-03.mp3',
+    '너 때문에 산다, 진짜.': 'daily-mon-04.mp3',
+    '아니요, 괜찮아요. 여기 넣을게요.': 'daily-tue-02.mp3',
+    '네, 부탁드려요.': 'daily-tue-04.mp3',
+    '그 파일 좀 보내줘.': 'daily-wed-01.mp3',
+    '응, 지금 보낼게.': 'daily-wed-02.mp3',
+    '팀장님, 그 파일 좀 보내 주시겠어요?': 'daily-wed-03.mp3',
+    '네, 바로 보내 드릴게요.': 'daily-wed-04.mp3',
+    '오히려 좋아': 'daily-thu-00.mp3',
+    '비 온대. 등산 취소해야겠다.': 'daily-thu-01.mp3',
+    '오히려 좋아. 집에서 영화 보자.': 'daily-thu-02.mp3',
+    '너는 맨날 오히려 좋대.': 'daily-thu-03.mp3',
+    '인생이 원래 그런 거야.': 'daily-thu-04.mp3',
+    '오늘 회식 갈 거야?': 'daily-fri-01.mp3',
+    '가야지. 부장님이 ____ 하셨잖아.': 'daily-fri-02.mp3',
+    '그럼 먼저 가 있어. 나도 곧 갈게.': 'daily-fri-03.mp3',
+    '늦지 마. 눈치 보여.': 'daily-fri-04.mp3',
+    '호텔이요. 이 주소예요.': 'daily-sat-02.mp3',
+    '반대쪽이에요. 같이 가요.': 'daily-sat-03.mp3',
+    '정말요? 감사합니다.': 'daily-sat-04.mp3',
+    '정말요?': 'daily-sat-key4.mp3',
+    /* Daily Scene · Key expressions without the trailing period (reuse Scene Vocabulary clips) */
+    '반대쪽이에요': 'phrase-bandaejjogieyo.mp3',
+    '같이 가요': 'phrase-gachi-gayo.mp3'
   };
   var clip = { el:null, owner:null, reset:null };
 
@@ -1108,11 +1137,24 @@
     var nums = ['①','②','③','④','⑤'];
     var letters = ['a','b','c','d'];
 
+    /* Daily Scene is re-rendered on every Prev / Next, so its Listen buttons use
+       the shared .nlbtn look and a delegated click handler further down. */
+    var escAttr = function(s){
+      return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    };
+    var listenBtn = function(say){
+      var s = String(say || '');
+      var aria = 'Listen: ' + s.replace(/_{2,}/g, 'blank');
+      return '<button class="listen listen--sm nlbtn ds-listen" type="button" data-say="' + escAttr(s) + '" aria-label="' + escAttr(aria) + '">' +
+        '<span class="listen-icon" aria-hidden="true"><svg class="ic-play" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><svg class="ic-stop" viewBox="0 0 12 14"><rect x="1.5" y="1.5" width="9" height="11" fill="currentColor"/></svg></span>' +
+        '<span class="listen-text"><strong>Listen</strong></span></button>';
+    };
+
     var lineHtml = function(l, blankable){
       var ko = String(l.ko);
       if(blankable && ko.indexOf('____') !== -1) ko = ko.replace('____', '<span class="ds-blank" id="dsBlank">____</span>');
       return '<li class="ds-line"><span class="ds-dash" aria-hidden="true">—</span><div class="ds-line-body">' +
-        '<p class="ds-ko" lang="ko">' + ko + '</p>' +
+        '<div class="ds-ko-row"><p class="ds-ko" lang="ko">' + ko + '</p>' + listenBtn(l.ko) + '</div>' +
         '<p class="ds-rom">' + l.rom + '</p>' +
         '<p class="ds-en">' + l.en + '</p></div></li>';
     };
@@ -1174,7 +1216,7 @@
       if(b.type === 'try') return '<section class="ds-try"><h3>Try it</h3><p>' + b.html + '</p></section>';
       if(b.type === 'keys'){
         return '<section class="ds-keys"><h3>' + b.heading + '</h3><ul>' + b.items.map(function(it){
-          return '<li><span class="ds-key-kr" lang="ko">' + it.kr + '</span><span class="ds-key-en">' + it.en + '</span></li>';
+          return '<li><span class="ds-key-kr" lang="ko">' + it.kr + '</span><span class="ds-key-en">' + it.en + '</span>' + listenBtn(it.kr) + '</li>';
         }).join('') + '</ul></section>';
       }
       if(b.type === 'link') return '<p class="ds-go"><a class="arrow-link" href="' + b.href + '">' + b.label + ' <i aria-hidden="true">→</i></a></p>';
@@ -1238,7 +1280,7 @@
         h += '<div class="ds-word">';
         if(d.head.kr){
           h += '<span class="ds-word-l">' + d.head.label + '</span>' +
-            '<p class="ds-word-main"><span class="ds-word-kr" lang="ko">' + d.head.kr + '</span><span class="ds-word-rom">' + d.head.rom + '</span></p>' +
+            '<p class="ds-word-main"><span class="ds-word-top"><span class="ds-word-kr" lang="ko">' + d.head.kr + '</span>' + listenBtn(d.head.kr) + '</span><span class="ds-word-rom">' + d.head.rom + '</span></p>' +
             '<p class="ds-word-note">' + d.head.note + '</p>';
         }else{
           h += '<span class="ds-word-l">' + d.head.label + '</span>' +
@@ -1261,6 +1303,7 @@
         '<span class="pick-pos"><b>' + pad2(i + 1) + '</b> / ' + pad2(days.length) + '</span>' +
         '<button class="pick-step" type="button" data-ds-act="next" aria-label="Next scene">Next →</button>' +
         '</div></article>';
+      if(clip.owner && stage.contains(clip.owner)) clearClip();
       stage.setAttribute('data-view', 'detail');
       stage.innerHTML = h;
       paintPassport();
@@ -1336,6 +1379,14 @@
         if(dayByKey[gk]) renderDetail(gk, true);
         return;
       }
+    });
+
+    /* Daily Scene Listen — delegated, because the scene HTML is rebuilt on every switch */
+    stage.addEventListener('click', function(e){
+      var lb = e.target && e.target.closest ? e.target.closest('.nlbtn') : null;
+      if(!lb || !stage.contains(lb)) return;
+      if(clip.owner === lb){ clearClip(); return; }
+      labSpeak(lb.getAttribute('data-say') || '', lb);
     });
 
     renderDetail(days[todayIdx].key, false);
