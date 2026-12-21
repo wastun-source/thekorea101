@@ -295,6 +295,18 @@
     '쿨룩거리는 기침 소리도, 그르렁거리는 숨소리도 들리지 않았다.': 'story05-kullukgeorineun-gichim.mp3',
     '그는 다급하게 얼굴을 들여다보다가 그만 숨이 멎었다.': 'story05-sumi-meomjeotda.mp3',
     '하얗게 식어 가는 국물 위로 마지막 김이 한 줄기 떠올랐다.': 'story05-majimak-gim.mp3',
+    /* From the Stories No. 06 — 레디메이드 인생 Part 1, 2026-12-22, ko-kr-storyteller-9 */
+    '뭐 어디 빈자리가 있어야지.': 'story06-binjari-isseoyaji.mp3',
+    '신문사가 구제기관이 아닌데 남의 사정 난처한 것을 어떻게 하라느냐고 그럽디다.': 'story06-sinmunsa-gujegigwan.mp3',
+    '농촌으로 돌아가서 무얼 합니까?': 'story06-nongchon-mueol-hamnida.mp3',
+    '지식만 있으면 누구나 양반이 되고 잘 살 수 있다.': 'story06-jisik-yangban.mp3',
+    '해태 주어요.': 'story06-haetae-jueoyo.mp3',
+    '열여덟 번만 곱하면 백오십만 원이 된다.': 'story06-yeol-yeodeolbeon-gop.mp3',
+    '흥! 체면! 공부! 죽여도 인텔리는 만들잖는다.': 'story06-chemyeon-gongbu.mp3',
+    '담배 한 갑 주시오.': 'story06-dambae-han-gap.mp3',
+    '봄이 발밑에서 짓밟히느라고.': 'story06-bomi-balmit.mp3',
+    '이크! 봄을 덤핑하는구나!': 'story06-bom-eul-deomping.mp3',
+    '자네 법률책 좀 삼사 구락부에 보내세.': 'story06-beomnyulchaek-samsa.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
