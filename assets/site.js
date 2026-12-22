@@ -343,6 +343,19 @@
     '편한 자리에 앉으세요.': 'story09-pyeonhan-jarie-anjeuseyo.mp3',
     '물 더 주세요.': 'story09-mul-deo-juseyo.mp3',
     '추가 요금 있어요?': 'story09-chuga-yogeum-isseoyo.mp3',
+    /* Easy Story No. 2 — 하나 더 가져오세요 (Bring One More), Story 10, 2026-12-22, ko-kr-storyteller-9 */
+    '하나 더 가져오세요.': 'story10-hana-deo-gajyeooseyo.mp3',
+    '하나만 주세요.': 'story10-hanaman-juseyo.mp3',
+    '이거 원 플러스 원이에요.': 'story10-igeo-won-peulleoseu-wonieyo.mp3',
+    '이거 하나 드세요.': 'story10-igeo-hana-deuseyo.mp3',
+    '잘 마실게요.': 'story10-jal-masilgeyo.mp3',
+    '저보다 더 잘 알아요.': 'story10-jeoboda-deo-jal-arayo.mp3',
+    '하나 더 드세요.': 'story10-hana-deo-deuseyo.mp3',
+    '한 번 더 말해 주세요.': 'story10-han-beon-deo-malhae-juseyo.mp3',
+    '물만 주세요.': 'story10-mul-man-juseyo.mp3',
+    '커피만 마셨어요.': 'story10-keopi-man-masyeosseoyo.mp3',
+    '두 개를 사면 하나는 공짜예요.': 'story10-du-gaereul-samyeon-hana-neun-gongjjayeyo.mp3',
+    '시간이 있으면 같이 가요.': 'story10-sigani-isseumyeon-gachi-gayo.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
