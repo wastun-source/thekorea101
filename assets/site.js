@@ -417,6 +417,11 @@
     '영도대교 건너서 가 주세요.': 'tour02-yeongdodaegyo.mp3',
     '창가 자리 있어요?': 'tour02-window-seat.mp3',
     '사진 찍어도 돼요?': 'tour02-photo-ok.mp3',
+    /* 101 Guides No. 14 — 자개 (K-Art No. 02), 2026-12-23, ko-kr-storyteller-9 */
+    '자개': 'kart02-jagae.mp3',
+    '각도에 따라 색이 달라요.': 'kart02-angle-color.mp3',
+    '각도에 따라 색이 달라요': 'kart02-angle-color.mp3',
+    '이거 수공예예요?': 'kart02-handmade.mp3',
     /* 01 Daily Scene — Week 1 Mon–Sat, 2026-12-21, ko-kr-storyteller-9
        (the same line reuses its Scene Vocabulary clip; Friday's quiz line is
        spoken complete — 가야지. 부장님이 오라고 하셨잖아. — so the blank can be heard) */
