@@ -55,54 +55,60 @@
   "mainEntity": {
     "@type": "ItemList",
     "name": "Stories — The Korea 101",
-    "numberOfItems": 8,
+    "numberOfItems": 9,
     "itemListOrder": "https://schema.org/ItemListOrderAscending",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "url": "https://thekorea101.com/stories/more-banchan/",
+        "name": "More Banchan, Please (반찬 더 주세요) — Easy Story No. 1"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "url": "https://thekorea101.com/stories/ready-made-life-01/",
         "name": "Ready-Made Life — Part 1: The Sorrow of the Intellectual"
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "url": "https://thekorea101.com/stories/ready-made-life-02/",
         "name": "Ready-Made Life — Part 2: Six Won and a Night in Donggwan"
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "url": "https://thekorea101.com/stories/ready-made-life-03/",
         "name": "Ready-Made Life — Part 3: A Ready-Made Life Finds a Buyer"
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "url": "https://thekorea101.com/stories/lucky-day-01/",
         "name": "A Lucky Day — Part 1: An Unexpected Fare"
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "url": "https://thekorea101.com/stories/lucky-day-02/",
         "name": "A Lucky Day — Part 2: Silver Coins & a Drink with Chi-sam"
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "url": "https://thekorea101.com/stories/lucky-day-03/",
         "name": "A Lucky Day — Part 3: The Bowl of Seolleongtang"
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "url": "https://thekorea101.com/stories/barbers-mirror/",
         "name": "The Back of His Head in the Barber’s Mirror"
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "url": "https://thekorea101.com/stories/seoul-station/",
         "name": "The Wrong Exit at Seoul Station"
       }
@@ -153,11 +159,30 @@
     <div class="wrap">
       <div class="section-head">
         <h2>The archive <span class="sub">Stories</span></h2>
-        <span class="archive">Eight stories · in two languages</span>
+        <span class="archive">Nine stories · in two languages</span>
+      </div>
+
+      <div class="gfhead" id="sfTop">
+        <div class="gfilters" id="sfilters" role="group" aria-label="Filter stories by track">
+          <button class="gf" type="button" data-filter="all" aria-pressed="true">All<span class="n">9</span></button>
+          <button class="gf" type="button" data-filter="easy" data-label="Easy (TOPIK 2)" aria-pressed="false">Easy (TOPIK 2)<span class="n">1</span></button>
+          <button class="gf" type="button" data-filter="classic" data-label="Classics (TOPIK 4)" aria-pressed="false">Classics (TOPIK 4)<span class="n">8</span></button>
+        </div>
+        <p class="gf-status" id="sStatus" role="status" aria-live="polite">All · 9 stories</p>
       </div>
 
       <div class="cards cards--two" id="scards">
-        <article class="card">
+        <article class="card" data-story="easy">
+          <a class="card-link" href="/stories/more-banchan/">
+            <span class="card-media"><img src="/assets/issue-09.jpg" alt="Watercolour illustration inside a small, sunlit Korean diner: a smiling foreign woman in a cream sweater sits at a window table with a steaming stone pot of kimchi stew and four small plates of banchan — kimchi, bean sprouts, spinach and stir-fried fish cake — as a warm Korean woman in a white apron sets down another plate." loading="eager"></span>
+            <span class="card-kind is-story">Story<span class="dot"></span>No. 09</span>
+            <span class="lv-tag lv-tag--2">TOPIK 2 · Easy Story No. 1 · 2 min</span>
+            <h3>반찬 더 주세요<span class="en">More Banchan, Please</span></h3>
+            <p class="deck-sm">Maya orders one stew. Five dishes arrive. An easy first story for TOPIK 2 learners — Korean first, with native audio and culture notes.</p>
+            <span class="card-foot"><span>Dec 22, 2026 · 2 min</span><i aria-hidden="true">→</i></span>
+          </a>
+        </article>
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/ready-made-life-01/">
             <span class="card-media"><img src="/assets/issue-06.jpg" alt="Watercolour illustration of a sunlit 1930s Gyeongseong street in front of an old print shop: a thin Korean man in his thirties in a pale grey-brown suit and fedora walks reading a folded newspaper; hanok roofs, a bicycle, spring trees and Gwanghwamun gate under a clear sky." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 06</span>
@@ -167,7 +192,7 @@
             <span class="card-foot"><span>Dec 22, 2026 · 5 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/ready-made-life-02/">
             <span class="card-media"><img src="/assets/issue-07.jpg" alt="Watercolour illustration of a warm lantern-lit 1930s Gyeongseong alley at dusk: three Korean friends in worn suits walk past a wooden café with glowing paper lanterns, a bicycle against a brick wall, a thatched drinking house down the lane and a slim crescent moon." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 07</span>
@@ -177,7 +202,7 @@
             <span class="card-foot"><span>Dec 22, 2026 · 5 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/ready-made-life-03/">
             <span class="card-media"><img src="/assets/issue-08.jpg" alt="Watercolour illustration of a bright spring morning in front of an old 1930s Gyeongseong printing office: a father in a suit and fedora rests a hand on the shoulder of his nine-year-old son in a black schoolboy suit and cap, with stacks of printed paper on a bench and a bicycle by a brick wall." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 08</span>
@@ -187,7 +212,7 @@
             <span class="card-foot"><span>Dec 22, 2026 · 5 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/lucky-day-01/">
             <span class="card-media"><img src="/assets/issue-03.jpg" alt="Watercolour illustration of a rainy 1920s Gyeongseong alley: a thin rickshaw puller in a patched jacket and cloth cap, seen from behind, hauls a wooden rickshaw over wet stone paving between tiled-roof houses toward an old city gate in the mist." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 03</span>
@@ -197,7 +222,7 @@
             <span class="card-foot"><span>Dec 19, 2026 · 4 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/lucky-day-02/">
             <span class="card-media"><img src="/assets/issue-04.jpg" alt="Watercolour illustration of a warm lantern-lit 1920s Gyeongseong tavern: a thin rickshaw puller and his plump friend raise bowls of makgeolli over a table with a steaming pot of chueotang." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 04</span>
@@ -207,7 +232,7 @@
             <span class="card-foot"><span>Dec 19, 2026 · 4 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/lucky-day-03/">
             <span class="card-media"><img src="/assets/issue-05.jpg" alt="Watercolour illustration of a wet 1920s Gyeongseong alley at night: a thin rickshaw puller in a patched jacket and cloth cap carries a steaming bowl of seolleongtang wrapped in cloth toward the dark wooden gate of a small tiled-roof house." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 05</span>
@@ -217,7 +242,7 @@
             <span class="card-foot"><span>Dec 19, 2026 · 4 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/barbers-mirror/">
             <span class="card-media"><img src="/assets/issue-02.jpg" alt="Watercolour: an old barber cutting a man’s hair in a small shop, seen through a mirror." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 02</span>
@@ -227,7 +252,7 @@
             <span class="card-foot"><span>Dec 17, 2026 · 5 min</span><i aria-hidden="true">→</i></span>
           </a>
         </article>
-        <article class="card">
+        <article class="card" data-story="classic">
           <a class="card-link" href="/stories/seoul-station/">
             <span class="card-media"><img src="/hero-01.jpg" alt="Watercolour illustration: a traveller with a suitcase holding two tangerines under the lights of a Seoul Station exit, as a woman in a navy quilted coat walks away with a bag of green onions." loading="lazy"></span>
             <span class="card-kind is-story">Story<span class="dot"></span>No. 01</span>

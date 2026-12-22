@@ -616,6 +616,9 @@ section[id]{scroll-margin-top:92px}
 .gf[aria-pressed="true"]{color:var(--ink)}
 .gf[aria-pressed="true"] .n{color:var(--jeok)}
 .gf[aria-pressed="true"]::after{transform:none}
+/* Stories track filter (2026-12-22) — Stories accent is cheong */
+#sfilters .gf::after{background:var(--cheong)}
+#sfilters .gf[aria-pressed="true"] .n{color:var(--cheong)}
 .gf-status{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0;padding:15px 2px 0 0;white-space:nowrap}
 .gf-empty{margin:38px 0 0;font-size:13px;line-height:1.8;color:var(--muted)}
 .gf-empty[hidden]{display:none}
@@ -1590,6 +1593,9 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .st-sw[aria-pressed="true"] .k{color:var(--muted)}
 
 .st-story{padding-top:30px}
+/* Easy Story page — practice block on the story page sits in a 920px column (2026-12-22) */
+.story--practice{padding:0 0 84px}
+.story-learn{max-width:920px;margin-inline:auto}
 .st-story[hidden]{display:none}
 .st-head{padding-bottom:22px;border-bottom:1px solid var(--ink)}
 .st-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}

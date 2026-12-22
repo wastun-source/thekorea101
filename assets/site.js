@@ -332,6 +332,17 @@
     '내 자식놈이랍니다.': 'story08-nae-jasiknom-irapnida.mp3',
     '한짐 벗어 놓은 것 같아 몸이 거뜬하고 마음이 느긋했다.': 'story08-hanjim-beoseo-noneun.mp3',
     '레디메이드 인생이 비로소 겨우 임자를 만나 팔리었구나.': 'story08-immja-manna-pallieotguna.mp3',
+    /* Easy Story No. 1 — 반찬 더 주세요 (More Banchan, Please), Story 09, 2026-12-22, ko-kr-storyteller-9 */
+    '몇 분이세요?': 'story09-myeot-buniseyo.mp3',
+    '저기요, 이거 안 시켰어요.': 'story09-jeogiyo-igeo-an-sikyeosseoyo.mp3',
+    '그냥 드세요.': 'story09-geunyang-deuseyo.mp3',
+    '어묵볶음 더 주세요.': 'story09-eomuk-bokkeum-deo-juseyo.mp3',
+    '잘 먹었습니다.': 'story09-jal-meogeotseumnida.mp3',
+    '또 와요.': 'story09-tto-wayo.mp3',
+    '이모, 여기 콩나물 더 주세요!': 'story09-imo-yeogi-kongnamul.mp3',
+    '편한 자리에 앉으세요.': 'story09-pyeonhan-jarie-anjeuseyo.mp3',
+    '물 더 주세요.': 'story09-mul-deo-juseyo.mp3',
+    '추가 요금 있어요?': 'story09-chuga-yogeum-isseoyo.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
@@ -894,6 +905,45 @@
           if(gfGrid){ void gfGrid.offsetWidth; gfGrid.classList.remove('is-swapping'); }
           setTimeout(function(){ gfBusy = false; }, 190);
         }, 180);
+      });
+    });
+  }
+
+  /* ---------- stories track filter — All · Easy (TOPIK 2) · Classics (TOPIK 4) (2026-12-22) ---------- */
+  var sfBtns = Array.prototype.slice.call(document.querySelectorAll('#sfilters .gf'));
+  var sfGrid = document.getElementById('scards');
+  var sfCards = sfGrid ? Array.prototype.slice.call(sfGrid.querySelectorAll('.card[data-story]')) : [];
+  var sfStatus = document.getElementById('sStatus');
+
+  if(sfBtns.length && sfCards.length){
+    var sfBusy = false;
+    var sfApply = function(key, label){
+      var shown = 0;
+      sfCards.forEach(function(card){
+        var on = (key === 'all' || card.getAttribute('data-story') === key);
+        card.hidden = !on;
+        if(on) shown++;
+      });
+      if(sfStatus){
+        sfStatus.textContent = (key === 'all')
+          ? 'All · ' + shown + ' stories'
+          : label + ' · ' + shown + (shown === 1 ? ' story' : ' stories');
+      }
+    };
+    sfBtns.forEach(function(sfBtn){
+      sfBtn.addEventListener('click', function(){
+        if(sfBtn.getAttribute('aria-pressed') === 'true' || sfBusy) return;
+        sfBusy = true;
+        sfBtns.forEach(function(other){ other.setAttribute('aria-pressed', other === sfBtn ? 'true' : 'false'); });
+        var key = sfBtn.getAttribute('data-filter');
+        var label = sfBtn.getAttribute('data-label')
+          || (sfBtn.childNodes[0] && sfBtn.childNodes[0].nodeValue || sfBtn.textContent || '').replace(/\s+/g, ' ').trim();
+        if(sfGrid) sfGrid.classList.add('is-swapping');
+        setTimeout(function(){
+          sfApply(key, label);
+          if(sfGrid){ void sfGrid.offsetWidth; sfGrid.classList.remove('is-swapping'); }
+          setTimeout(function(){ sfBusy = false; }, 190);
+        }, 170);
       });
     });
   }
