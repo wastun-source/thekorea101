@@ -3787,8 +3787,62 @@
       <div class="lab-panel" id="labpanel-drama" role="tabpanel" aria-labelledby="labtab-drama" hidden>
         <p class="lab-lead">One word from a K-drama per episode — where you’ve heard it, what it really does, and what the subtitle left out.</p>
 
+        <!-- Episodes list (default view, 2026-12-22): the tab opens on the list; a click opens one episode.
+             #drama-01 ~ #drama-03 still deep-link straight into an episode (← All episodes returns here). -->
+        <div class="dd-list" data-drama-list>
+          <div class="dd-list-head">
+            <p class="dd-kicker">Drama Decoder <span>· Pick an episode</span></p>
+            <p class="dd-list-count">3 episodes</p>
+          </div>
+          <ol class="dd-items">
+            <li class="dd-item">
+              <a class="dd-item-link" href="#drama-01" data-drama-open="0" aria-label="Read Episode 01, 괜찮아요 — I’m fine">
+                <span class="dd-item-no" aria-hidden="true">01</span>
+                <span class="dd-item-main">
+                  <span class="dd-item-title"><span lang="ko">괜찮아요</span> — I’m fine <em>(when it actually means no)</em></span>
+                  <span class="dd-item-desc">“I’m fine” can mean fine, a polite no, or not fine at all — the pause decides which.</span>
+                  <span class="dd-item-foot">
+                    <span class="dd-item-meta">TOPIK <b>3</b> · 4 min read</span>
+                    <span class="dd-item-go">Read episode <i aria-hidden="true">→</i></span>
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="dd-item">
+              <a class="dd-item-link" href="#drama-02" data-drama-open="1" aria-label="Read Episode 02, 어이가 없네 — Unbelievable">
+                <span class="dd-item-no" aria-hidden="true">02</span>
+                <span class="dd-item-main">
+                  <span class="dd-item-title"><span lang="ko">어이가 없네</span> — Unbelievable <em>(the <span class="dd-nw">“…seriously?”</span> moment)</em></span>
+                  <span class="dd-item-desc">Not anger, not surprise — the dry half-laugh at something so absurd you can’t even react.</span>
+                  <span class="dd-item-foot">
+                    <span class="dd-item-meta">TOPIK <b>3–4</b> · 4 min read</span>
+                    <span class="dd-item-go">Read episode <i aria-hidden="true">→</i></span>
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="dd-item">
+              <a class="dd-item-link" href="#drama-03" data-drama-open="2" aria-label="Read Episode 03, 아들아, 너는 계획이 다 있구나 — Son, you have a plan">
+                <span class="dd-item-no" aria-hidden="true">03</span>
+                <span class="dd-item-main">
+                  <span class="dd-item-title"><span lang="ko">아들아, 너는 계획이 다 있구나</span> — Son, you have a plan <em>(the compliment with a sigh inside)</em></span>
+                  <span class="dd-item-desc">A compliment with a sigh inside — the <em>Parasite</em> line that taught Korea to say “so you did have a plan.”</span>
+                  <span class="dd-item-foot">
+                    <span class="dd-item-meta">TOPIK <b>3</b> · 4 min read</span>
+                    <span class="dd-item-go">Read episode <i aria-hidden="true">→</i></span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          </ol>
+        </div>
+
         <!-- ============ EPISODE 01 · 괜찮아요 ============ -->
-        <article class="dd-ep" id="drama-01" data-ep="01" data-pick-item>
+        <article class="dd-ep" id="drama-01" data-ep="01" data-pick-item hidden>
+          <div class="dd-backbar">
+            <button class="dd-back" type="button" data-drama-back><span aria-hidden="true">←</span> All episodes</button>
+            <span class="dd-back-pos">Episode 01 / 03</span>
+          </div>
           <header class="dd-head">
             <div class="dd-top">
               <p class="dd-kicker">Drama Decoder <span>· Episode No. 01</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
@@ -4135,6 +4189,10 @@
 
         <!-- ============ EPISODE 02 · 어이가 없네 ============ -->
         <article class="dd-ep" id="drama-02" data-ep="02" data-pick-item hidden>
+          <div class="dd-backbar">
+            <button class="dd-back" type="button" data-drama-back><span aria-hidden="true">←</span> All episodes</button>
+            <span class="dd-back-pos">Episode 02 / 03</span>
+          </div>
           <header class="dd-head">
             <div class="dd-top">
               <p class="dd-kicker">Drama Decoder <span>· Episode No. 02</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
@@ -4431,6 +4489,10 @@
 
         <!-- ============ EPISODE 03 · 아들아, 너는 계획이 다 있구나 ============ -->
         <article class="dd-ep" id="drama-03" data-ep="03" data-pick-item hidden>
+          <div class="dd-backbar">
+            <button class="dd-back" type="button" data-drama-back><span aria-hidden="true">←</span> All episodes</button>
+            <span class="dd-back-pos">Episode 03 / 03</span>
+          </div>
           <header class="dd-head">
             <div class="dd-top">
               <p class="dd-kicker">Drama Decoder <span>· Episode No. 03</span><span class="pick-badge" data-pick-badge hidden>Today’s Pick</span></p>
@@ -4753,10 +4815,13 @@
           </section>
         </article>
 
-        <div class="pick-foot">
-          <button class="pick-step" type="button" data-pick-dir="prev">← Previous</button>
-          <span class="pick-pos" data-pick-pos><b>01</b> / 03</span>
-          <button class="pick-step" type="button" data-pick-dir="next">Next →</button>
+        <div class="pick-foot dd-foot" data-drama-foot hidden>
+          <button class="dd-back" type="button" data-drama-back><span aria-hidden="true">←</span> All episodes</button>
+          <div class="dd-foot-nav">
+            <button class="pick-step" type="button" data-pick-dir="prev">← Previous</button>
+            <span class="pick-pos" data-pick-pos><b>01</b> / 03</span>
+            <button class="pick-step" type="button" data-pick-dir="next">Next →</button>
+          </div>
         </div>
       </div>
 

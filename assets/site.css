@@ -1913,6 +1913,50 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
   .dd-rom{grid-column:1;font-size:11.5px}
 }
 
+/* ---------- Drama Decoder · episode list first (2026-12-22) ---------- */
+.dd-list[hidden],.dd-foot[hidden]{display:none}
+.dd-list{margin:4px 0 0}
+.dd-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.dd-list-count{margin:0;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#A8A59D;white-space:nowrap}
+.dd-items{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.dd-item{border-bottom:1px solid var(--rule)}
+.dd-item-link{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;padding:22px 8px 22px 0;text-decoration:none;color:var(--ink);transition:background .3s}
+.dd-item-link:hover,.dd-item-link:focus-visible{background:linear-gradient(to right,rgba(198,147,58,.08),rgba(198,147,58,0) 72%)}
+.dd-item-link:focus-visible{outline:2px solid var(--hwang);outline-offset:-2px}
+.dd-item-no{font-family:var(--serif);font-size:clamp(27px,3vw,36px);line-height:1;letter-spacing:-.01em;color:var(--hwang);font-variant-numeric:lining-nums tabular-nums;padding-top:2px}
+.dd-item-main{display:flex;flex-direction:column;min-width:0}
+.dd-item-title{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.1vw,25px);line-height:1.22;letter-spacing:-.005em;color:var(--ink);word-break:keep-all}
+.dd-item-title span[lang="ko"]{font-family:var(--serif-kr);font-size:.94em;letter-spacing:0}
+.dd-item-title em{font-style:italic;color:var(--ink-2)}
+.dd-item-title .dd-nw{white-space:nowrap}
+.dd-item-desc{font-size:12.8px;line-height:1.8;color:var(--muted);margin:9px 0 0;max-width:66ch;word-break:keep-all}
+.dd-item-desc em{font-style:italic;color:var(--ink-2)}
+.dd-item-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin-top:13px;padding-top:11px;border-top:1px solid var(--rule);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#A8A59D}
+.dd-item-meta b{font-weight:500;color:var(--ink-2)}
+.dd-item-go{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.dd-item-go i{font-style:normal;font-size:12px;line-height:1;transition:transform .25s}
+.dd-item-link:hover .dd-item-go i,.dd-item-link:focus-visible .dd-item-go i{transform:translateX(3px)}
+.dd-backbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:0 0 18px}
+.dd-back{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 12px;border:1px solid var(--rule-2);background:#fff;cursor:pointer;font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;transition:border-color .25s,color .25s,background .25s}
+.dd-back:hover{border-color:var(--ink);color:var(--ink);background:var(--paper-3)}
+.dd-back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dd-back-pos{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#A8A59D}
+.dd-foot{flex-wrap:wrap}
+.dd-foot-nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-left:auto}
+@media (max-width:760px){
+  .dd-list-head{margin-bottom:10px}
+  .dd-item-link{grid-template-columns:40px minmax(0,1fr);gap:0 10px;padding:18px 2px 18px 0}
+  .dd-item-no{font-size:28px;padding-top:1px}
+  .dd-item-title{font-size:19px;line-height:1.25}
+  .dd-item-desc{font-size:12.2px;margin-top:7px}
+  .dd-item-foot{margin-top:11px;padding-top:9px}
+  .dd-backbar{margin-bottom:14px}
+  .dd-back{padding:7px 12px 7px 10px;font-size:9px;letter-spacing:.12em}
+  .dd-foot{gap:10px}
+  .dd-foot-nav{margin-left:0;width:100%;justify-content:space-between;gap:8px}
+  .dd-foot .dd-back{width:100%;justify-content:center}
+}
+
 /* ---------- Stories · level tags, 3-step structure & K-Culture Roots (2026-12-19) ---------- */
 .lv-tag{display:inline-flex;align-items:center;gap:7px;padding:4px 9px 3px;border:1px solid var(--rule-2);background:#fff;font-family:var(--sans);font-size:9px;letter-spacing:.15em;text-transform:uppercase;line-height:1.4;color:var(--ink-2)}
 .lv-tag::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--cheong)}

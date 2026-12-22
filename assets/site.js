@@ -616,10 +616,12 @@
   });
 
   /* ---------- Learn Korean — one piece at a time + daily rotation (2026-12-21) ----------
-     Tabs that hold several pieces (Daily Scene, Scene Vocabulary, From the Stories,
-     Drama Decoder) show exactly one at a time. The piece opened by default is
-     chosen by the Seoul date (dayIndex % count) so it changes every day; a URL
-     hash (#story-05, #drama-02, #scene-03) opens that piece instead of today's pick. */
+     Tabs that hold several pieces (Daily Scene, Scene Vocabulary, From the Stories)
+     show exactly one at a time. The piece opened by default is chosen by the Seoul
+     date (dayIndex % count) so it changes every day; a URL hash (#story-05,
+     #drama-02, #scene-03) opens that piece instead of today's pick.
+     Drama Decoder is the exception (2026-12-22): it opens on its episode LIST and
+     only shows an episode after a click — see k101DramaInit below. */
   function k101SeoulDayIndex(){
     try{
       var parts = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
@@ -684,9 +686,81 @@
     k101Pickers.push(picker);
     return picker;
   }
-  Array.prototype.forEach.call(document.querySelectorAll('#labpanel-scenes, #labpanel-stories, #labpanel-drama'), function(panel){
+  Array.prototype.forEach.call(document.querySelectorAll('#labpanel-scenes, #labpanel-stories'), function(panel){
     k101PickInit(panel);
   });
+
+  /* Drama Decoder (2026-12-22): the tab opens on the episode LIST (cur = -1).
+     A click on a list row opens that episode; "← All episodes" hides it again and
+     drops the hash. A deep link (#drama-01 ~ #drama-03, with or without
+     ?tab=drama) still opens that episode directly through labDeepLink() → show(). */
+  function k101DramaInit(panel){
+    if(!panel) return null;
+    var items = Array.prototype.slice.call(panel.querySelectorAll('[data-pick-item]'));
+    if(!items.length) return null;
+    var listEl = panel.querySelector('[data-drama-list]');
+    var footEl = panel.querySelector('[data-drama-foot]');
+    var prevBtn = panel.querySelector('[data-pick-dir="prev"]');
+    var nextBtn = panel.querySelector('[data-pick-dir="next"]');
+    var posEl = panel.querySelector('[data-pick-pos]');
+    var backBtns = Array.prototype.slice.call(panel.querySelectorAll('[data-drama-back]'));
+    var count = items.length;
+    var todayIdx = ((k101DayIndex % count) + count) % count;
+    var cur = -1;   /* -1 = the episode list is showing; 0..count-1 = that episode is open */
+    var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    var paint = function(){
+      var onList = cur < 0;
+      if(listEl) listEl.hidden = !onList;
+      if(footEl) footEl.hidden = onList;
+      items.forEach(function(it, i){
+        it.hidden = onList || i !== cur;
+        var badge = it.querySelector('[data-pick-badge]');
+        if(badge) badge.hidden = !(i === cur && i === todayIdx);
+      });
+      if(posEl) posEl.innerHTML = '<b>' + pad2((onList ? todayIdx : cur) + 1) + '</b> / ' + pad2(count);
+    };
+    var scrollToCurrent = function(){
+      var target = cur >= 0 ? items[cur] : listEl;
+      if(!target) return;
+      var r = target.getBoundingClientRect();
+      var off = k101ScrollOffset();
+      if(cur >= 0 && r.top >= off && r.bottom <= window.innerHeight) return;
+      var top = Math.max(0, r.top + window.scrollY - off);
+      try{ window.scrollTo({ top: top, behavior:'smooth' }); }catch(e){ window.scrollTo(0, top); }
+    };
+    var show = function(idx, opt){
+      cur = ((idx % count) + count) % count;
+      paint();
+      if(opt && opt.hash){
+        try{ history.replaceState(null, '', '#' + items[cur].id); }catch(e){}
+      }
+      if(opt && opt.scroll) window.setTimeout(scrollToCurrent, 60);
+    };
+    var showList = function(opt){
+      cur = -1;
+      paint();
+      try{ history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){}
+      if(opt && opt.scroll) window.setTimeout(scrollToCurrent, 60);
+    };
+    if(listEl){
+      listEl.addEventListener('click', function(e){
+        var a = e.target && e.target.closest ? e.target.closest('[data-drama-open]') : null;
+        if(!a) return;
+        e.preventDefault();
+        show(parseInt(a.getAttribute('data-drama-open'), 10) || 0, { hash:true, scroll:true });
+      });
+    }
+    backBtns.forEach(function(b){
+      b.addEventListener('click', function(){ showList({ scroll:true }); });
+    });
+    if(prevBtn) prevBtn.addEventListener('click', function(){ show(cur < 0 ? count - 1 : cur - 1, { hash:true, scroll:true }); });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ show(cur < 0 ? 0 : cur + 1, { hash:true, scroll:true }); });
+    paint();
+    var picker = { panel: panel, items: items, show: show, showList: showList, scrollTo: scrollToCurrent, todayIdx: todayIdx, current: function(){ return cur; } };
+    k101Pickers.push(picker);
+    return picker;
+  }
+  k101DramaInit(document.getElementById('labpanel-drama'));
 
   /* Quick check — the summary says what the tap will do */
   Array.prototype.forEach.call(document.querySelectorAll('.st-qa'), function(d){
