@@ -1962,6 +1962,9 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .st-v-en{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
 .st-v-note{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:12px;line-height:1.78;color:var(--muted);word-break:keep-all}
 .st-v-note b{font-weight:500;color:var(--ink-2)}
+/* Easy Story culture link (2026-12-22) — guide link inside culture notes */
+.st-v-note a,.k-root p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--cheong);text-decoration-thickness:1px}
+.st-v-note a:hover,.k-root p a:hover{text-decoration-color:var(--ink)}
 @media (max-width:760px){
   .st-vocab{grid-template-columns:1fr}
   .st-v{padding:18px 18px 19px}

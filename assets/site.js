@@ -239,7 +239,7 @@
     '뿌듯하다': 'n-ppudeuthada.mp3',
     '아쉽다': 'n-aswipda.mp3',
     /* 101 Guides № 03–09 — 2026-12-16, ko-kr-storyteller-9 */
-    '아이스 아메리카노 한 잔 주세요.': 'phrase-americano-han-jan.mp3',
+    /* 아이스 아메리카노 한 잔 주세요. — same sentence as Easy Story No. 3; mapped in the Story 11 block below */
     '얼음 적게 주세요.': 'phrase-eoreum-jeokge.mp3',
     '수건 두 장 주세요.': 'phrase-sugeon-du-jang.mp3',
     '썸 타는 사람 있어요?': 'phrase-sseom-saram.mp3',
@@ -356,6 +356,19 @@
     '커피만 마셨어요.': 'story10-keopi-man-masyeosseoyo.mp3',
     '두 개를 사면 하나는 공짜예요.': 'story10-du-gaereul-samyeon-hana-neun-gongjjayeyo.mp3',
     '시간이 있으면 같이 가요.': 'story10-sigani-isseumyeon-gachi-gayo.mp3',
+    /* Easy Story No. 3 — 아이스로 주세요 (Iced, Please), Story 11, 2026-12-22, ko-kr-storyteller-9 */
+    '아이스 아메리카노 한 잔 주세요.': 'story11-aiseu-amerikano-han-jan-juseyo.mp3',
+    '따뜻한 걸로 드릴까요, 아이스로 드릴까요?': 'story11-ttatteuthan-geollo-deurilkkayo-aiseuro-deurilkkayo.mp3',
+    '아이스로 주세요.': 'story11-aiseuro-juseyo.mp3',
+    '안 추워요?': 'story11-an-chuwoyo.mp3',
+    '그게 뭐예요?': 'story11-geuge-mwoyeyo.mp3',
+    '벌써 한 시예요.': 'story11-beolsseo-han-siyeyo.mp3',
+    '큰 걸로 주세요.': 'story11-keun-geollo-juseyo.mp3',
+    '이걸로 주세요.': 'story11-igeollo-juseyo.mp3',
+    '물 드릴까요?': 'story11-mul-deurilkkayo.mp3',
+    '문을 열까요?': 'story11-muneul-yeolkkayo.mp3',
+    '커피를 안 마셔요.': 'story11-keopireul-an-masyeoyo.mp3',
+    '커피를 못 마셔요.': 'story11-keopireul-mot-masyeoyo.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
