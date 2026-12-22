@@ -500,12 +500,13 @@ section[id]{scroll-margin-top:92px}
 }
 @media (max-width:760px){
   .wrap{width:calc(100% - 44px)}
-  /* mobile header — centred masthead + slim one-line nav bar (no drawer) */
+  /* mobile header — centred masthead + wrapping nav bar (no drawer) */
   .header-inner{height:auto;padding:14px 0 0;flex-direction:column;align-items:stretch;gap:11px}
   .brand{align-self:center;align-items:center;gap:7px}
   .logo{font-size:18px;letter-spacing:.22em}
-  .nav{display:flex;justify-content:space-between;gap:clamp(8px,3vw,40px);border-top:1px solid var(--rule);padding:0 2px}
-  .nav a{white-space:nowrap;text-align:center;font-size:clamp(11.5px,3.4vw,13px);letter-spacing:.06em;padding:10px 0 11px}
+  /* mobile nav — centred, clear labels; wraps to two balanced lines (3 + 2) on narrow phones */
+  .nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:clamp(20px,6.4vw,30px);row-gap:0;border-top:1px solid var(--rule);padding:0 2px}
+  .nav a{white-space:nowrap;text-align:center;font-size:clamp(12.5px,3.5vw,13px);letter-spacing:.05em;padding:11px 2px 12px}
   section[id]{scroll-margin-top:112px}
   .hero{padding-top:28px}
   .issue-bar{font-size:9px;letter-spacing:.16em;padding-bottom:11px}
@@ -2008,3 +2009,9 @@ a.series-item:hover{background:var(--paper-3)}
 .sv-top{flex-wrap:wrap;align-items:center;gap:4px 10px}
 .sv-no{white-space:nowrap}
 .sv-meta{margin-left:auto}
+
+/* Top nav — two clear lines on narrow phones (2026-12-22: 101 Guides · Learn Korean) */
+@media (max-width:519px){
+  .nav{max-width:280px;margin-inline:auto}
+  section[id]{scroll-margin-top:152px}
+}
