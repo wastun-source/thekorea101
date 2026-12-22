@@ -1929,6 +1929,8 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .k-roots h2{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.4vw,44px);line-height:1.08;letter-spacing:-.012em;margin:16px 0 0;max-width:22ch}
 .k-roots-lead{font-size:15.5px;line-height:1.9;color:var(--ink-2);margin:20px 0 0;max-width:64ch}
 .k-roots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:42px}
+/* Easy Story culture grid with an odd number of cards (Story 12, 2026-12-22) — last card spans the row */
+.k-roots-grid--odd > .k-root:last-child:nth-child(odd){grid-column:1 / -1}
 .k-root{background:#fff;padding:26px 26px 28px;min-width:0}
 .k-root-no{margin:0;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#8A8680}
 .k-root h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.22;letter-spacing:-.005em;margin:9px 0 0}

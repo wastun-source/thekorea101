@@ -369,6 +369,17 @@
     '문을 열까요?': 'story11-muneul-yeolkkayo.mp3',
     '커피를 안 마셔요.': 'story11-keopireul-an-masyeoyo.mp3',
     '커피를 못 마셔요.': 'story11-keopireul-mot-masyeoyo.mp3',
+    /* Easy Story No. 4 — 밥 먹었어요? (Have You Eaten?), Story 12, 2026-12-22, ko-kr-storyteller-9 */
+    '밥 먹었어요?': 'story12-bap-meogeosseoyo.mp3',
+    '네, 먹었어요.': 'story12-ne-meogeosseoyo.mp3',
+    '배고프겠어요.': 'story12-baegopeugesseoyo.mp3',
+    '잘 지내요?': 'story12-jal-jinaeyo.mp3',
+    '늦게 일어났어요.': 'story12-neutge-ireonasseoyo.mp3',
+    '이제 힘이 나요!': 'story12-ije-himi-nayo.mp3',
+    '어제 지수 씨를 만났어요.': 'story12-eoje-jisu-ssireul-mannasseoyo.mp3',
+    '숙제했어요?': 'story12-sukjehaesseoyo.mp3',
+    '피곤하겠어요.': 'story12-pigonhagesseoyo.mp3',
+    '맛있겠어요.': 'story12-masitgesseoyo.mp3',
     /* From the Stories No. 01 — 서울역, 2026-12-17, ko-kr-storyteller-9
        (따라오세요. 같이 가요. is the featured line above, today-01.mp3) */
     '저기요… 길 좀 물어봐도 될까요?': 'story01-jeogiyo-gil.mp3',
