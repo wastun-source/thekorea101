@@ -2026,3 +2026,27 @@ a.series-item:hover{background:var(--paper-3)}
   .nav{max-width:280px;margin-inline:auto}
   section[id]{scroll-margin-top:152px}
 }
+
+/* ---------- Story · live-action clip at the foot of the story (Have You Eaten?, 2026-12-22) ---------- */
+.story-video{position:relative;overflow:hidden;padding:60px 0 68px;background:var(--paper-3);border-bottom:1px solid var(--rule)}
+.story-video::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 74% at 84% 4%,rgba(35,61,91,.055),rgba(35,61,91,0) 72%);pointer-events:none}
+.svid-inner{position:relative;max-width:900px;margin-inline:auto}
+.svid-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0;font-family:var(--serif-kr);font-size:12px;letter-spacing:.1em;color:var(--ink-2)}
+.svid-eyebrow::before{content:"";width:20px;height:2px;background:var(--cheong);flex:0 0 auto}
+.svid-eyebrow span{font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.svid-inner h2{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.9vw,34px);line-height:1.12;letter-spacing:-.01em;margin:15px 0 0;text-wrap:balance}
+.svid-lead{font-size:12.5px;line-height:1.8;color:var(--muted);margin:12px 0 0;max-width:58ch}
+.svid-figure{margin:30px 0 0}
+.svid-frame{position:relative;padding:10px;background:#fff;border:1px solid var(--rule-2);box-shadow:0 24px 52px -26px rgba(22,22,22,.34)}
+.svid-frame video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#0E0E0D;border-radius:2px}
+.svid-cap{display:flex;justify-content:space-between;gap:20px;padding:13px 0 0;margin-top:14px;border-top:1px solid var(--rule);font-size:12px;line-height:1.7;color:var(--muted)}
+.svid-cap span:first-child{max-width:56ch}
+.svid-cap span:last-child{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+@media (max-width:760px){
+  .story-video{padding:40px 0 44px}
+  .svid-figure{margin-top:24px}
+  .svid-frame{padding:6px}
+  .svid-lead{font-size:12px}
+  .svid-cap{font-size:11px;line-height:1.6;gap:14px;padding-top:11px;margin-top:11px}
+  .svid-cap span:last-child{display:none}
+}
