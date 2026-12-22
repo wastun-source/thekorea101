@@ -411,6 +411,12 @@
     '부산행': 'guide-busanhaeng.mp3',
     '부산 가는 KTX 타는 곳 어디예요?': 'guide-ktx-where.mp3',
     '이 열차 부산 가요?': 'guide-train-busan.mp3',
+    /* 101 Guides No. 13 — 부산 영도 & 유엔기념공원 (Tour No. 02), 2026-12-23, ko-kr-storyteller-9 */
+    '유엔기념공원': 'tour02-un-memorial-name.mp3',
+    '여기가 유엔기념공원 맞아요?': 'tour02-un-memorial.mp3',
+    '영도대교 건너서 가 주세요.': 'tour02-yeongdodaegyo.mp3',
+    '창가 자리 있어요?': 'tour02-window-seat.mp3',
+    '사진 찍어도 돼요?': 'tour02-photo-ok.mp3',
     /* 01 Daily Scene — Week 1 Mon–Sat, 2026-12-21, ko-kr-storyteller-9
        (the same line reuses its Scene Vocabulary clip; Friday's quiz line is
        spoken complete — 가야지. 부장님이 오라고 하셨잖아. — so the blank can be heard) */
