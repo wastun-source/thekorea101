@@ -222,7 +222,8 @@
     '기분': 'n-gibun.mp3',
     '답답하다': 'n-dapdaphada.mp3',
     '속상하다': 'n-soksanghada.mp3',
-    '눈치밥': 'n-nunchibap.mp3',
+    '눈칫밥': 'n-nunchibap.mp3',   /* 2026-12-22: 표준어 표기 — 파일명은 그대로 n-nunchibap.mp3 */
+    '눈치밥': 'n-nunchibap.mp3',   /* old spelling alias (keeps older data-say values working) */
     '후배': 'n-hubae.mp3',
     '반말': 'n-banmal.mp3',
     '존댓말': 'n-jondaetmal.mp3',
