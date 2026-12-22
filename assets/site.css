@@ -49,15 +49,15 @@ section[id]{scroll-margin-top:92px}
 .brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:9px;text-decoration:none;color:var(--ink)}
 .logo{font-family:var(--serif);font-size:20px;letter-spacing:.24em;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1}
 .logo .num{letter-spacing:.14em;color:var(--cheong)}
-/* 오방색 시그니처 — 4px 점 다섯 개 (청·적·황·백·흑) */
-.obang{display:flex;align-items:center;gap:6px;height:8px}
-.obang i{display:block;width:8px;height:8px;border-radius:50%}
+/* 오방색 시그니처 — 점 다섯 개 (청·적·황·백·흑). 2026-12-23: 8px → 11px, gap 8px, 백색 테두리 1.5px */
+.obang{display:flex;align-items:center;gap:8px;height:11px}
+.obang i{display:block;width:11px;height:11px;border-radius:50%}
 .obang i:nth-child(1){background:var(--cheong)}
 .obang i:nth-child(2){background:var(--jeok)}
 .obang i:nth-child(3){background:var(--hwang)}
-.obang i:nth-child(4){background:var(--baek);box-shadow:inset 0 0 0 1px #CDCAC2}
+.obang i:nth-child(4){background:var(--baek);box-shadow:inset 0 0 0 1.5px #B8B4AA}
 .obang i:nth-child(5){background:var(--heuk)}
-.obang--dark i:nth-child(4){background:transparent;box-shadow:inset 0 0 0 1px rgba(244,241,236,.42)}
+.obang--dark i:nth-child(4){background:transparent;box-shadow:inset 0 0 0 1.5px #B8B4AA}
 .obang--dark i:nth-child(5){background:#F4F1EC}
 .nav{display:flex;align-items:center;gap:40px}
 .nav a{position:relative;font-size:12.5px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;padding:6px 0;transition:color .25s}
@@ -589,6 +589,13 @@ section[id]{scroll-margin-top:92px}
 .ph-eyebrow span{font-family:var(--serif-kr);font-size:11px;letter-spacing:.18em;text-transform:none;color:var(--muted)}
 .ph-title{font-family:var(--serif);font-weight:400;font-size:clamp(33px,4.4vw,56px);line-height:1.02;letter-spacing:-.018em;margin:0;max-width:17ch}
 .ph-sub{font-size:12.5px;line-height:1.85;color:var(--muted);margin:0;max-width:38ch}
+/* Stories reading ladder — Easy → Modern → Classics (2026-12-23) */
+.ph-ladder{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;margin:8px 0 0;padding-top:15px;border-top:1px solid var(--rule);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ph-ladder .pl-label{color:var(--ink-2)}
+.ph-ladder .pl-path{display:inline-flex;align-items:center;gap:8px;color:var(--cheong)}
+.ph-ladder .pl-path b{font-weight:500}
+.ph-ladder .pl-path i{font-style:normal;color:var(--muted)}
+.ph-ladder .pl-note{letter-spacing:.04em;text-transform:none;font-size:11.5px}
 .page-head--cheong{--point:var(--cheong)}
 .page-head--jeok{--point:var(--jeok)}
 .page-head--hwang{--point:var(--hwang)}

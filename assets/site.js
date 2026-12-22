@@ -1024,7 +1024,7 @@
     });
   }
 
-  /* ---------- stories track filter — All · Easy (TOPIK 2) · Classics (TOPIK 4) (2026-12-22) ---------- */
+  /* ---------- stories track filter — All · Easy (TOPIK 2) · Modern (TOPIK 3–4) · Classics (TOPIK 4) (2026-12-23) ---------- */
   var sfBtns = Array.prototype.slice.call(document.querySelectorAll('#sfilters .gf'));
   var sfGrid = document.getElementById('scards');
   var sfCards = sfGrid ? Array.prototype.slice.call(sfGrid.querySelectorAll('.card[data-story]')) : [];
