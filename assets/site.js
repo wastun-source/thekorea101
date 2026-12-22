@@ -402,6 +402,10 @@
     '아들아, 너는 계획이 다 있구나.': 'drama03-casual.mp3',
     '와, 계획이 다 있으시네요.': 'drama03-polite.mp3',
     '사실 나도 아무 계획이 없어.': 'drama03-joking.mp3',
+    /* Drama Decoder No. 04 — 우리는 깐부잖아, 2026-12-22, ko-kr-storyteller-9 */
+    '힘들면 말해. 우리 친구잖아.': 'drama04-comfort.mp3',
+    '우산 가져가요. 오후에 비 온다고 했잖아요.': 'drama04-reason.mp3',
+    '그래서 내가 일찍 가자고 했잖아!': 'drama04-complaint.mp3',
     /* 101 Guides No. 12 — 인천공항에서 부산까지, 2026-12-21, ko-kr-storyteller-9
        (the KTX line is recorded as 케이티엑스 for a natural Korean reading) */
     '부산행': 'guide-busanhaeng.mp3',
@@ -692,7 +696,7 @@
 
   /* Drama Decoder (2026-12-22): the tab opens on the episode LIST (cur = -1).
      A click on a list row opens that episode; "← All episodes" hides it again and
-     drops the hash. A deep link (#drama-01 ~ #drama-03, with or without
+     drops the hash. A deep link (#drama-01 ~ #drama-04, with or without
      ?tab=drama) still opens that episode directly through labDeepLink() → show(). */
   function k101DramaInit(panel){
     if(!panel) return null;
