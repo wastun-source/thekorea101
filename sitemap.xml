@@ -127,6 +127,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thekorea101.com/guides/busan-local-food/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thekorea101.com/guides/where-to-stay-busan/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thekorea101.com/guides/jeong/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

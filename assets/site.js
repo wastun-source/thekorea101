@@ -446,6 +446,22 @@
     '트렁크 열어 주세요': 'tour05-open-trunk.mp3',
     '여기서 내려 주세요.': 'tour05-get-off-here.mp3',
     '여기서 내려 주세요': 'tour05-get-off-here.mp3',
+    /* 101 Guides No. 18 — 부산 로컬 음식 & 주문법 (Tour No. 06), 2026-12-24, ko-kr-storyteller-9 */
+    '돼지국밥': 'tour06-gukbap-name.mp3',
+    '돼지국밥 한 그릇 주세요.': 'tour06-gukbap-one.mp3',
+    '돼지국밥 한 그릇 주세요': 'tour06-gukbap-one.mp3',
+    '다대기 따로 주세요.': 'tour06-dadegi-separate.mp3',
+    '다대기 따로 주세요': 'tour06-dadegi-separate.mp3',
+    '비빔밀면으로 주세요.': 'tour06-bibim-milmyeon.mp3',
+    '비빔밀면으로 주세요': 'tour06-bibim-milmyeon.mp3',
+    '초장집이 어디예요?': 'tour06-chogamjip-where.mp3',
+    /* 101 Guides No. 19 — 부산 숙소 가이드 (Tour No. 07), 2026-12-24, ko-kr-storyteller-9 */
+    '오션뷰': 'tour07-oceanview-name.mp3',
+    '체크인하고 싶어요.': 'tour07-check-in.mp3',
+    '체크인하고 싶어요': 'tour07-check-in.mp3',
+    '오션뷰 방 있나요?': 'tour07-ocean-view-room.mp3',
+    '짐 좀 맡길 수 있어요?': 'tour07-store-luggage.mp3',
+    '주변에 맛집 있어요?': 'tour07-restaurant-nearby.mp3',
     /* 01 Daily Scene — Week 1 Mon–Sat, 2026-12-21, ko-kr-storyteller-9
        (the same line reuses its Scene Vocabulary clip; Friday's quiz line is
        spoken complete — 가야지. 부장님이 오라고 하셨잖아. — so the blank can be heard) */
