@@ -422,6 +422,30 @@
     '각도에 따라 색이 달라요.': 'kart02-angle-color.mp3',
     '각도에 따라 색이 달라요': 'kart02-angle-color.mp3',
     '이거 수공예예요?': 'kart02-handmade.mp3',
+    /* 101 Guides No. 15 — 동해선 기장 당일치기 (Tour No. 03), 2026-12-24, ko-kr-storyteller-9 */
+    '기장': 'tour03-gijang-name.mp3',
+    '해산물 모둠 주세요.': 'tour03-seafood-set.mp3',
+    '해산물 모둠 주세요': 'tour03-seafood-set.mp3',
+    '전철역이 어디예요?': 'tour03-station-where.mp3',
+    '창가 자리 있나요?': 'tour03-window-seat.mp3',
+    '얼마예요?': 'tour03-how-much.mp3',
+    /* 101 Guides No. 16 — 부산 비 오는 날 실내 코스 (Tour No. 04), 2026-12-24, ko-kr-storyteller-9 */
+    '스파랜드': 'tour04-spaland-name.mp3',
+    '비 올 때 가기 좋은 곳이에요.': 'tour04-rainy-place.mp3',
+    '비 올 때 가기 좋은 곳이에요': 'tour04-rainy-place.mp3',
+    '찜질복 주세요.': 'tour04-jjimjilbok.mp3',
+    '찜질복 주세요': 'tour04-jjimjilbok.mp3',
+    '식혜 하나 주세요.': 'tour04-sikhye.mp3',
+    '식혜 하나 주세요': 'tour04-sikhye.mp3',
+    '안에 들어가도 돼요?': 'tour04-go-inside.mp3',
+    /* 101 Guides No. 17 — 김해공항에서 부산 시내로 (Tour No. 05), 2026-12-24, ko-kr-storyteller-9 */
+    '공항역': 'tour05-airport-station.mp3',
+    '해운대까지 얼마나 걸려요?': 'tour05-haeundae-how-long.mp3',
+    '카드 결제 돼요?': 'tour05-card-payment.mp3',
+    '트렁크 열어 주세요.': 'tour05-open-trunk.mp3',
+    '트렁크 열어 주세요': 'tour05-open-trunk.mp3',
+    '여기서 내려 주세요.': 'tour05-get-off-here.mp3',
+    '여기서 내려 주세요': 'tour05-get-off-here.mp3',
     /* 01 Daily Scene — Week 1 Mon–Sat, 2026-12-21, ko-kr-storyteller-9
        (the same line reuses its Scene Vocabulary clip; Friday's quiz line is
        spoken complete — 가야지. 부장님이 오라고 하셨잖아. — so the blank can be heard) */
