@@ -927,6 +927,13 @@
     /* the quiz clock is set up further down the file, so a deep link waits one tick
        for it to exist instead of throwing here and stopping the rest of the script */
     if(tab.getAttribute('data-lab') === 'quiz') window.setTimeout(startQuizClock, 0);
+    /* top 4-corner index (2026-12-24): mark the card of the corner now open */
+    var idxCards = document.querySelectorAll('.lab-index .lix[data-lab-jump]');
+    Array.prototype.forEach.call(idxCards, function(a){
+      var on = a.getAttribute('data-lab-jump') === tab.getAttribute('data-lab');
+      a.classList.toggle('is-current', on);
+      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
   }
   if(labTabs.length){
     labTabs.forEach(function(tab, i){
@@ -1343,6 +1350,70 @@
     nqPaint();
   }
 
+  /* ---------- Learn Korean · top 4-corner index + Next corner preview (2026-12-24) ---------- */
+  var k101NextEl = document.getElementById('labNext');
+  (function(){
+    var index = document.getElementById('labIndex');
+    if(!index) return;
+    var tabFor = function(lab){
+      for(var i = 0; i < labTabs.length; i++){
+        if(labTabs[i].getAttribute('data-lab') === lab) return labTabs[i];
+      }
+      return null;
+    };
+    var reduceMotion = function(){
+      try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; }
+    };
+    /* a card tap opens that corner and lands with the index cards still in view */
+    var landAtIndex = function(){
+      var hd = document.getElementById('siteHeader');
+      var hb = hd ? Math.max(0, Math.min(hd.getBoundingClientRect().bottom || 0, 200)) : 0;
+      var y = Math.max(0, Math.round(index.getBoundingClientRect().top + (window.pageYOffset || 0) - hb - 8));
+      try{ window.scrollTo({ top: y, behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+      catch(e){ window.scrollTo(0, y); }
+    };
+    var jumpToCorner = function(lab){
+      var tab = tabFor(lab);
+      if(!tab) return;
+      selectLabTab(tab);
+      window.setTimeout(landAtIndex, 40);
+    };
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('[data-lab-jump]') : null;
+      if(!a) return;
+      e.preventDefault();
+      jumpToCorner(a.getAttribute('data-lab-jump'));
+    });
+
+    /* Next corner: the Drama Decoder episodes, read from the Drama Decoder list itself */
+    var nextList = document.getElementById('labNextList');
+    if(nextList){
+      var eps = Array.prototype.slice.call(document.querySelectorAll('#labpanel-drama .dd-item-link'));
+      nextList.innerHTML = eps.map(function(a, i){
+        var title = a.querySelector('.dd-item-title');
+        var shortTitle = '';
+        if(title){
+          var cl = title.cloneNode(true);
+          Array.prototype.forEach.call(cl.querySelectorAll('em'), function(em){ if(em.parentNode) em.parentNode.removeChild(em); });
+          shortTitle = cl.innerHTML;
+        }else{
+          shortTitle = a.textContent;
+        }
+        return '<li><button class="lab-next-ep" type="button" data-open-drama="' + i + '">' +
+          '<span class="n">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+          '<span class="t">' + shortTitle + '</span></button></li>';
+      }).join('');
+      nextList.addEventListener('click', function(e){
+        var b = e.target && e.target.closest ? e.target.closest('[data-open-drama]') : null;
+        if(!b) return;
+        var tab = tabFor('drama');
+        if(tab) selectLabTab(tab);
+        var src = document.querySelector('#labpanel-drama [data-drama-open="' + b.getAttribute('data-open-drama') + '"]');
+        if(src) src.click();
+      });
+    }
+  })();
+
   /* ---------- Daily Scene · scene list, detail, streak, passport (Week 1) ---------- */
   (function(){
     var dataEl = document.getElementById('dailySceneData');
@@ -1495,9 +1566,14 @@
         '<p class="ds-en">' + l.en + '</p></div></li>';
     };
     var sceneHtml = function(b, blankable){
-      var h = '<div class="ds-scene' + (blankable ? ' ds-scene--quiz' : '') + '">';
+      /* 2026-12-24: a dialogue scene of 3+ lines opens as a one-line preview;
+         the rest folds behind "Show all N lines". The Friday quiz keeps every line open. */
+      var fold = !blankable && b.lines && b.lines.length >= 3;
+      var h = '<div class="ds-scene' + (blankable ? ' ds-scene--quiz' : '') + '"' + (fold ? ' data-ds-lines="' + b.lines.length + '"' : '') + '>';
       if(b.lead) h += '<p class="ds-lead">' + b.lead + '</p>';
-      h += '<ol class="ds-lines">' + b.lines.map(function(l){ return lineHtml(l, blankable); }).join('') + '</ol></div>';
+      h += '<ol class="ds-lines">' + b.lines.map(function(l){ return lineHtml(l, blankable); }).join('') + '</ol>';
+      if(fold) h += '<button class="ds-lines-more" type="button" data-ds-lines-toggle aria-expanded="false"><span>Show all ' + b.lines.length + ' lines</span><i aria-hidden="true">▾</i></button>';
+      h += '</div>';
       return h;
     };
     var quizHtml = function(b){
@@ -1612,19 +1688,28 @@
       /* Today's Pick badge + Week label removed 2026-12-21 — only the left label (MONDAY · DRAMA NUANCE) stays */
       h += '<header class="ds-head"><div class="ds-tags"><span class="ds-kind">' + d.name + ' · ' + kindLabel(d) + '</span></div>';
       /* word block leads (Korean first, English below) — the English title follows it (2026-12-21) */
+      /* 2026-12-24: the word is shown once as the headline. When the English title is the
+         same text as the word (e.g. Thursday 오히려 좋아) the title is not printed a second time. */
+      var headIsTitle = !!(d.head && ((d.head.kr && d.title === d.head.kr) || (d.head.text && d.title === d.head.text)));
       if(d.head){
         h += '<div class="ds-word">';
         if(d.head.kr){
           h += '<span class="ds-word-l">' + d.head.label + '</span>' +
-            '<p class="ds-word-main"><span class="ds-word-top"><span class="ds-word-kr" lang="ko">' + d.head.kr + '</span>' + listenBtn(d.head.kr) + '</span><span class="ds-word-rom">' + d.head.rom + '</span></p>' +
-            '<p class="ds-word-note">' + d.head.note + '</p>';
+            '<div class="ds-word-main"><div class="ds-word-top">' +
+            (headIsTitle
+              ? '<h2 class="ds-word-kr" lang="ko">' + d.head.kr + '</h2>'
+              : '<span class="ds-word-kr" lang="ko">' + d.head.kr + '</span>') +
+            listenBtn(d.head.kr) + '</div>' +
+            '<p class="ds-word-sub"><span class="ds-word-rom">' + d.head.rom + '</span><span class="ds-word-note">' + d.head.note + '</span></p></div>';
         }else{
           h += '<span class="ds-word-l">' + d.head.label + '</span>' +
-            '<p class="ds-word-main"><span class="ds-word-en">' + d.head.text + '</span></p>';
+            '<div class="ds-word-main">' + (headIsTitle
+              ? '<h2 class="ds-word-en">' + d.head.text + '</h2>'
+              : '<span class="ds-word-en">' + d.head.text + '</span>') + '</div>';
         }
         h += '</div>';
       }
-      h += '<h2 class="ds-title">' + d.title + '</h2>';
+      if(!headIsTitle) h += '<h2 class="ds-title">' + d.title + '</h2>';
       if(d.lead) h += '<p class="ds-lead-intro">' + d.lead + '</p>';
       h += '</header>';
       var mainHtml = '', asideHtml = '';
@@ -1642,6 +1727,23 @@
       if(clip.owner && stage.contains(clip.owner)) clearClip();
       stage.setAttribute('data-view', 'detail');
       stage.innerHTML = h;
+      /* Next corner (2026-12-24): after the leading dialogue of the day, so the start of
+         Drama Decoder sits right below the compact Today's Expression. Other days (story,
+         quiz, review) keep it after the main column instead of cutting the piece. */
+      if(k101NextEl){
+        var leadSc = 0, blocks = d.blocks || [];
+        while(blocks[leadSc] && blocks[leadSc].type === 'scene') leadSc++;
+        var placed = null;
+        if(leadSc > 0 && leadSc < blocks.length){
+          var scs = stage.querySelectorAll('.ds-main > .ds-scene');
+          if(scs[leadSc - 1]) placed = scs[leadSc - 1];
+        }
+        if(placed) placed.insertAdjacentElement('afterend', k101NextEl);
+        else {
+          var grid = stage.querySelector('.ds-grid');
+          if(grid) grid.insertAdjacentElement('afterend', k101NextEl);
+        }
+      }
       paintPassport();
       if(doScroll) scrollToScene();
     };
@@ -1649,6 +1751,18 @@
     stage.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
+      /* "Show all N lines" / "Show fewer lines" on a folded dialogue scene (2026-12-24) */
+      var fl = t.closest('[data-ds-lines-toggle]');
+      if(fl && stage.contains(fl)){
+        var fsc = fl.closest('.ds-scene');
+        if(fsc){
+          var fopen = fsc.classList.toggle('is-open');
+          fl.setAttribute('aria-expanded', fopen ? 'true' : 'false');
+          var flt = fl.querySelector('span');
+          if(flt) flt.textContent = fopen ? 'Show fewer lines' : 'Show all ' + fsc.getAttribute('data-ds-lines') + ' lines';
+        }
+        return;
+      }
       var act = t.closest('[data-ds-act]');
       if(act && stage.contains(act)){
         var a = act.getAttribute('data-ds-act');

@@ -58,6 +58,77 @@
   .lab-more{margin-top:48px;padding-top:28px}
   .lab-more .lab-tabs{margin-top:0}
 }
+
+/* ---- 2026-12-24 · first screen at a glance: 4-corner index + compact Today's Expression ---- */
+.lab-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.lix{position:relative;display:flex;flex-direction:column;min-width:0;padding:13px 13px 12px;border:1px solid var(--rule-2);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s,box-shadow .25s}
+.lix:hover{border-color:var(--hwang);background:#fffdf8;box-shadow:0 8px 22px rgba(22,22,22,.05)}
+.lix:focus-visible{outline:2px solid var(--hwang);outline-offset:-2px}
+.lix.is-current{border-color:var(--ink)}
+.lix-no{display:block;font-size:8.5px;letter-spacing:.2em;line-height:1;color:var(--hwang);font-variant-numeric:tabular-nums}
+.lix-name{display:block;margin-top:7px;font-family:var(--serif);font-weight:500;font-size:clamp(15px,1.55vw,18.5px);line-height:1.15;letter-spacing:.005em;color:var(--ink)}
+.lix-meta{display:block;margin-top:5px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;color:var(--ink-2)}
+.lix-line{display:block;margin-top:6px;font-size:11px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lix-go{position:absolute;top:11px;right:12px;font-family:var(--serif);font-size:14px;line-height:1;color:var(--hwang);transition:transform .25s}
+.lix:hover .lix-go{transform:translateX(3px)}
+.lab-index-more{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:2px 0 0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lab-index-more b{font-weight:400;color:var(--ink-2)}
+.lab-index-more a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-2);padding-bottom:1px}
+.lab-index-more a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* Today's Expression — one headline only (no doubled word), scene lines folded behind a toggle */
+.ds-word-kr{margin:0}
+.ds-word-main{margin:0}
+.ds-word-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px;margin:2px 0 0}
+.ds-word-sub .ds-word-rom{margin:0}
+.ds-word-sub .ds-word-note{margin:0}
+.ds-lines-more{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:5px 0 4px;border:0;border-bottom:1px solid var(--rule-2);background:none;cursor:pointer;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.3;color:var(--ink-2);transition:color .25s,border-color .25s}
+.ds-lines-more:hover{color:var(--ink);border-color:var(--ink)}
+.ds-lines-more i{font-style:normal;display:inline-block;transition:transform .25s}
+.ds-scene[data-ds-lines].is-open .ds-lines-more i{transform:rotate(180deg)}
+.ds-scene[data-ds-lines]:not(.is-open) .ds-line:nth-child(n+2){display:none}
+
+/* Next corner (inside Today's Expression): Drama Decoder starts right below */
+.lab-next{margin-top:44px;padding-top:22px;border-top:1px solid var(--ink)}
+.lab-next-k{display:flex;align-items:center;gap:10px;margin:0;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--hwang)}
+.lab-next-k::before{content:"";width:20px;height:2px;background:var(--hwang);flex:0 0 auto}
+.lab-next-h{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:9px 0 0;color:var(--ink)}
+.lab-next-meta{font-size:11.5px;line-height:1.6;color:var(--muted);margin:5px 0 0}
+.lab-next-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lab-next-ep{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:11px 13px;border:1px solid var(--rule-2);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink);min-width:0;transition:border-color .25s}
+.lab-next-ep:hover{border-color:var(--ink)}
+.lab-next-ep .n{flex:0 0 auto;font-size:8.5px;letter-spacing:.16em;color:var(--hwang);font-variant-numeric:tabular-nums}
+.lab-next-ep .t{min-width:0;font-family:var(--serif-kr);font-size:14px;line-height:1.4;color:var(--ink)}
+.lab-next-all{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:0 0 3px;border:0;border-bottom:1px solid var(--ink);background:none;cursor:pointer;font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.lab-next-all i{font-style:normal}
+@media (max-width:760px){
+  .lab{padding-top:12px}
+  .lab-head{padding-bottom:8px}
+  .lab-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+  .lix{padding:8px 10px 8px}
+  .lix-no{font-size:8px}
+  .lix-name{margin-top:3px;font-size:14.5px}
+  .lix-meta{margin-top:3px;font-size:8px;letter-spacing:.1em}
+  .lix-line{margin-top:3px;font-size:10.5px;line-height:1.42}
+  .lix-go{top:7px;right:10px;font-size:12px}
+  .lab-index-more{gap:2px 12px;margin-top:1px;font-size:8.5px;letter-spacing:.06em}
+  .lab-panel{padding-top:12px}
+  .ds-head{padding-bottom:8px;margin-bottom:10px}
+  .ds-word{margin-top:4px}
+  .ds-word-l{margin-bottom:2px}
+  .ds-word-sub{gap:0 8px;margin-top:1px}
+  .ds-word-sub .ds-word-note{font-size:11.5px}
+  .ds-word + .ds-title{margin-top:8px}
+  .ds-title{margin-top:6px;font-size:23px}
+  .ds-scene{padding:9px 13px 9px}
+  .ds-lines{gap:10px}
+  .ds-listen{padding:3px 11px 3px 3px;gap:6px}
+  .ds-listen .listen-icon{width:22px;height:22px}
+  .ds-lines-more{margin-top:6px;padding:3px 0 2px;font-size:9px}
+  .lab-next{margin-top:24px;padding-top:14px}
+  .lab-next-list{grid-template-columns:1fr;gap:7px;margin-top:12px}
+  .lab-next-ep{padding:10px 12px}
+}
 </style>
 <script src="/assets/site.js" defer></script>
 <script type="application/ld+json">
@@ -107,7 +178,7 @@
     "url": "https://thekorea101.com/about/"
   },
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-24",
   "hasPart": [
     {
       "@type": "LearningResource",
@@ -189,11 +260,52 @@
         </div>
       </div>
 
+      <!-- 4-corner index (2026-12-24): the four strengths of Learn Korean at a glance; each card opens that corner -->
+      <nav class="lab-index" id="labIndex" aria-label="What is inside Learn Korean">
+        <a class="lix is-current" href="#labpanel-daily" data-lab-jump="daily" aria-current="true">
+          <span class="lix-no">01</span>
+          <span class="lix-go" aria-hidden="true">→</span>
+          <span class="lix-name">Today's Expression</span>
+          <span class="lix-meta">7 scenes · new every day</span>
+          <span class="lix-line">One line a day, with audio.</span>
+        </a>
+        <a class="lix" href="#labpanel-drama" data-lab-jump="drama">
+          <span class="lix-no">02</span>
+          <span class="lix-go" aria-hidden="true">→</span>
+          <span class="lix-name">Drama Decoder</span>
+          <span class="lix-meta">4 episodes</span>
+          <span class="lix-line">One drama line, decoded.</span>
+        </a>
+        <a class="lix" href="#labpanel-scenes" data-lab-jump="scenes">
+          <span class="lix-no">03</span>
+          <span class="lix-go" aria-hidden="true">→</span>
+          <span class="lix-name">Daily Scenes</span>
+          <span class="lix-meta">4 scenes · 28 words</span>
+          <span class="lix-line">Words for real-life places.</span>
+        </a>
+        <a class="lix" href="#labpanel-stories" data-lab-jump="stories">
+          <span class="lix-no">04</span>
+          <span class="lix-go" aria-hidden="true">→</span>
+          <span class="lix-name">From the Stories</span>
+          <span class="lix-meta">18 stories</span>
+          <span class="lix-line">The lines behind each story.</span>
+        </a>
+        <p class="lab-index-more"><b>Also inside</b><a href="#labpanel-nu50" data-lab-jump="nu50">K-Nuance 50 · 50 words</a><a href="#labpanel-quiz" data-lab-jump="quiz">Quiz · 5 questions</a></p>
+      </nav>
+
       <!-- 01 · DAILY SCENE — Week 1 · one scene a day (Mon–Sun), rotates by Seoul date -->
       <div class="lab-panel" id="labpanel-daily" role="tabpanel" aria-labelledby="labtab-daily">
         <p class="lab-lead">One scene a day, three minutes each — the line, what the subtitle misses, one card for your passport.</p>
         <div class="ds-stage" id="dsStage"></div>
         <noscript><p class="ds-noscript">The seven scenes need JavaScript. Every scene is also in the archive under <a href="/stories/">Stories</a> and <a href="/guides/">101 Guides</a>.</p></noscript>
+        <!-- Next corner (2026-12-24): the corner that follows Today's Expression, so Drama Decoder starts right below -->
+        <section class="lab-next" id="labNext" aria-labelledby="labNextH">
+          <p class="lab-next-k"><span>Next corner</span></p>
+          <h2 class="lab-next-h" id="labNextH">Drama Decoder</h2>
+          <p class="lab-next-meta">4 episodes · one drama line an episode — where you heard it and what the subtitle left out.</p>
+          <ul class="lab-next-list" id="labNextList"></ul>
+          <button class="lab-next-all" type="button" data-lab-jump="drama">Open Drama Decoder <i aria-hidden="true">→</i></button>
+        </section>
       </div>
 
       <!-- 02 · K-NUANCE 50 -->
