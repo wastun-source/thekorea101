@@ -1501,6 +1501,10 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .bk-card-go span{transition:transform .3s}
 .bk-card-go:hover span{transform:translateX(3px)}
 .bk-soon{font-size:8px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:#A8A59D}
+.bk-dl{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:9px 10px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font-size:8.5px;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;text-align:center;transition:background .3s,border-color .3s,color .3s}
+.bk-dl:hover{background:var(--hwang);border-color:var(--hwang);color:var(--ink)}
+.bk-dl i{font-style:normal;flex:0 0 auto;transition:transform .3s}
+.bk-dl:hover i{transform:translateY(2px)}
 
 /* release alert */
 .bk-alert{padding:86px 0 92px;border-top:1px solid var(--rule)}
@@ -2178,4 +2182,24 @@ a.series-item:hover{background:var(--paper-3)}
   .ni-grid{grid-template-columns:1fr;gap:36px}
   .ni-name{font-size:21px}
   .ni-earlier{margin-top:44px}
+}
+
+/* ---------- 101 Guides · free Busan PDF banner under the Korean corner (2026-12-25) ---------- */
+.g-pdf{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;margin-top:36px;padding:22px 26px 23px;background:var(--paper);border:1px solid var(--rule-2);border-top:2px solid var(--ink)}
+.g-pdf-copy{min-width:0;flex:1 1 380px}
+.g-pdf-eyebrow{display:flex;align-items:center;gap:10px;margin:0;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.g-pdf-obang{height:7px;gap:5px;flex:0 0 auto}
+.g-pdf-obang i{width:7px;height:7px}
+.g-pdf-title{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.16;letter-spacing:-.008em;margin:10px 0 0;color:var(--ink);font-variant-numeric:lining-nums;text-wrap:balance}
+.g-pdf-title em{font-style:italic;font-weight:300}
+.g-pdf-sub{font-size:12.5px;line-height:1.75;color:var(--muted);margin:8px 0 0;max-width:60ch}
+.g-pdf-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;padding:13px 20px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
+.g-pdf-btn:hover{background:var(--hwang);border-color:var(--hwang);color:var(--ink)}
+.g-pdf-btn span{font-style:normal;transition:transform .3s}
+.g-pdf-btn:hover span{transform:translateX(4px)}
+@media (max-width:760px){
+  .g-pdf{margin-top:28px;padding:19px 18px 20px;gap:16px}
+  .g-pdf-copy{flex-basis:100%}
+  .g-pdf-sub{font-size:12px}
+  .g-pdf-btn{width:100%;padding:13px 14px}
 }
