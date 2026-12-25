@@ -1501,7 +1501,7 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 .bk-card-go span{transition:transform .3s}
 .bk-card-go:hover span{transform:translateX(3px)}
 .bk-soon{font-size:8px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:#A8A59D}
-.bk-dl{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:9px 10px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font-size:8.5px;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;text-align:center;transition:background .3s,border-color .3s,color .3s}
+.bk-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 7px;width:100%;padding:9px 10px;background:var(--ink);border:1px solid var(--ink);color:#fff;text-decoration:none;font-size:8.5px;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;text-align:center;transition:background .3s,border-color .3s,color .3s}
 .bk-dl:hover{background:var(--hwang);border-color:var(--hwang);color:var(--ink)}
 .bk-dl i{font-style:normal;flex:0 0 auto;transition:transform .3s}
 .bk-dl:hover i{transform:translateY(2px)}
@@ -1606,6 +1606,33 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
   .bk-contents .section-head .archive,.bk-lineup .section-head .archive{margin-top:6px}
 }
 .books--feature .eyebrow{max-width:none}
+
+/* Books · top free-PDF feature (The Real Busan 101) + clean download-button wrap (2026-12-25) */
+.bk-dl-t,.bk-dl-s{white-space:nowrap}
+.bk-dl-s{display:inline-flex;align-items:center;gap:5px}
+.bk-free{padding:64px 0 70px;border-bottom:1px solid rgba(244,241,236,.14)}
+.bk-free h1{max-width:none;text-wrap:balance}
+.books--feature h2{font-size:clamp(31px,4.2vw,52px);line-height:1.03;max-width:19ch}
+.bk-free .bk-cover-cap{white-space:nowrap;letter-spacing:.14em}
+.bk-free .books-actions{margin-top:26px}
+.bk-dl--hero{display:inline-flex;width:auto;gap:6px 9px;padding:15px 26px;background:#F4F1EC;border-color:#F4F1EC;color:#131312;font-size:10px;letter-spacing:.2em}
+.bk-dl--hero:hover{background:var(--hwang);border-color:var(--hwang);color:var(--ink)}
+.bk-dl--hero i{color:var(--jeok)}
+.bk-dl--hero:hover i{color:var(--ink)}
+.bk-free .bk-free-p{font-size:13.5px;line-height:1.8;color:#B3B0A8;max-width:50ch;margin:20px 0 0}
+@media (max-width:900px){
+  .bk-free .books-grid{grid-template-columns:160px minmax(0,1fr);gap:28px}
+}
+@media (max-width:760px){
+  .bk-free{padding:26px 0 38px}
+  .bk-free .books-grid{grid-template-columns:1fr;gap:16px;max-width:420px}
+  .bk-free .books-cover{max-width:168px}
+  .bk-free .bk-cover-cap{margin-top:10px}
+  .books--feature h2{font-size:clamp(29px,8.6vw,40px);max-width:none}
+  .bk-free .bk-free-actions{margin-top:20px;gap:14px 18px}
+  .bk-dl--hero{width:100%;padding:15px 18px}
+  .bk-free .bk-free-p{margin-top:16px;font-size:13px;line-height:1.72}
+}
 
 /* ---------- Learn Korean · From the Stories — story learning tab (2026-12-17) ---------- */
 .st-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule-2);background:#fff}
@@ -2202,4 +2229,9 @@ a.series-item:hover{background:var(--paper-3)}
   .g-pdf-copy{flex-basis:100%}
   .g-pdf-sub{font-size:12px}
   .g-pdf-btn{width:100%;padding:13px 14px}
+}
+/* Guides index · free Busan PDF banner right under Today’s Pick (2026-12-25) */
+.g-pdf--index{margin-top:0;margin-bottom:58px}
+@media (max-width:760px){
+  .g-pdf--index{margin-top:0;margin-bottom:44px}
 }
