@@ -157,6 +157,7 @@
     '얼죽아': 'word-eoljuka.mp3',
     '양머리': 'word-yangmeori.mp3',
     '썸 타다': 'word-sseomtada.mp3',
+    '썸': 'word-sseomtada.mp3',   /* 2026-12-26: 50 Korean Words hub — book headword 썸 plays the 썸 타다 clip (word only) */
     '내릴게요': 'word-naerilgeyo.mp3',
     '반찬 더 주세요': 'word-banchan.mp3',
     '눈치': 'word-nunchi.mp3',

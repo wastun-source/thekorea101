@@ -1475,6 +1475,9 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 
 /* second feature · Seoul After 9 PM */
 .bk-half{padding:76px 0 80px;background-color:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.bk-half--50k{background-color:#fff}
+.bk-half + .bk-half{border-top:0}
+.bk-two-cover a{display:block}
 .bk-two{display:grid;grid-template-columns:clamp(180px,19vw,236px) minmax(0,1fr);gap:clamp(32px,4.6vw,68px);align-items:center;max-width:1000px}
 .bk-two-cover img{display:block;width:100%;height:auto;box-shadow:0 22px 46px rgba(22,22,22,.16)}
 .bk-half h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.012em;margin:14px 0 0}
