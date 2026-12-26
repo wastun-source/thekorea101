@@ -166,6 +166,7 @@
     '장인의 손길': 'phrase-jangin-son-gil.mp3',
     '따라오세요': 'today-01.mp3',
     '정 들었어요.': 'phrase-jeong-deulda.mp3',
+    '정들었어요.': 'phrase-jeong-deulda.mp3',
     '미운 정이 들었어요.': 'phrase-miun-jeong.mp3',
     '이건 덤이에요.': 'phrase-deom.mp3',
     '삼각김밥 하나 주세요.': 'phrase-samgakgimbap-hana.mp3',
@@ -254,6 +255,7 @@
     '사우나는 몇 층이에요?': 'phrase-sauna-myeot-cheung-ieyo.mp3',
     '눈치 보지 마세요.': 'phrase-nunchi-boji-maseyo.mp3',
     '테스트해 봐도 돼요?': 'phrase-teseuteu-bwado-dwaeyo.mp3',
+    '발라 봐도 돼요?': 'phrase-balla-bwado-dwaeyo.mp3',
     /* Stories No. 02 — 이발소 거울 속의 뒤통수, 2026-12-17, ko-kr-storyteller-9
        (re-recorded in ko-kr-assistant-5 on 2026-12-17; the featured line is now the
        whole sentence 거스름돈은 그냥 넣어, chosen from three takes by ear) */
@@ -387,6 +389,7 @@
     '신발은 현관에 놓으세요.': 'story13-sinbareun-hyeongwane-noeuseyo.mp3',
     '이 슬리퍼를 신으세요.': 'story13-i-seullipeoreul-sineuseyo.mp3',
     '손을 씻고 와서 같이 먹어요.': 'story13-soneul-sitko-waseo-gachi-meogeoyo.mp3',
+    '손 씻고 오세요. 같이 먹어요.': 'story13-son-sitgo-oseyo-gachi-meogeoyo.mp3',
     '이것도 규칙이에요?': 'story13-igeotdo-gyuchigieyo.mp3',
     '여기서 사진을 찍으면 안 돼요.': 'story13-yeogiseo-sajineul-jjigeumyeon-an-dwaeyo.mp3',
     '도서관에서 음식을 먹으면 안 돼요.': 'story13-doseogwaneseo-eumsigeul-meogeumyeon-an-dwaeyo.mp3',
@@ -398,6 +401,7 @@
     '이렇게 해 보세요.': 'story14-ireoke-hae-boseyo.mp3',
     '이렇게 해 보세요': 'story14-ireoke-hae-boseyo.mp3',
     '목욕은 먼저 씻고 들어가야 돼요.': 'story14-mogyogeun-meonjeo-sitko-deureogaya-dwaeyo.mp3',
+    '목욕탕에서는 먼저 씻고 들어가야 돼요.': 'story14-mogyogtangeseo-meonjeo-sitgo-deureogaya-dwaeyo.mp3',
     '그거 양머리예요.': 'story14-geugeo-yangmeoriyeyo.mp3',
     '이렇게 쉬운 거였어요?': 'story14-ireoke-swiun-geoyeosseoyo.mp3',
     '한번 해 보세요.': 'story14-hanbeon-hae-boseyo.mp3',
@@ -430,6 +434,7 @@
     '라벨은 떼고, 페트병은 찌그러뜨려서 버리세요.': 'story16-rabel-eun-ttego-peteubyeong-eun-jjigeureotteuryeoseo-beoriseyo.mp3',
     '음식물 쓰레기는 저 초록색 통에 버려요.': 'story16-eumsikmul-sseuregineun-jeo-choroksaek-tonge-beoryeoyo.mp3',
     '잘 씻었네요! 이제 진짜 재활용이에요.': 'story16-jal-sisseonneyo-ije-jinjja-jaehwaryongieyo.mp3',
+    '잘 씻었네요! 이제 재활용할 수 있어요.': 'story16-jal-sisseonneyo-ije-jaehwaryonghal-su-isseoyo.mp3',
     '먹기 전에 손을 씻으세요.': 'story16-meokgi-jeone-soneul-sisseuseyo.mp3',
     '나가기 전에 불을 꺼 주세요.': 'story16-nagagi-jeone-bureul-kkeo-juseyo.mp3',
     '여기에 쓰레기를 버리지 마세요.': 'story16-yeogie-sseuregireul-beoriji-maseyo.mp3',
@@ -448,6 +453,7 @@
     '어릴 때 부산에 살았어요.': 'story17-eoril-ttae-busane-sarasseoyo.mp3',
     '어머니께 선물을 드렸어요.': 'story17-eomeonikke-seonmureul-deuryeosseoyo.mp3',
     '선생님께 여쭤봤어요.': 'story17-seonsaengnimkke-yeojjwobwasseoyo.mp3',
+    '선생님께 편지를 드렸어요.': 'story17-seonsaengnimkke-pyeonjireul-deuryeosseoyo.mp3',
     '한 손으로 받으면 안 돼요.': 'story17-han-soneuro-badeumyeon-an-dwaeyo.mp3',
     '어른보다 먼저 먹으면 안 돼요.': 'story17-eoreunboda-meonjeo-meogeumyeon-an-dwaeyo.mp3',
     /* Easy Story No. 10 — 말 편하게 해도 돼요? (Drop the Formalities), Story 18, 2026-12-24, ko-kr-storyteller-9 */
@@ -493,11 +499,13 @@
        (the KTX line is recorded as 케이티엑스 for a natural Korean reading) */
     '부산행': 'guide-busanhaeng.mp3',
     '부산 가는 KTX 타는 곳 어디예요?': 'guide-ktx-where.mp3',
+    '부산행 KTX는 어디서 타요?': 'guide-busanhaeng-ktx-eodiseo.mp3',
     '이 열차 부산 가요?': 'guide-train-busan.mp3',
     /* 101 Guides No. 13 — 부산 영도 & 유엔기념공원 (Tour No. 02), 2026-12-23, ko-kr-storyteller-9 */
     '유엔기념공원': 'tour02-un-memorial-name.mp3',
     '여기가 유엔기념공원 맞아요?': 'tour02-un-memorial.mp3',
     '영도대교 건너서 가 주세요.': 'tour02-yeongdodaegyo.mp3',
+    '영도대교 건너서 흰여울문화마을로 가 주세요.': 'tour02-yeongdodaegyo-village.mp3',
     '창가 자리 있어요?': 'tour02-window-seat.mp3',
     '사진 찍어도 돼요?': 'tour02-photo-ok.mp3',
     /* 101 Guides No. 14 — 자개 (K-Art No. 02), 2026-12-23, ko-kr-storyteller-9 */
@@ -508,6 +516,7 @@
     /* 101 Guides No. 15 — 동해선 기장 당일치기 (Tour No. 03), 2026-12-24, ko-kr-storyteller-9 */
     '기장': 'tour03-gijang-name.mp3',
     '해산물 모둠 주세요.': 'tour03-seafood-set.mp3',
+    '해산물 모둠 하나 주세요.': 'tour03-seafood-set-one.mp3',
     '해산물 모둠 주세요': 'tour03-seafood-set.mp3',
     '전철역이 어디예요?': 'tour03-station-where.mp3',
     '창가 자리 있나요?': 'tour03-window-seat.mp3',
@@ -525,6 +534,7 @@
     '공항역': 'tour05-airport-station.mp3',
     '해운대까지 얼마나 걸려요?': 'tour05-haeundae-how-long.mp3',
     '카드 결제 돼요?': 'tour05-card-payment.mp3',
+    '카드로 결제돼요?': 'tour05-card-payment-cardro.mp3',
     '트렁크 열어 주세요.': 'tour05-open-trunk.mp3',
     '트렁크 열어 주세요': 'tour05-open-trunk.mp3',
     '여기서 내려 주세요.': 'tour05-get-off-here.mp3',

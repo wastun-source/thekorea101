@@ -2072,6 +2072,7 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 
 /* Stories · A Lucky Day series navigation + continue links (2026-12-19) */
 .continue-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.continue-links .arrow-link{white-space:normal;text-align:left}
 .series-nav{padding:56px 0 60px;border-top:1px solid var(--rule);background:#fff}
 .series-eyebrow{margin:0;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2)}
 .series-eyebrow span{font-family:var(--serif-kr);font-size:11px;letter-spacing:.18em;text-transform:none;color:var(--muted);margin-left:10px}
