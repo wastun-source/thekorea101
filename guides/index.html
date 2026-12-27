@@ -66,6 +66,18 @@
 .icover .ic-flag{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;padding:6px 9px 5px;line-height:1;font-family:var(--sans);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase}
 .icover .ic-flag--new{background:var(--jeok);color:#fff}
 
+/* category tabs: group separators (2026-12-27) */
+.gf-sep{width:1px;align-self:center;height:16px;margin:0 6px;background:var(--rule-2)}
+.gf--grp{font-weight:500;color:var(--ink-2)}
+.gf--grp[aria-pressed="true"]{color:var(--jeok)}
+.gf--grp[aria-pressed="true"]::after{background:var(--jeok)}
+.gcats-groups{display:grid;gap:16px}
+.gcats-group{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap}
+.gcats-gk{flex:0 0 78px;margin:0;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--muted)}
+@media (max-width:760px){
+  .gf-sep{display:none}
+  .gcats-gk{flex-basis:100%;font-size:15px}
+}
 /* explore all guides by category */
 .gcats{margin-top:58px;border-top:1px solid var(--ink);padding-top:20px}
 .gcats-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;margin-bottom:18px}
@@ -198,7 +210,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
   "mainEntity": {
     "@type": "ItemList",
     "name": "101 Guides — The Korea 101",
-    "numberOfItems": 14,
+    "numberOfItems": 13,
     "itemListOrder": "https://schema.org/ItemListOrderAscending",
     "itemListElement": [
       {
@@ -258,30 +270,24 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
       {
         "@type": "ListItem",
         "position": 10,
-        "url": "https://thekorea101.com/stories/seoul-station/",
-        "name": "Lost in Seoul Station? Someone Will Walk You There"
-      },
-      {
-        "@type": "ListItem",
-        "position": 11,
         "url": "https://thekorea101.com/guides/hwagakjang/",
         "name": "Hwagakjang: Painting on Translucent Ox Horn"
       },
       {
         "@type": "ListItem",
-        "position": 12,
+        "position": 11,
         "url": "https://thekorea101.com/guides/incheon-to-busan/",
         "name": "From Incheon Airport to Busan: What Nobody Tells First-Timers"
       },
       {
         "@type": "ListItem",
-        "position": 13,
+        "position": 12,
         "url": "https://thekorea101.com/guides/busan-yeongdo-un/",
         "name": "The Only UN Cemetery on Earth, and the Island Across the Bridge"
       },
       {
         "@type": "ListItem",
-        "position": 14,
+        "position": 13,
         "url": "https://thekorea101.com/guides/jagae/",
         "name": "Jagae: The 1,000-Year-Old Light Korea Put Back in Its Pocket"
       }
@@ -309,12 +315,95 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
       <span class="logo">THE KOREA <span class="num">101</span></span>
       <span class="obang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/" data-nav="today">Today</a>
-      <a href="/stories/" data-nav="stories">Stories</a>
-      <a href="/guides/" class="is-current" data-nav="guides" aria-current="page">101 Guides</a>
-      <a href="/learn/" data-nav="lab">Learn Korean</a>
-      <a href="/books/" data-nav="books">Books</a>
+    <button class="mbtn mbtn--menu" id="mnavBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span class="mbtn-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button class="mbtn mbtn--search" id="mnavSearch" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <div class="nav-item" data-nav="stories">
+        <div class="nav-row">
+          <a class="nav-link" href="/stories/" data-nav="stories">Stories</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-stories" aria-label="Stories menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-stories">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/stories/?level=easy"><b>Easy Stories</b><span>TOPIK 2 · 10 short stories</span></a></li>
+            <li><a class="sub-link" href="/stories/?level=modern"><b>Modern Stories</b><span>TOPIK 3–4 · 2 short stories</span></a></li>
+            <li><a class="sub-link" href="/stories/?level=classic"><b>Classic Korean Stories</b><span>TOPIK 4+ · 운수 좋은 날 · 레디메이드 인생</span></a></li>
+          </ul>
+          <a class="sub-all" href="/stories/">All 18 stories <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="culture">
+        <div class="nav-row">
+          <a class="nav-link" href="/guides/?cat=culture" data-nav="culture">Culture</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-culture" aria-label="Culture menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-culture">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/guides/?cat=food"><b>K-Food &amp; Drink</b><span>Banchan, triangle kimbap, iced Americano · 3</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=manners"><b>Manners &amp; Life</b><span>Jjimjilbang, sseom · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=k-art"><b>K-Art</b><span>Jagae, hwagakjang · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=essays"><b>Essays</b><span>Jeong, nunchi · 2</span></a></li>
+          </ul>
+          <a class="sub-all" href="/guides/?cat=culture">All Culture guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="travel">
+        <div class="nav-row">
+          <a class="nav-link" href="/guides/?cat=travel" data-nav="travel">Travel</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-travel" aria-label="Travel menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-travel">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/guides/?cat=busan"><b>Busan</b><span>Where to stay, local food, rainy days &amp; day trips · 5</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=seoul"><b>Seoul essentials</b><span>Subway, Olive Young · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=airport"><b>Airports &amp; Trains</b><span>Incheon &amp; Gimhae Airport to Busan · 2</span></a></li>
+            <li><a class="sub-link" href="/books/#busan-101"><b>The Real Busan 101</b><span>Free PDF · 82 pages · 19 map codes</span></a></li>
+          </ul>
+          <a class="sub-all" href="/guides/?cat=travel">All Travel guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="learn">
+        <div class="nav-row">
+          <a class="nav-link" href="/learn/" data-nav="learn">Learn Korean</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-learn" aria-label="Learn Korean menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-learn">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/learn/"><b>Today’s Expression</b><span>One line a day, with native audio</span></a></li>
+            <li><a class="sub-link" href="/learn/?tab=drama"><b>Drama Decoder</b><span>One drama line, decoded · 4 episodes</span></a></li>
+            <li><a class="sub-link" href="/learn/?tab=stories"><b>From the Stories</b><span>The lines behind each story · 18 stories</span></a></li>
+            <li><a class="sub-link" href="/books/50-korean-words/"><b>50 Words Audio Hub</b><span>50 words · 450 native clips</span></a></li>
+          </ul>
+          <p class="sub-more"><span>Also inside</span><a href="/learn/?tab=scenes">Daily Scenes</a><a href="/learn/?tab=nu50">K-Nuance 50</a><a href="/learn/?tab=quiz">Quiz</a></p>
+          <a class="sub-all" href="/learn/">Open Learn Korean <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item nav-item--books" data-nav="books">
+        <div class="nav-row">
+          <a class="nav-link" href="/books/" data-nav="books">Books</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-books" aria-label="Books menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub sub--books" id="sub-books">
+          <div class="sub-book">
+            <p class="sub-book-k"><span class="dot" aria-hidden="true"></span>New · Live on Amazon</p>
+            <p class="sub-book-t">50 Korean Words <i>K-Drama Subtitles Can’t Translate</i></p>
+            <div class="sub-book-buy">
+              <a class="sub-buy" href="https://www.amazon.com/dp/B0HXTF155Y" target="_blank" rel="noopener">Kindle <b>$5.99</b> <span aria-hidden="true">↗</span></a>
+              <a class="sub-buy sub-buy--alt" href="https://www.amazon.com/dp/B0HXW7KLVF" target="_blank" rel="noopener">Paperback <b>$19.99</b> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/books/50-korean-words/"><b>Audio Hub</b><span>450 native clips · every word &amp; example line</span></a></li>
+            <li><a class="sub-link" href="/print/"><b>Free Print Sheets</b><span>Blank manuscript grids · US Letter &amp; A4 PDF</span></a></li>
+            <li><a class="sub-link" href="/books/#busan-101"><b>The Real Busan 101</b><span>Free PDF · 82 pages · 19 map codes</span></a></li>
+          </ul>
+          <a class="sub-all" href="/books/">All books &amp; guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-utils">
+        <button class="util util-search" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button>
+        <a class="util util-start" href="/start/">Start here <i aria-hidden="true">→</i></a>
+      </div>
     </nav>
   </div>
 </header>
@@ -324,7 +413,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
     <div class="wrap">
       <p class="ph-eyebrow">101 Guides <span>가이드</span></p>
       <h1 class="ph-title" id="pageTitle">Small guides to a big country</h1>
-      <p class="ph-sub">Nineteen essays from ordinary Korea — and the Korean phrases that go with each of them.</p>
+      <p class="ph-sub">Eighteen guides to ordinary Korea — sorted into Culture and Travel, each with the Korean phrases that go with it.</p>
     </div>
   </section>
 
@@ -340,10 +429,10 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         <article class="tp-card" id="tpCard">
           <a class="tp-media" id="tpMedia" href="/guides/where-to-stay-busan/" tabindex="-1">
             <img id="tpImg" src="/assets/guide-where-to-stay-busan.jpg" alt="Watercolour illustration of four Busan neighbourhoods side by side like a folded magazine panorama under one dusk sky: on the far left Haeundae beach with tall hotel towers, parasols and a small yellow-and-green beach train on a cliff railway; then Gwangalli bay with a long suspension bridge lit in warm orange and pink above a curving beach road; then Yeongdo island with low colourful houses stacked down a cliff to the sea and a small ocean-view café terrace; and on the far right Seomyeon at night with a bright crossing, a subway entrance and shop signs." width="1248" height="832" loading="eager">
-            <span class="tp-cap"><span id="tpNo">No. 19</span><span id="tpMeta">Tour · 12 min</span></span>
+            <span class="tp-cap"><span id="tpNo">No. 19</span><span id="tpMeta">Busan · 12 min</span></span>
           </a>
           <div class="tp-body">
-            <p class="tp-cat"><span class="no" id="tpCatNo">No. 19</span><span class="dot" aria-hidden="true"></span><span id="tpCat">Tour · Essay</span></p>
+            <p class="tp-cat"><span class="no" id="tpCatNo">No. 19</span><span class="dot" aria-hidden="true"></span><span id="tpCat">Busan · Essay</span></p>
             <h3 class="tp-title"><a id="tpTitle" href="/guides/where-to-stay-busan/">Where to Stay in Busan: Haeundae, Gwangalli, Yeongdo &amp; Seomyeon</a></h3>
             <p class="tp-deck" id="tpDeck">Four neighbourhoods, four holidays: the beach and its towers, the bridge at dusk, the island across the harbour, and the crossing of two subway lines — with December room rates and the small print of a Korean hotel.</p>
             <div class="tp-kline">
@@ -371,32 +460,37 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
 
       <div class="section-head">
         <h2>The guides <span class="sub">101</span></h2>
-        <span class="archive">Latest first · Nineteen essays in the series</span>
+        <span class="archive">Latest first · Eighteen guides · Culture &amp; Travel</span>
       </div>
 
       <div class="gfhead" id="gfTop">
         <div class="gfilters" role="group" aria-label="Filter guides by category">
-        <button class="gf" type="button" data-filter="all" aria-pressed="true">All<span class="n">19</span></button>
-        <button class="gf" type="button" data-filter="food" aria-pressed="false">Food<span class="n">2</span></button>
-        <button class="gf" type="button" data-filter="culture" aria-pressed="false">Culture<span class="n">5</span></button>
-        <button class="gf" type="button" data-filter="places" aria-pressed="false">Places<span class="n">1</span></button>
-        <button class="gf" type="button" data-filter="essentials" aria-pressed="false">Essentials<span class="n">2</span></button>
+        <button class="gf" type="button" data-filter="all" aria-pressed="true">All<span class="n">18</span></button>
+        <span class="gf-sep" aria-hidden="true"></span>
+        <button class="gf gf--grp" type="button" data-filter="culture" aria-pressed="false">Culture<span class="n">9</span></button>
+        <button class="gf gf--grp" type="button" data-filter="travel" aria-pressed="false">Travel<span class="n">9</span></button>
+        <span class="gf-sep" aria-hidden="true"></span>
+        <button class="gf" type="button" data-filter="food" aria-pressed="false">K-Food &amp; Drink<span class="n">3</span></button>
+        <button class="gf" type="button" data-filter="manners" aria-pressed="false">Manners &amp; Life<span class="n">2</span></button>
         <button class="gf" type="button" data-filter="k-art" aria-pressed="false">K-Art<span class="n">2</span></button>
-        <button class="gf" type="button" data-filter="tour" aria-pressed="false">Tour<span class="n">7</span></button>
+        <button class="gf" type="button" data-filter="essays" aria-pressed="false">Essays<span class="n">2</span></button>
+        <button class="gf" type="button" data-filter="busan" aria-pressed="false">Busan<span class="n">5</span></button>
+        <button class="gf" type="button" data-filter="seoul" aria-pressed="false">Seoul essentials<span class="n">2</span></button>
+        <button class="gf" type="button" data-filter="airport" aria-pressed="false">Airports &amp; Trains<span class="n">2</span></button>
         </div>
-        <p class="gf-status" id="gstatus" role="status" aria-live="polite">All 19 guides</p>
+        <p class="gf-status" id="gstatus" role="status" aria-live="polite">All 18 guides</p>
       </div>
 
       <div class="ggrid-view" id="ggridView">
         <div class="cards" id="gcards">
 
-        <article class="card card--essay" data-cat="tour" data-no="19" data-status="new" data-min="12">
+        <article class="card card--essay" data-cat="busan" data-no="19" data-status="new" data-min="12">
           <h3><a href="/guides/where-to-stay-busan/">Where to Stay in Busan: Haeundae, Gwangalli, Yeongdo &amp; Seomyeon</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/where-to-stay-busan/">
               <img src="/assets/guide-where-to-stay-busan.jpg" alt="Watercolour illustration of four Busan neighbourhoods side by side like a folded magazine panorama under one dusk sky: on the far left Haeundae beach with tall hotel towers, parasols and a small yellow-and-green beach train on a cliff railway; then Gwangalli bay with a long suspension bridge lit in warm orange and pink above a curving beach road; then Yeongdo island with low colourful houses stacked down a cliff to the sea and a small ocean-view café terrace; and on the far right Seomyeon at night with a bright crossing, a subway entrance and shop signs." width="1248" height="832" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 19</span><span>Tour · 12 min</span></span>
+              <span class="ic-cap"><span>No. 19</span><span>Busan · 12 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Four neighbourhoods, four holidays: the beach and its towers, the bridge at dusk, the island across the harbour, and the crossing of two subway lines — with December room rates and the small print of a Korean hotel.</p>
@@ -410,13 +504,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="tour" data-no="18" data-status="new" data-min="12">
+        <article class="card card--essay" data-cat="busan" data-no="18" data-status="new" data-min="12">
           <h3><a href="/guides/busan-local-food/">Eat Like a Local in Busan: Dwaeji-gukbap, Milmyeon &amp; Jagalchi</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/busan-local-food/">
               <img src="/assets/guide-busan-local-food.jpg" alt="Watercolour illustration of a Busan food table by a harbour window: in the foreground a dark stone bowl of milky dwaeji-gukbap pork soup with chives and rice, sliced boiled pork, a dish of red dadegi paste, saeujeot shrimp, raw onion, garlic and green chillies, a brass bowl of cold bibim milmyeon in red sauce with cucumber and egg, a paper cup of golden ssiat hotteok packed with seeds, and a fish cake eomuk skewer in a steaming pot of broth; through the window the green-roofed Jagalchi fish market hall, fishing boats and a harbour bridge under a pale sky." width="1248" height="832" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 18</span><span>Tour · 12 min</span></span>
+              <span class="ic-cap"><span>No. 18</span><span>Busan · 12 min</span></span>
             </a>
           </div>
           <p class="deck-sm">What Busan actually eats: pork-bone soup for breakfast, cold wheat noodles born of war, a fish market where you buy downstairs and eat upstairs, and two street snacks that fit in one hand.</p>
@@ -430,13 +524,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="tour" data-no="17" data-status="new" data-min="9">
+        <article class="card card--essay" data-cat="airport" data-no="17" data-status="new" data-min="9">
           <h3><a href="/guides/gimhae-airport-to-busan/">Gimhae Airport (PUS) to Busan: Light Rail, Limousine &amp; Taxi</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/gimhae-airport-to-busan/">
               <img src="/assets/guide-gimhae-airport-to-busan.jpg" alt="Watercolour illustration of arriving at Gimhae Airport and getting into Busan: on the left, an airport arrivals hall with a traveller in a dark coat pulling a suitcase past a blue sign reading 국제선도착; in the centre, an orange-and-white light-rail train curving along a low bridge beside a coastal road, with an airport limousine bus heading toward a suspension bridge and a bay; on the right, Busan Station's curved glass roof, a beach and a city skyline under a soft blue morning sky." width="1248" height="832" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 17</span><span>Tour · 9 min</span></span>
+              <span class="ic-cap"><span>No. 17</span><span>Airports & Trains · 9 min</span></span>
             </a>
           </div>
           <p class="deck-sm">No train in the terminal and no limousine to Busan Station. The light rail to Sasang, the two limousine routes, the taxi queue — the best way to Haeundae, Gwangalli, Seomyeon and Busan Station, and the last-train trap.</p>
@@ -450,13 +544,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="tour" data-no="16" data-status="new" data-min="9">
+        <article class="card card--essay" data-cat="busan" data-no="16" data-status="new" data-min="9">
           <h3><a href="/guides/busan-rainy-day/">Rainy Day in Busan: Spa Land, F1963 &amp; Indoor Gems</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/busan-rainy-day/">
               <img src="/assets/guide-busan-rainy-day.jpg" alt="Watercolour illustration of a rainy day in Busan seen from indoors: on the left, a rain-streaked window over a grey harbour and a steaming blue mosaic pool with white hammock chairs at a spa lounge; in the centre, a converted factory bookstore and café under exposed steel roof trusses, with long warm-wood reading tables and tall bookshelves; on the right, a modern art museum with a living green wall, and a glass of amber rice drink with a straw on a wooden table in the foreground." width="1248" height="832" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 16</span><span>Tour · 9 min</span></span>
+              <span class="ic-cap"><span>No. 16</span><span>Busan · 9 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Busan gets 1,500 mm of rain a year. When the sky opens: four hours at Spa Land, a 1963 wire-rope factory turned bookstore, a free museum on the delta and a café lane behind the old Haeundae station.</p>
@@ -470,13 +564,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="tour" data-no="15" data-status="new" data-min="10">
+        <article class="card card--essay" data-cat="busan" data-no="15" data-status="new" data-min="10">
           <h3><a href="/guides/busan-donghae-gijang/">Donghae Line Day Trip: Sea Temple, Haenyeo &amp; Cliff Cafes</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/busan-donghae-gijang/">
               <img src="/assets/guide-busan-gijang.jpg" alt="Watercolour illustration of a day along Busan's Gijang coast: on the left, Haedong Yonggungsa temple with dark tiled roofs and red-green halls perched on seaside rocks above breaking waves, a stone bridge and pine-topped coastal trail; at the right, a white ocean-view café with a coffee cup on its deck and an orange-and-white light-rail train on the hills behind; below, a small harbour with fishing boats, a haenyeo diver in a wetsuit carrying a float and basket, and a market stall of crabs." width="1248" height="832" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 15</span><span>Tour · 10 min</span></span>
+              <span class="ic-cap"><span>No. 15</span><span>Busan · 10 min</span></span>
             </a>
           </div>
           <p class="deck-sm">One commuter train east to a temple on sea rocks, the Osiria coastal trail, abalone porridge at a haenyeo village, winter snow crab at Gijang Market and sunset at Waveon Coffee.</p>
@@ -510,13 +604,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="tour" data-no="13" data-status="new" data-min="12">
+        <article class="card card--essay" data-cat="busan" data-no="13" data-status="new" data-min="12">
           <h3><a href="/guides/busan-yeongdo-un/">The Only UN Cemetery on Earth, and the Island Across the Bridge</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/busan-yeongdo-un/">
               <img src="/assets/guide-busan-yeongdo-un.jpg" alt="Watercolour illustration of two sides of Busan in one morning: on the left, rows of white headstones and the flags of many nations on the lawn of the UN Memorial Cemetery beneath pine trees, a lone visitor in a dark coat standing quietly; on the right, the sea, a bridge, a cliffside village of small houses and the window of a seaside café with a cup of coffee on a wooden ledge." width="1248" height="832" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 13</span><span>Tour · 12 min</span></span>
+              <span class="ic-cap"><span>No. 13</span><span>Busan · 12 min</span></span>
             </a>
           </div>
           <p class="deck-sm">There is one United Nations cemetery in the world, and it is on a quiet hill in Busan. Half a day from Busan Station: why 2,300 graves from 11 nations stayed, how the refugee island of Yeongdo became a cliff of ocean-view cafés, and four Korean lines for the road.</p>
@@ -530,12 +624,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="tour" data-no="12" data-status="published" data-min="9">
+        <article class="card card--essay" data-cat="airport" data-no="12" data-status="published" data-min="9">
           <h3><a href="/guides/incheon-to-busan/">From Incheon Airport to Busan: What Nobody Tells First-Timers</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/incheon-to-busan/">
               <img src="/assets/guide-incheon-to-busan.jpg" alt="Watercolour illustration of a winter dawn on a Korean high-speed train platform in falling snow: a traveller in a dark coat with a suitcase and a paper cup of coffee stands at the open door of a white-and-navy KTX train, warm station lights glowing against the blue-grey morning." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 12</span><span>Tour · 9 min</span></span>
+              <span class="ic-cap"><span>No. 12</span><span>Airports & Trains · 9 min</span></span>
             </a>
           </div>
           <p class="deck-sm">There is no KTX at the airport — the fastest way south is a transfer you were never told about. The four real routes, the train etiquette nobody explains, and the one word on the departure board you need: 부산행.</p>
@@ -549,12 +643,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture" data-no="03" data-status="published" data-min="5">
+        <article class="card card--essay" data-cat="food" data-no="03" data-status="published" data-min="5">
           <h3><a href="/guides/eoljuk-a/">Why Koreans Drink Iced Americano in Winter</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/eoljuk-a/">
               <img src="/assets/guide-eoljuk-a.jpg" alt="Watercolour illustration of a young Korean in a dark winter coat and scarf holding a clear plastic cup of iced Americano on a snowy Seoul street at night, warm café light behind him." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 03</span><span>Culture · 5 min</span></span>
+              <span class="ic-cap"><span>No. 03</span><span>K-Food & Drink · 5 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Snow outside, ice in the cup. It’s short for 얼어 죽어도 아이스 아메리카노 — “even if I freeze to death, iced americano” — and it’s a small identity, not just an order.</p>
@@ -568,12 +662,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture" data-no="04" data-status="published" data-min="6">
+        <article class="card card--essay" data-cat="manners" data-no="04" data-status="published" data-min="6">
           <h3><a href="/guides/jjimjilbang-yangmeori/">Jjimjilbang for Beginners: The Towel Sheep and Other Rules</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/jjimjilbang-yangmeori/">
               <img src="/assets/guide-jjimjilbang.jpg" alt="A bather seen from behind in a jjimjilbang hall, wearing the cotton uniform and a face towel folded into two sheep horns on the head, sitting cross-legged on the warm floor with a small bowl beside them." width="1122" height="1402" loading="eager">
-              <span class="ic-cap"><span>No. 04</span><span>Culture · 6 min</span></span>
+              <span class="ic-cap"><span>No. 04</span><span>Manners & Life · 6 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Two small towels, one yellow T-shirt, no shoes past the mat. Fold the towel into a sheep, find your locker number, and don’t be surprised when the sleeping hall is full at 2 a.m.</p>
@@ -587,12 +681,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture" data-no="05" data-status="published" data-min="5">
+        <article class="card card--essay" data-cat="manners" data-no="05" data-status="published" data-min="5">
           <h3><a href="/guides/sseom/">Sseom: When “We’re Just Talking” Means Something Else</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/sseom/">
               <img src="/assets/guide-sseom.jpg" alt="Watercolour illustration of two young Koreans at a small café table at night, each looking down at a phone and smiling, two cups between them and Seoul’s street lights in the window behind." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 05</span><span>Culture · 5 min</span></span>
+              <span class="ic-cap"><span>No. 05</span><span>Manners & Life · 5 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Not dating, not friends, but not nothing. It’s the weeks of late-night KakaoTalk and unnecessary walks home, before either of you says the word out loud.</p>
@@ -606,12 +700,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="essentials" data-no="06" data-status="published" data-min="5">
+        <article class="card card--essay" data-cat="seoul" data-no="06" data-status="published" data-min="5">
           <h3><a href="/guides/seoul-subway/">How to Ride the Seoul Subway Like a Local</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/seoul-subway/">
               <img src="/assets/guide-seoul-subway.jpg" alt="Watercolour illustration of a Seoul subway car at morning rush hour: commuters in winter coats standing and holding hand straps, with yellow priority seats empty near the door." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 06</span><span>Essentials · 5 min</span></span>
+              <span class="ic-cap"><span>No. 06</span><span>Seoul essentials · 5 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Stand behind the yellow line, let the doors open, and say it when the car is full and you need to get past. The crowd opens, one shoulder at a time.</p>
@@ -630,7 +724,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           <div class="card-media">
             <a class="icover" href="/guides/banchan/">
               <img src="/assets/guide-banchan.jpg" alt="A Korean table laid with rice, soup and eight small bowls of banchan, including kimchi, bean sprouts, braised tofu and rolled egg, seen from above in warm light." width="1200" height="800" loading="eager">
-              <span class="ic-cap"><span>No. 07</span><span>Food · 5 min</span></span>
+              <span class="ic-cap"><span>No. 07</span><span>K-Food & Drink · 5 min</span></span>
             </a>
           </div>
           <p class="deck-sm">In a Korean restaurant the table fills before you say a word, and the refills are free. The only thing left to learn is how to ask for more.</p>
@@ -644,12 +738,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="culture" data-no="08" data-status="published" data-min="6">
+        <article class="card card--essay" data-cat="essays" data-no="08" data-status="published" data-min="6">
           <h3><a href="/guides/nunchi/">Nunchi: Reading the Room, Korean Style</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/nunchi/">
               <img src="/assets/guide-nunchi.jpg" alt="Watercolour illustration of a Korean family dinner: a young man quietly pouring water into an elder’s glass while the others talk and laugh around a table full of small dishes." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 08</span><span>Culture · 6 min</span></span>
+              <span class="ic-cap"><span>No. 08</span><span>Essays · 6 min</span></span>
             </a>
           </div>
           <p class="deck-sm">The pause before an answer, the empty glass that needs refilling, the friend who changes the subject when the mood turns. It’s noticing all of it without being told.</p>
@@ -663,12 +757,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-        <article class="card card--essay" data-cat="essentials" data-no="09" data-status="published" data-min="5">
+        <article class="card card--essay" data-cat="seoul" data-no="09" data-status="published" data-min="5">
           <h3><a href="/guides/olive-young/">What to Buy at Olive Young (Beyond the Tourist List)</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/olive-young/">
               <img src="/assets/guide-olive-young.jpg" alt="Watercolour illustration of a woman with a tote bag reaching for a skincare bottle on bright, tidy shelves of a Korean cosmetics store filled with pastel bottles, sheet mask packets and lip tints." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 09</span><span>Essentials · 5 min</span></span>
+              <span class="ic-cap"><span>No. 09</span><span>Seoul essentials · 5 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Skip the gift sets by the door. The shelf locals come back to is sunscreen, pimple patches, cleansing balm and one lip tint in a colour they actually finish.</p>
@@ -708,7 +802,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
             <a class="icover" href="/guides/triangle-kimbap/">
               <img src="/assets/guide-samgakgimbap.jpg" alt="A convenience-store cold case: triangle kimbap wrapped in black seaweed and gold-striped film on the middle shelf, rice bowls and dosirak trays around them, a pink discount strip across the front." width="1180" height="737" loading="eager">
               <span class="ic-flag ic-flag--new">New</span>
-              <span class="ic-cap"><span>No. 02</span><span>Food · 5 min</span></span>
+              <span class="ic-cap"><span>No. 02</span><span>K-Food & Drink · 5 min</span></span>
             </a>
           </div>
           <p class="deck-sm">Pull the red strip, peel 2 and 3, press once. The seaweed stays sealed away from the rice until the last second — that is what the numbers on the plastic are for.</p>
@@ -722,12 +816,12 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-<article class="card card--essay" data-cat="culture" data-no="01" data-status="published" data-min="4">
+<article class="card card--essay" data-cat="essays" data-no="01" data-status="published" data-min="4">
           <h3><a href="/guides/jeong/">What Is Jeong? The Korean Word Subtitles Can’t Translate</a></h3>
           <div class="card-media">
             <a class="icover" href="/guides/jeong/">
               <img src="/assets/guide-jeong.jpg" alt="An elderly market seller slips one extra tangerine into a younger woman’s bag at a lantern-lit stall at dusk." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 01</span><span>Essay · 4 min</span></span>
+              <span class="ic-cap"><span>No. 01</span><span>Essays · 4 min</span></span>
             </a>
           </div>
           <p class="deck-sm">It isn’t love and it isn’t friendship. It’s what makes someone hand you the last piece of fish and walk you to the bus stop without a word about it.</p>
@@ -741,24 +835,6 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           </div>
         </article>
 
-<article class="card card--essay" data-cat="places" data-no="10" data-status="published" data-min="5">
-          <h3><a href="/stories/seoul-station/">Lost in Seoul Station? Someone Will Walk You There</a></h3>
-          <div class="card-media">
-            <a class="icover" href="/stories/seoul-station/">
-              <img src="/hero-01.jpg" alt="A traveller with a suitcase holds two tangerines outside Seoul Station at night, wet pavement glowing under the lights." width="1536" height="1024" loading="eager">
-              <span class="ic-cap"><span>No. 10</span><span>Story</span></span>
-            </a>
-          </div>
-          <p class="deck-sm">Seoul Station is a city under a city, and every exit opens onto a different Seoul. The person who walks you there won’t point — she’ll say 따라오세요 and expect you to keep up.</p>
-          <a class="card-go" href="/stories/seoul-station/">Read the story <span aria-hidden="true">→</span></a>
-          <div class="kline">
-            <span class="kp">
-              <span class="k-h" lang="ko">따라오세요<span class="k-ro">ttaraoseyo</span></span>
-              <span class="k-m">“follow me” — I’ll show you the way</span>
-            </span>
-            <button class="lk" type="button" data-say="따라오세요" aria-pressed="false" aria-label="Listen: 따라오세요, ttaraoseyo"><span class="ic" aria-hidden="true"></span>Listen</button>
-          </div>
-        </article>
 
         
         </div>
@@ -770,15 +846,26 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
       <nav class="gcats" id="gcatNav" aria-labelledby="gcatTitle">
         <div class="gcats-head">
           <h3 class="gcats-title" id="gcatTitle">Explore all guides by category</h3>
-          <p class="gcats-note">Every essay in the series, newest first — including the earlier ones.</p>
+          <p class="gcats-note">Every guide in the series, newest first — grouped into Culture and Travel.</p>
         </div>
-        <div class="gcats-btns">
-          <button class="gcat" type="button" data-gcat="food">Food <span class="n">(2)</span><b aria-hidden="true">→</b></button>
-          <button class="gcat" type="button" data-gcat="culture">Culture <span class="n">(5)</span><b aria-hidden="true">→</b></button>
-          <button class="gcat" type="button" data-gcat="places">Places <span class="n">(1)</span><b aria-hidden="true">→</b></button>
-          <button class="gcat" type="button" data-gcat="essentials">Essentials <span class="n">(2)</span><b aria-hidden="true">→</b></button>
-          <button class="gcat" type="button" data-gcat="k-art">K-Art <span class="n">(2)</span><b aria-hidden="true">→</b></button>
-          <button class="gcat" type="button" data-gcat="tour">Tour <span class="n">(7)</span><b aria-hidden="true">→</b></button>
+        <div class="gcats-groups">
+          <div class="gcats-group">
+            <p class="gcats-gk">Culture</p>
+            <div class="gcats-btns">
+              <button class="gcat" type="button" data-gcat="food">K-Food &amp; Drink <span class="n">(3)</span><b aria-hidden="true">→</b></button>
+              <button class="gcat" type="button" data-gcat="manners">Manners &amp; Life <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+              <button class="gcat" type="button" data-gcat="k-art">K-Art <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+              <button class="gcat" type="button" data-gcat="essays">Essays <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+            </div>
+          </div>
+          <div class="gcats-group">
+            <p class="gcats-gk">Travel</p>
+            <div class="gcats-btns">
+              <button class="gcat" type="button" data-gcat="busan">Busan <span class="n">(5)</span><b aria-hidden="true">→</b></button>
+              <button class="gcat" type="button" data-gcat="seoul">Seoul essentials <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+              <button class="gcat" type="button" data-gcat="airport">Airports &amp; Trains <span class="n">(2)</span><b aria-hidden="true">→</b></button>
+            </div>
+          </div>
         </div>
       </nav>
 
@@ -804,13 +891,15 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
           <h4>Read</h4>
           <a href="/">Today</a>
           <a href="/stories/">Stories</a>
-          <a href="/guides/">101 Guides</a>
+          <a href="/guides/?cat=culture">Culture</a>
+          <a href="/guides/?cat=travel">Travel</a>
           <a href="/learn/">Learn Korean</a>
           <a href="/books/">Books</a>
         </div>
         <div>
           <h4>About</h4>
           <a href="/about/">About us</a>
+          <a href="/start/">Start here</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy</a>
         </div>
@@ -843,7 +932,8 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-cat]'));
     var LIMIT = 19;
-    var CATS = { food:'Food', culture:'Culture', places:'Places', essentials:'Essentials', 'k-art':'K-Art', tour:'Tour' };
+    var CATS = { all:'All', culture:'Culture', travel:'Travel', food:'K-Food & Drink', manners:'Manners & Life', 'k-art':'K-Art', essays:'Essays', busan:'Busan', seoul:'Seoul essentials', airport:'Airports & Trains' };
+    var GROUPS = { culture:['food','manners','k-art','essays'], travel:['busan','seoul','airport'] };
     var STATUS = { 'new':'New', published:'Published', planned:'Planned' };
 
     function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
@@ -872,6 +962,9 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
     cards.forEach(function(c){
       var k = c.getAttribute('data-cat');
       counts[k] = (counts[k] || 0) + 1;
+    });
+    Object.keys(GROUPS).forEach(function(g){
+      counts[g] = GROUPS[g].reduce(function(n, k){ return n + (counts[k] || 0); }, 0);
     });
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.gf'));
     tabs.forEach(function(t){
@@ -992,6 +1085,13 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
       if(key === 'all') return 'All ' + n + ' guides';
       return (CATS[key] || key) + ' · ' + n + (n === 1 ? ' guide' : ' guides') + ' · newest first';
     };
+    var syncUrl = function(key){
+      try{
+        var u = new URL(window.location.href);
+        if(key === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', key);
+        window.history.replaceState(null, '', u.pathname + (u.search || ''));
+      }catch(err){}
+    };
     var revealAllCards = function(){ cards.forEach(function(c){ c.hidden = false; }); };
     var setStatus = function(key){ if(statusEl) statusEl.textContent = statusText(key); };
 
@@ -1075,8 +1175,10 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
 
     var buildList = function(key){
       listEl.textContent = '';
+      var grp = GROUPS[key] || null;
       cards.forEach(function(card){
-        if(card.getAttribute('data-cat') === key) listEl.appendChild(row(card));
+        var cat = card.getAttribute('data-cat');
+        if(cat === key || (grp && grp.indexOf(cat) !== -1)) listEl.appendChild(row(card));
       });
     };
 
@@ -1105,6 +1207,7 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
         curKey = key;
         tabs.forEach(function(t){ t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
         show(key);
+        syncUrl(key);
       });
     });
 
@@ -1123,7 +1226,27 @@ a.grow-hit:hover .grow-go i{transform:translateX(4px)}
       });
     });
 
-    setStatus('all');
+    /* deep link — /guides/?cat=culture · travel · food · manners · k-art · essays · busan · seoul · airport */
+    var startKey = 'all';
+    try{
+      var params = new URLSearchParams(window.location.search || '');
+      var raw = (params.get('cat') || '').toLowerCase().replace(/[^a-z-]/g, '');
+      var alias = { culture:'culture', travel:'travel', food:'food', 'food-drink':'food', manners:'manners', 'manners-life':'manners',
+                    'k-art':'k-art', kart:'k-art', essays:'essays', essay:'essays', busan:'busan', seoul:'seoul',
+                    'seoul-essentials':'seoul', airport:'airport', airports:'airport', 'airports-trains':'airport' };
+      if(alias[raw]) startKey = alias[raw];
+    }catch(err){}
+    if(startKey !== 'all'){
+      var startTab = null;
+      tabs.forEach(function(t){ if(t.getAttribute('data-filter') === startKey) startTab = t; });
+      if(startTab){
+        curKey = startKey;
+        tabs.forEach(function(t){ t.setAttribute('aria-pressed', t === startTab ? 'true' : 'false'); });
+        show(startKey);
+      } else { setStatus('all'); }
+    } else {
+      setStatus('all');
+    }
   }
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -1977,3 +1977,329 @@
     });
   })();
 })();
+
+/* ===== 2026-12-27 menu redesign: primary nav dropdowns · mobile drawer · site search ===== */
+(function(){
+  "use strict";
+  var doc = document;
+  var root = doc.documentElement;
+  var nav = doc.getElementById('primaryNav');
+  if(!nav) return;
+
+  /* ---- desktop dropdown toggles (click on the caret; hover handled by CSS) ---- */
+  var items = Array.prototype.slice.call(nav.querySelectorAll('.nav-item'));
+  function closeAll(except){
+    items.forEach(function(it){
+      if(it === except) return;
+      it.classList.remove('is-open');
+      var b = it.querySelector('.nav-caret');
+      if(b) b.setAttribute('aria-expanded','false');
+    });
+  }
+  items.forEach(function(it){
+    var btn = it.querySelector('.nav-caret');
+    if(!btn) return;
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var on = !it.classList.contains('is-open');
+      closeAll(it);
+      it.classList.toggle('is-open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  });
+  doc.addEventListener('click', function(e){
+    if(!(e.target && e.target.closest && e.target.closest('.nav-item'))) closeAll(null);
+  });
+  nav.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      var open = nav.querySelector('.nav-item.is-open');
+      if(open){
+        closeAll(null);
+        var b = open.querySelector('.nav-caret');
+        if(b) b.focus();
+      }
+    }
+  });
+
+  /* ---- mobile hamburger drawer ---- */
+  var mBtn = doc.getElementById('mnavBtn');
+  var veil = doc.createElement('div');
+  veil.className = 'nav-veil'; veil.id = 'navVeil';
+  doc.body.appendChild(veil);
+  var mq = window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
+  function isMobile(){ return mq ? mq.matches : window.innerWidth <= 900; }
+  function setDrawer(open){
+    nav.classList.toggle('is-open', open);
+    root.classList.toggle('nav-open', open);
+    if(mBtn){
+      mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    if(open) closeAll(null);
+  }
+  if(mBtn) mBtn.addEventListener('click', function(){ setDrawer(!nav.classList.contains('is-open')); });
+  veil.addEventListener('click', function(){ setDrawer(false); });
+  doc.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && nav.classList.contains('is-open')){ setDrawer(false); if(mBtn) mBtn.focus(); }
+  });
+  nav.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if(a && nav.classList.contains('is-open') && isMobile()) setDrawer(false);
+  });
+  if(mq && mq.addEventListener) mq.addEventListener('change', function(ev){ if(!ev.matches) setDrawer(false); });
+  else if(mq && mq.addListener) mq.addListener(function(ev){ if(!ev.matches) setDrawer(false); });
+
+  /* ---- Stories track deep link: /stories/?level=easy|modern|classic ---- */
+  (function(){
+    var btns = doc.querySelectorAll('#sfilters .gf');
+    if(!btns.length) return;
+    var p = null;
+    try{ p = new URLSearchParams(location.search || ''); }catch(e){}
+    if(!p) return;
+    var lv = (p.get('level') || '').toLowerCase();
+    var alias = { easy:'easy', basic:'easy', modern:'modern', classic:'classic', classics:'classic' };
+    var key = alias[lv];
+    if(!key) return;
+    var btn = doc.querySelector('#sfilters .gf[data-filter="' + key + '"]');
+    if(btn) window.setTimeout(function(){ btn.click(); }, 40);
+  })();
+
+  /* ---- Guides deep link: mark Culture / Travel current when /guides/?cat=culture|travel ---- */
+  (function(){
+    if(location.pathname.replace(/\/+$/, '') !== '/guides') return;
+    var p = null;
+    try{ p = new URLSearchParams(location.search || ''); }catch(e){}
+    var cat = p ? (p.get('cat') || '').toLowerCase() : '';
+    var group = '';
+    if(['culture','food','manners','k-art','essays'].indexOf(cat) !== -1) group = 'culture';
+    else if(['travel','busan','seoul','airport'].indexOf(cat) !== -1) group = 'travel';
+    if(!group) return;
+    var link = nav.querySelector('.nav-link[data-nav="' + group + '"]');
+    if(link){ link.classList.add('is-current'); link.setAttribute('aria-current','true'); }
+  })();
+
+  /* ---- site search dialog ---- */
+  var SEARCH_DATA = null, SEARCH_LOADING = false;
+  var dialog = null, input = null, meta = null, resultsEl = null, noneEl = null, chipsEl = null;
+  var activeIdx = -1, lastQuery = '', lastResults = [];
+  var MAX = 12;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function norm(s){ return String(s || '').toLowerCase(); }
+  function track(name, params){
+    try{ if(window.gtag) window.gtag('event', name, params || {}); }catch(e){}
+  }
+  function loadIndex(cb){
+    if(SEARCH_DATA){ if(cb) cb(); return; }
+    if(SEARCH_LOADING){ return; }
+    SEARCH_LOADING = true;
+    var s = doc.createElement('script');
+    s.src = '/assets/search-index.js';
+    s.async = true;
+    s.onload = function(){
+      SEARCH_LOADING = false;
+      SEARCH_DATA = window.K101_SEARCH || [];
+      if(cb) cb();
+    };
+    s.onerror = function(){
+      SEARCH_LOADING = false;
+      if(meta) meta.textContent = 'Search index could not be loaded — try again in a moment.';
+    };
+    doc.head.appendChild(s);
+  }
+  function buildDialog(){
+    if(dialog) return;
+    dialog = doc.createElement('div');
+    dialog.className = 'ksearch'; dialog.id = 'kSearch'; dialog.hidden = true;
+    dialog.innerHTML =
+      '<div class="ksearch-backdrop" data-search-close></div>' +
+      '<div class="ksearch-panel" role="dialog" aria-modal="true" aria-labelledby="kSearchLabel">' +
+        '<form class="ksearch-bar" role="search" id="kSearchForm" novalidate>' +
+          '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+          '<label class="ksearch-lab" id="kSearchLabel" for="kSearchInput">Search The Korea 101</label>' +
+          '<input id="kSearchInput" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search stories, guides, Korean words…">' +
+          '<button class="ksearch-close" type="button" data-search-close>Esc</button>' +
+        '</form>' +
+        '<div class="ksearch-body">' +
+          '<p class="ksearch-meta" id="kSearchMeta" aria-live="polite"></p>' +
+          '<ul class="ksearch-chips" id="kSearchChips" aria-label="Popular searches">' +
+            '<li><button class="ksearch-chip" type="button" data-q="Busan">Busan</button></li>' +
+            '<li><button class="ksearch-chip" type="button" data-q="jagae">Jagae</button></li>' +
+            '<li><button class="ksearch-chip" type="button" data-q="banchan">Banchan</button></li>' +
+            '<li><button class="ksearch-chip" type="button" data-q="Jeong">Jeong</button></li>' +
+            '<li><button class="ksearch-chip" type="button" data-q="Drama Decoder">Drama Decoder</button></li>' +
+            '<li><button class="ksearch-chip" type="button" data-q="50 Korean Words">50 Korean Words</button></li>' +
+          '</ul>' +
+          '<ul class="ksearch-results" id="kSearchResults"></ul>' +
+          '<p class="ksearch-none" id="kSearchNone" hidden></p>' +
+        '</div>' +
+        '<div class="ksearch-foot"><span>Enter to open · Esc to close</span><span>thekorea101.com</span></div>' +
+      '</div>';
+    doc.body.appendChild(dialog);
+    input = doc.getElementById('kSearchInput');
+    meta = doc.getElementById('kSearchMeta');
+    resultsEl = doc.getElementById('kSearchResults');
+    noneEl = doc.getElementById('kSearchNone');
+    chipsEl = doc.getElementById('kSearchChips');
+    var form = doc.getElementById('kSearchForm');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!lastResults.length) return;
+      var pick = lastResults[activeIdx >= 0 ? activeIdx : 0];
+      if(pick) go(pick.u);
+    });
+    input.addEventListener('input', function(){ runSearch(input.value); });
+    input.addEventListener('keydown', function(e){
+      if(!lastResults.length) return;
+      if(e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+    });
+    chipsEl.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.ksearch-chip') : null;
+      if(!b) return;
+      input.value = b.getAttribute('data-q') || '';
+      runSearch(input.value);
+      input.focus();
+    });
+    resultsEl.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if(!a) return;
+      track('search_select', { search_term: lastQuery, target: a.getAttribute('href') });
+      closeDialog();
+    });
+    resultsEl.addEventListener('mouseover', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if(!a) return;
+      var idx = parseInt(a.getAttribute('data-idx'), 10);
+      if(!isNaN(idx) && idx !== activeIdx){ activeIdx = idx; paintActive(); }
+    });
+  }
+  function go(url){
+    track('search_select', { search_term: lastQuery, target: url });
+    closeDialog();
+    window.location.href = url;
+  }
+  function paintActive(){
+    var as = resultsEl ? resultsEl.querySelectorAll('a') : [];
+    Array.prototype.forEach.call(as, function(a){
+      a.classList.toggle('is-active', parseInt(a.getAttribute('data-idx'), 10) === activeIdx);
+      if(parseInt(a.getAttribute('data-idx'), 10) === activeIdx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  function move(step){
+    if(!lastResults.length) return;
+    activeIdx = (activeIdx + step + lastResults.length) % lastResults.length;
+    paintActive();
+    var a = resultsEl.querySelector('a[data-idx="' + activeIdx + '"]');
+    if(a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
+  }
+  function scoreItem(it, terms){
+    var t = norm(it.t), d = norm(it.d), k = norm(it.k), c = norm(it.c), u = norm(it.u);
+    var sc = 0;
+    for(var i = 0; i < terms.length; i++){
+      var q = terms[i], hit = false;
+      if(t.indexOf(q) !== -1){ sc += 12; hit = true; if(t === q) sc += 20; }
+      if(d.indexOf(q) !== -1){ sc += 5; hit = true; }
+      if(c.indexOf(q) !== -1){ sc += 4; hit = true; }
+      if(k.indexOf(q) !== -1){ sc += 3; hit = true; }
+      if(u.indexOf(q) !== -1){ sc += 2; hit = true; }
+      if(!hit) return 0;
+    }
+    return sc;
+  }
+  function runSearch(raw){
+    if(!dialog) return;
+    var q = String(raw || '').trim();
+    lastQuery = q;
+    activeIdx = -1;
+    if(chipsEl) chipsEl.style.display = q ? 'none' : '';
+    if(!q){
+      lastResults = [];
+      resultsEl.innerHTML = '';
+      noneEl.hidden = true;
+      meta.textContent = SEARCH_DATA
+        ? ('Search ' + SEARCH_DATA.length + ' pages — stories, guides, Korean corners and books')
+        : 'Loading the search index…';
+      return;
+    }
+    if(!SEARCH_DATA){
+      meta.textContent = 'Loading the search index…';
+      loadIndex(function(){ runSearch(q); });
+      return;
+    }
+    var terms = q.toLowerCase().split(/\s+/).filter(function(s){ return s.length > 0; });
+    var scored = [];
+    for(var i = 0; i < SEARCH_DATA.length; i++){
+      var s = scoreItem(SEARCH_DATA[i], terms);
+      if(s > 0) scored.push({ it: SEARCH_DATA[i], s: s, i: i });
+    }
+    scored.sort(function(a, b){ return b.s - a.s || a.i - b.i; });
+    lastResults = scored.slice(0, MAX).map(function(x){ return x.it; });
+    if(!lastResults.length){
+      resultsEl.innerHTML = '';
+      noneEl.hidden = false;
+      noneEl.innerHTML = 'No match for <b>“' + esc(q) + '”</b>. Try <b>Busan</b>, <b>jagae</b>, <b>banchan</b>, <b>TOPIK</b>, <b>Drama Decoder</b> or <b>50 Korean Words</b>.';
+      meta.textContent = '0 results';
+      return;
+    }
+    noneEl.hidden = true;
+    meta.textContent = scored.length + (scored.length === 1 ? ' result' : ' results') + ' for “' + q + '”'
+      + (scored.length > MAX ? ' · top ' + MAX : '');
+    resultsEl.innerHTML = lastResults.map(function(it, idx){
+      var ext = it.x ? ' target="_blank" rel="noopener"' : '';
+      return '<li><a href="' + esc(it.u) + '" data-idx="' + idx + '"' + ext + '>' +
+        '<span class="ksr-cat">' + esc(it.c || 'The Korea 101') + '</span>' +
+        '<span class="ksr-t">' + esc(it.t) + '</span>' +
+        '<span class="ksr-d">' + esc(it.d || '') + '</span>' +
+      '</a></li>';
+    }).join('');
+    track('search_term', { search_term: q, results: scored.length });
+  }
+  function openDialog(prefill){
+    buildDialog();
+    if(nav.classList.contains('is-open')) setDrawer(false);
+    dialog.hidden = false;
+    root.classList.add('ksearch-open');
+    loadIndex(function(){
+      runSearch(input.value || '');
+    });
+    if(prefill){ input.value = prefill; runSearch(prefill); }
+    window.setTimeout(function(){ try{ input.focus(); input.select(); }catch(e){} }, 20);
+    meta.textContent = SEARCH_DATA
+      ? ('Search ' + SEARCH_DATA.length + ' pages — stories, guides, Korean corners and books')
+      : 'Loading the search index…';
+    track('search_open');
+  }
+  function closeDialog(){
+    if(!dialog || dialog.hidden) return;
+    dialog.hidden = true;
+    root.classList.remove('ksearch-open');
+    activeIdx = -1;
+  }
+  doc.addEventListener('click', function(e){
+    var t = e.target;
+    if(!(t && t.closest)) return;
+    var open = t.closest('[data-search-open]');
+    if(open){ e.preventDefault(); openDialog(); return; }
+    if(t.closest('[data-search-close]')){ closeDialog(); }
+  });
+  doc.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && dialog && !dialog.hidden) closeDialog();
+    if((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')){
+      e.preventDefault(); openDialog();
+    }
+  });
+  /* deep link: any page with ?q=… opens the search dialog on load */
+  (function(){
+    try{
+      var p = new URLSearchParams(location.search || '');
+      var q = p.get('q');
+      if(q && q.trim()) window.setTimeout(function(){ openDialog(q.trim()); }, 0);
+    }catch(e){}
+  })();
+})();

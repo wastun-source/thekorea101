@@ -60,12 +60,95 @@
       <span class="logo">THE KOREA <span class="num">101</span></span>
       <span class="obang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/" data-nav="today">Today</a>
-      <a href="/stories/" class="is-current" data-nav="stories" aria-current="page">Stories</a>
-      <a href="/guides/" data-nav="guides">101 Guides</a>
-      <a href="/learn/" data-nav="lab">Learn Korean</a>
-      <a href="/books/" data-nav="books">Books</a>
+    <button class="mbtn mbtn--menu" id="mnavBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span class="mbtn-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button class="mbtn mbtn--search" id="mnavSearch" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <div class="nav-item" data-nav="stories">
+        <div class="nav-row">
+          <a class="nav-link is-current" href="/stories/" data-nav="stories" aria-current="page">Stories</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-stories" aria-label="Stories menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-stories">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/stories/?level=easy"><b>Easy Stories</b><span>TOPIK 2 · 10 short stories</span></a></li>
+            <li><a class="sub-link" href="/stories/?level=modern"><b>Modern Stories</b><span>TOPIK 3–4 · 2 short stories</span></a></li>
+            <li><a class="sub-link" href="/stories/?level=classic"><b>Classic Korean Stories</b><span>TOPIK 4+ · 운수 좋은 날 · 레디메이드 인생</span></a></li>
+          </ul>
+          <a class="sub-all" href="/stories/">All 18 stories <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="culture">
+        <div class="nav-row">
+          <a class="nav-link" href="/guides/?cat=culture" data-nav="culture">Culture</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-culture" aria-label="Culture menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-culture">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/guides/?cat=food"><b>K-Food &amp; Drink</b><span>Banchan, triangle kimbap, iced Americano · 3</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=manners"><b>Manners &amp; Life</b><span>Jjimjilbang, sseom · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=k-art"><b>K-Art</b><span>Jagae, hwagakjang · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=essays"><b>Essays</b><span>Jeong, nunchi · 2</span></a></li>
+          </ul>
+          <a class="sub-all" href="/guides/?cat=culture">All Culture guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="travel">
+        <div class="nav-row">
+          <a class="nav-link" href="/guides/?cat=travel" data-nav="travel">Travel</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-travel" aria-label="Travel menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-travel">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/guides/?cat=busan"><b>Busan</b><span>Where to stay, local food, rainy days &amp; day trips · 5</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=seoul"><b>Seoul essentials</b><span>Subway, Olive Young · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=airport"><b>Airports &amp; Trains</b><span>Incheon &amp; Gimhae Airport to Busan · 2</span></a></li>
+            <li><a class="sub-link" href="/books/#busan-101"><b>The Real Busan 101</b><span>Free PDF · 82 pages · 19 map codes</span></a></li>
+          </ul>
+          <a class="sub-all" href="/guides/?cat=travel">All Travel guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="learn">
+        <div class="nav-row">
+          <a class="nav-link" href="/learn/" data-nav="learn">Learn Korean</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-learn" aria-label="Learn Korean menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-learn">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/learn/"><b>Today’s Expression</b><span>One line a day, with native audio</span></a></li>
+            <li><a class="sub-link" href="/learn/?tab=drama"><b>Drama Decoder</b><span>One drama line, decoded · 4 episodes</span></a></li>
+            <li><a class="sub-link" href="/learn/?tab=stories"><b>From the Stories</b><span>The lines behind each story · 18 stories</span></a></li>
+            <li><a class="sub-link" href="/books/50-korean-words/"><b>50 Words Audio Hub</b><span>50 words · 450 native clips</span></a></li>
+          </ul>
+          <p class="sub-more"><span>Also inside</span><a href="/learn/?tab=scenes">Daily Scenes</a><a href="/learn/?tab=nu50">K-Nuance 50</a><a href="/learn/?tab=quiz">Quiz</a></p>
+          <a class="sub-all" href="/learn/">Open Learn Korean <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item nav-item--books" data-nav="books">
+        <div class="nav-row">
+          <a class="nav-link" href="/books/" data-nav="books">Books</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-books" aria-label="Books menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub sub--books" id="sub-books">
+          <div class="sub-book">
+            <p class="sub-book-k"><span class="dot" aria-hidden="true"></span>New · Live on Amazon</p>
+            <p class="sub-book-t">50 Korean Words <i>K-Drama Subtitles Can’t Translate</i></p>
+            <div class="sub-book-buy">
+              <a class="sub-buy" href="https://www.amazon.com/dp/B0HXTF155Y" target="_blank" rel="noopener">Kindle <b>$5.99</b> <span aria-hidden="true">↗</span></a>
+              <a class="sub-buy sub-buy--alt" href="https://www.amazon.com/dp/B0HXW7KLVF" target="_blank" rel="noopener">Paperback <b>$19.99</b> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/books/50-korean-words/"><b>Audio Hub</b><span>450 native clips · every word &amp; example line</span></a></li>
+            <li><a class="sub-link" href="/print/"><b>Free Print Sheets</b><span>Blank manuscript grids · US Letter &amp; A4 PDF</span></a></li>
+            <li><a class="sub-link" href="/books/#busan-101"><b>The Real Busan 101</b><span>Free PDF · 82 pages · 19 map codes</span></a></li>
+          </ul>
+          <a class="sub-all" href="/books/">All books &amp; guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-utils">
+        <button class="util util-search" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button>
+        <a class="util util-start" href="/start/">Start here <i aria-hidden="true">→</i></a>
+      </div>
     </nav>
   </div>
 </header>
@@ -577,13 +660,15 @@
           <h4>Read</h4>
           <a href="/">Today</a>
           <a href="/stories/">Stories</a>
-          <a href="/guides/">101 Guides</a>
+          <a href="/guides/?cat=culture">Culture</a>
+          <a href="/guides/?cat=travel">Travel</a>
           <a href="/learn/">Learn Korean</a>
           <a href="/books/">Books</a>
         </div>
         <div>
           <h4>About</h4>
           <a href="/about/">About us</a>
+          <a href="/start/">Start here</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy</a>
         </div>

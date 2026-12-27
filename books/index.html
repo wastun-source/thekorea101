@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Books — The Korea 101</title>
-<meta name="description" content="Free PDF: The Real Busan 101 — an 82-page Busan travel guide to download now (4.7 MB, no sign-up). Plus 50 Korean Words (with its 450-clip native audio hub), The Wrong Exit at Seoul Station, Seoul After 9 PM and the 101 Cultural Guides — free samples, all ten stories, and a release alert when each Kindle edition opens.">
+<meta name="description" content="Free PDF: The Real Busan 101 — an 82-page Busan travel guide to download now (4.7 MB, no sign-up). Plus 50 Korean Words — out now on Amazon Kindle ($5.99) and paperback ($19.99), with its 450-clip native audio hub — The Wrong Exit at Seoul Station, Seoul After 9 PM and the 101 Cultural Guides: free samples, all ten stories, free print sheets, and a release alert for the next Kindle editions.">
 <link rel="canonical" href="https://thekorea101.com/books/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Korea 101">
 <meta property="og:title" content="Books — The Korea 101">
-<meta property="og:description" content="Ten bilingual stories of modern Korea, twelve nights of Korean for learners, and five 101 Guides. Free samples, a free 82-page Busan PDF, and a release alert for the Kindle editions.">
+<meta property="og:description" content="50 Korean Words is out now on Kindle and paperback. Plus ten bilingual stories of modern Korea, a free 82-page Busan PDF, free print sheets and the 101 Guides.">
 <meta property="og:image" content="https://thekorea101.com/assets/book-cover.jpg">
 <meta property="og:url" content="https://thekorea101.com/books/">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
   "@type": "CollectionPage",
   "@id": "https://thekorea101.com/books/#page",
   "name": "Books — The Korea 101",
-  "description": "Free PDF: The Real Busan 101 — an 82-page Busan travel guide to download now (4.7 MB, no sign-up). Plus 50 Korean Words (with its 450-clip native audio hub), The Wrong Exit at Seoul Station, Seoul After 9 PM and the 101 Cultural Guides — free samples, all ten stories, and a release alert when each Kindle edition opens.",
+  "description": "Free PDF: The Real Busan 101 — an 82-page Busan travel guide to download now (4.7 MB, no sign-up). Plus 50 Korean Words — out now on Amazon Kindle ($5.99) and paperback ($19.99), with its 450-clip native audio hub — The Wrong Exit at Seoul Station, Seoul After 9 PM and the 101 Cultural Guides: free samples, all ten stories, free print sheets, and a release alert for the next Kindle editions.",
   "url": "https://thekorea101.com/books/",
   "inLanguage": "en",
   "isPartOf": {
@@ -107,7 +107,7 @@
         "item": {
           "@type": "Book",
           "name": "50 Korean Words: K-Drama Subtitles Can’t Translate",
-          "description": "K-Drama Subtitles Can’t Translate — 50 Korean words in five chapters, 217 pages, with native audio at https://thekorea101.com/books/50-korean-words/. Kindle & paperback in review at Amazon KDP; Japanese edition 準備中.",
+          "description": "K-Drama Subtitles Can’t Translate — 50 Korean words in five chapters, 217 pages, with native audio at https://thekorea101.com/books/50-korean-words/. Out now on Amazon: Kindle $5.99 (https://www.amazon.com/dp/B0HXTF155Y) and paperback $19.99 (https://www.amazon.com/dp/B0HXW7KLVF). Japanese edition 準備中.",
           "author": {
             "@type": "Person",
             "name": "Alvin Choi"
@@ -126,7 +126,11 @@
             "en",
             "ja"
           ],
-          "url": "https://thekorea101.com/books/50-korean-words/"
+          "url": "https://thekorea101.com/books/50-korean-words/",
+          "sameAs": [
+            "https://www.amazon.com/dp/B0HXTF155Y",
+            "https://www.amazon.com/dp/B0HXW7KLVF"
+          ]
         }
       },
       {
@@ -276,17 +280,115 @@
       <span class="logo">THE KOREA <span class="num">101</span></span>
       <span class="obang" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/" data-nav="today">Today</a>
-      <a href="/stories/" data-nav="stories">Stories</a>
-      <a href="/guides/" data-nav="guides">101 Guides</a>
-      <a href="/learn/" data-nav="lab">Learn Korean</a>
-      <a href="/books/" class="is-current" data-nav="books" aria-current="page">Books</a>
+    <button class="mbtn mbtn--menu" id="mnavBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span class="mbtn-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button class="mbtn mbtn--search" id="mnavSearch" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="nav" id="primaryNav" aria-label="Primary">
+      <div class="nav-item" data-nav="stories">
+        <div class="nav-row">
+          <a class="nav-link" href="/stories/" data-nav="stories">Stories</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-stories" aria-label="Stories menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-stories">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/stories/?level=easy"><b>Easy Stories</b><span>TOPIK 2 · 10 short stories</span></a></li>
+            <li><a class="sub-link" href="/stories/?level=modern"><b>Modern Stories</b><span>TOPIK 3–4 · 2 short stories</span></a></li>
+            <li><a class="sub-link" href="/stories/?level=classic"><b>Classic Korean Stories</b><span>TOPIK 4+ · 운수 좋은 날 · 레디메이드 인생</span></a></li>
+          </ul>
+          <a class="sub-all" href="/stories/">All 18 stories <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="culture">
+        <div class="nav-row">
+          <a class="nav-link" href="/guides/?cat=culture" data-nav="culture">Culture</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-culture" aria-label="Culture menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-culture">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/guides/?cat=food"><b>K-Food &amp; Drink</b><span>Banchan, triangle kimbap, iced Americano · 3</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=manners"><b>Manners &amp; Life</b><span>Jjimjilbang, sseom · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=k-art"><b>K-Art</b><span>Jagae, hwagakjang · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=essays"><b>Essays</b><span>Jeong, nunchi · 2</span></a></li>
+          </ul>
+          <a class="sub-all" href="/guides/?cat=culture">All Culture guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="travel">
+        <div class="nav-row">
+          <a class="nav-link" href="/guides/?cat=travel" data-nav="travel">Travel</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-travel" aria-label="Travel menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-travel">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/guides/?cat=busan"><b>Busan</b><span>Where to stay, local food, rainy days &amp; day trips · 5</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=seoul"><b>Seoul essentials</b><span>Subway, Olive Young · 2</span></a></li>
+            <li><a class="sub-link" href="/guides/?cat=airport"><b>Airports &amp; Trains</b><span>Incheon &amp; Gimhae Airport to Busan · 2</span></a></li>
+            <li><a class="sub-link" href="/books/#busan-101"><b>The Real Busan 101</b><span>Free PDF · 82 pages · 19 map codes</span></a></li>
+          </ul>
+          <a class="sub-all" href="/guides/?cat=travel">All Travel guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item" data-nav="learn">
+        <div class="nav-row">
+          <a class="nav-link" href="/learn/" data-nav="learn">Learn Korean</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-learn" aria-label="Learn Korean menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub" id="sub-learn">
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/learn/"><b>Today’s Expression</b><span>One line a day, with native audio</span></a></li>
+            <li><a class="sub-link" href="/learn/?tab=drama"><b>Drama Decoder</b><span>One drama line, decoded · 4 episodes</span></a></li>
+            <li><a class="sub-link" href="/learn/?tab=stories"><b>From the Stories</b><span>The lines behind each story · 18 stories</span></a></li>
+            <li><a class="sub-link" href="/books/50-korean-words/"><b>50 Words Audio Hub</b><span>50 words · 450 native clips</span></a></li>
+          </ul>
+          <p class="sub-more"><span>Also inside</span><a href="/learn/?tab=scenes">Daily Scenes</a><a href="/learn/?tab=nu50">K-Nuance 50</a><a href="/learn/?tab=quiz">Quiz</a></p>
+          <a class="sub-all" href="/learn/">Open Learn Korean <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-item nav-item--books" data-nav="books">
+        <div class="nav-row">
+          <a class="nav-link is-current" href="/books/" data-nav="books" aria-current="page">Books</a>
+          <button class="nav-caret" type="button" aria-expanded="false" aria-controls="sub-books" aria-label="Books menu"><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="sub sub--books" id="sub-books">
+          <div class="sub-book">
+            <p class="sub-book-k"><span class="dot" aria-hidden="true"></span>New · Live on Amazon</p>
+            <p class="sub-book-t">50 Korean Words <i>K-Drama Subtitles Can’t Translate</i></p>
+            <div class="sub-book-buy">
+              <a class="sub-buy" href="https://www.amazon.com/dp/B0HXTF155Y" target="_blank" rel="noopener">Kindle <b>$5.99</b> <span aria-hidden="true">↗</span></a>
+              <a class="sub-buy sub-buy--alt" href="https://www.amazon.com/dp/B0HXW7KLVF" target="_blank" rel="noopener">Paperback <b>$19.99</b> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <ul class="sub-list">
+            <li><a class="sub-link" href="/books/50-korean-words/"><b>Audio Hub</b><span>450 native clips · every word &amp; example line</span></a></li>
+            <li><a class="sub-link" href="/print/"><b>Free Print Sheets</b><span>Blank manuscript grids · US Letter &amp; A4 PDF</span></a></li>
+            <li><a class="sub-link" href="/books/#busan-101"><b>The Real Busan 101</b><span>Free PDF · 82 pages · 19 map codes</span></a></li>
+          </ul>
+          <a class="sub-all" href="/books/">All books &amp; guides <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="nav-utils">
+        <button class="util util-search" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button>
+        <a class="util util-start" href="/start/">Start here <i aria-hidden="true">→</i></a>
+      </div>
     </nav>
   </div>
 </header>
 
 <main id="main">
+
+  <!-- LIVE NOW · 50 Korean Words on Amazon (2026-12-27) -->
+  <section class="bk-live" id="live" aria-label="Just published: 50 Korean Words, live on Amazon">
+    <div class="wrap bk-live-in">
+      <div class="bk-live-copy">
+        <p class="bk-live-k"><span class="dot" aria-hidden="true"></span>Just published · Live on Amazon</p>
+        <p class="bk-live-t"><b>50 Korean Words</b> <i>K-Drama Subtitles Can’t Translate</i> — 217 pages · Kindle $5.99 · Paperback $19.99</p>
+      </div>
+      <div class="bk-live-btns">
+        <a class="bk-live-btn" href="https://www.amazon.com/dp/B0HXTF155Y" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','amazon_buy_click',{format:'kindle',source:'books_live_bar'});">Kindle <b>$5.99</b> <span aria-hidden="true">↗</span></a>
+        <a class="bk-live-btn bk-live-btn--alt" href="https://www.amazon.com/dp/B0HXW7KLVF" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','amazon_buy_click',{format:'paperback',source:'books_live_bar'});">Paperback <b>$19.99</b> <span aria-hidden="true">↗</span></a>
+        <a class="bk-live-link" href="/books/50-korean-words/">Audio Hub · 450 clips <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- 00 · Free PDF · The Real Busan 101 (top of page, 2026-12-25) -->
   <section class="books books--feature bk-free" id="busan-101" aria-labelledby="busanTitle">
@@ -470,23 +572,24 @@
         <p class="bk-cover-cap">Korean learning · 217 pages</p>
       </div>
       <div>
-        <p class="eyebrow">Korean learning · New book · Audio hub open</p>
+        <p class="eyebrow">Korean learning · Out now · Live on Amazon</p>
         <h2 id="kw50Title">50 Korean Words</h2>
         <p class="kr" lang="ko">K-Drama Subtitles Can’t Translate — 자막이 놓친 50개의 진짜 한국어</p>
         <ul class="bk-meta bk-meta--paper">
           <li>50 words · 5 chapters</li>
           <li>450 native audio clips — 9 per word</li>
           <li>217 pages</li>
-          <li>Kindle &amp; paperback · in review at Amazon KDP</li>
+          <li>Kindle $5.99 · Paperback $19.99 · out now on Amazon</li>
           <li>日本語版 · 準備中</li>
         </ul>
         <p class="bk-p">Subtitles flatten 정 and 눈치 into “love” and “tact” — and half the scene goes with them. Fifty words in five chapters (Romance, Family Words, Reading the Room, Senior &amp; Junior, Big Reactions), each with a four-line mini-scene, three examples in action, a nuance comparison and a three-question self-check.</p>
         <p class="bk-p">All fifty words come with 450 native audio clips on the book’s audio hub — tap <b>▶ Listen</b> on the word, each of the four mini-scene lines, the three in-action sentences and the tip phrase. 日本語版の読者の方には、日本語ガイドも用意しています。</p>
         <div class="books-actions">
-          <a class="btn-solid" href="/books/50-korean-words/">Hear all 50 words — audio hub <span aria-hidden="true">→</span></a>
-          <a class="bk-ghost bk-ghost--ink" href="/books/50-korean-words/#ja-guide" lang="ja">日本語ガイド</a>
+          <a class="btn-solid bk-amazon" href="https://www.amazon.com/dp/B0HXTF155Y" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','amazon_buy_click',{format:'kindle',source:'books_50k'});">Kindle on Amazon <b>$5.99</b> <span aria-hidden="true">↗</span></a>
+          <a class="btn-solid bk-amazon bk-amazon--alt" href="https://www.amazon.com/dp/B0HXW7KLVF" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','amazon_buy_click',{format:'paperback',source:'books_50k'});">Paperback on Amazon <b>$19.99</b> <span aria-hidden="true">↗</span></a>
+          <a class="bk-ghost bk-ghost--ink" href="/books/50-korean-words/">Hear all 50 words — audio hub <span aria-hidden="true">→</span></a>
           <a class="bk-ghost bk-ghost--ink" href="/print/">Free blank practice sheets <span aria-hidden="true">→</span></a>
-          <a class="bk-ghost bk-ghost--ink" href="#release-alert">Get Release Alert <span aria-hidden="true">↓</span></a>
+          <a class="bk-ghost bk-ghost--ink" href="/books/50-korean-words/#ja-guide" lang="ja">日本語ガイド</a>
         </div>
       </div>
     </div>
@@ -575,7 +678,7 @@
     <div class="wrap bk-alert-in">
       <p class="bk-alert-eyebrow">Release Alert <span lang="ko">출간 알림</span></p>
       <h2 id="alertTitle">One email, the day a Kindle edition opens.</h2>
-      <p class="bk-alert-sub">The manuscripts, covers and layouts are finished; the Kindle uploads are waiting on the account review. Leave an address and you get one note per book when it goes live — nothing else, no list, no drip.</p>
+      <p class="bk-alert-sub">50 Korean Words is out now on Kindle and paperback. The next books — The Wrong Exit at Seoul Station, Seoul After 9 PM and the rest of the 101 Guides — are being prepared for Kindle. Leave an address and you get one note per book when it goes live — nothing else, no list, no drip.</p>
 
       <form class="bk-form" id="raForm" novalidate>
         <div class="bk-field">
@@ -628,13 +731,15 @@
           <h4>Read</h4>
           <a href="/">Today</a>
           <a href="/stories/">Stories</a>
-          <a href="/guides/">101 Guides</a>
+          <a href="/guides/?cat=culture">Culture</a>
+          <a href="/guides/?cat=travel">Travel</a>
           <a href="/learn/">Learn Korean</a>
           <a href="/books/">Books</a>
         </div>
         <div>
           <h4>About</h4>
           <a href="/about/">About us</a>
+          <a href="/start/">Start here</a>
           <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy</a>
         </div>
