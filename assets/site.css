@@ -2493,6 +2493,7 @@ a.series-item:hover{background:var(--paper-3)}
 
 /* ---------- Books · 50 Korean Words Japanese edition section (2026-12-28) ---------- */
 .bk-half--ja h2{line-height:1.24;letter-spacing:.005em;max-width:100%;text-wrap:balance}
+.bk-half--ja h2 span{display:inline-block}
 .bk-half--ja .kr{font-family:var(--serif-kr);letter-spacing:.02em}
 .bk-half--ja .bk-meta{letter-spacing:.1em}
 .bk-half--ja .eyebrow{letter-spacing:.16em}
