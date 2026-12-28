@@ -2490,3 +2490,12 @@ a.series-item:hover{background:var(--paper-3)}
   .st-links{grid-template-columns:1fr}
   .st-next{margin:44px 0 72px;padding:24px 20px}
 }
+
+/* ---------- Books · 50 Korean Words Japanese edition section (2026-12-28) ---------- */
+.bk-half--ja h2{line-height:1.24;letter-spacing:.005em;max-width:100%;text-wrap:balance}
+.bk-half--ja .kr{font-family:var(--serif-kr);letter-spacing:.02em}
+.bk-half--ja .bk-meta{letter-spacing:.1em}
+.bk-half--ja .eyebrow{letter-spacing:.16em}
+.bk-half--ja .bk-p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
+.bk-half--ja .bk-p a:hover{text-decoration-color:var(--ink)}
+.bk-half--ja .bk-cover-cap{letter-spacing:.1em}
