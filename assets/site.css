@@ -1624,7 +1624,8 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
   .bk-ko{font-size:12px}
   .bk-half{padding:52px 0 56px}
   .bk-two{grid-template-columns:1fr;gap:24px;max-width:none}
-  .bk-two-cover{max-width:196px}
+  /* stacked mobile layout: center the cover image and its caption on the page axis */
+  .bk-two-cover{max-width:196px;margin-inline:auto}
   .bk-half .bk-p{font-size:13px;max-width:none}
   .bk-lineup{padding:54px 0 62px}
   .bk-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
@@ -1675,7 +1676,7 @@ a.bk-row-go:hover{border-bottom-color:var(--cheong);color:var(--ink)}
 @media (max-width:760px){
   .bk-free{padding:26px 0 38px}
   .bk-free .books-grid{grid-template-columns:1fr;gap:16px;max-width:420px}
-  .bk-free .books-cover{max-width:168px}
+  .bk-free .books-cover{max-width:168px;margin-inline:auto}
   .bk-free .bk-cover-cap{margin-top:10px}
   .books--feature h2{font-size:clamp(29px,8.6vw,40px);max-width:none}
   .bk-free .bk-free-actions{margin-top:20px;gap:14px 18px}
