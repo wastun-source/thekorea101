@@ -854,6 +854,9 @@ section[id]{scroll-margin-top:92px}
 .g-video figcaption{display:flex;justify-content:space-between;gap:20px;padding:13px 0 0;border-top:1px solid var(--rule);margin-top:14px;font-size:12px;line-height:1.7;color:var(--muted)}
 .g-video figcaption span:first-child{max-width:56ch}
 .g-video figcaption span:last-child{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+/* 101 Guides · 16:9 guide film at essay-column width (Eoljuk-a, 2026-12-28) */
+.g-video--wide{max-width:716px}
+.g-video--wide video{width:100%;max-height:none}
 
 .g-inline{margin:2.1em 0 2.3em}
 .g-inline img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 54%;background:var(--paper-2)}
