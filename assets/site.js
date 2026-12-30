@@ -257,6 +257,22 @@
     '눈치 보지 마세요.': 'phrase-nunchi-boji-maseyo.mp3',
     '테스트해 봐도 돼요?': 'phrase-teseuteu-bwado-dwaeyo.mp3',
     '발라 봐도 돼요?': 'phrase-balla-bwado-dwaeyo.mp3',
+    /* 101 Guides No. 20 — 새해 복 많이 받으세요 (New Year 2027), 2026-12-30, ko-kr-storyteller-9 */
+    '새해 복 많이 받으세요.': 'phrase-newyear-badeuseyo.mp3',
+    '새해 복 많이 받아!': 'phrase-newyear-bada.mp3',
+    '새해 복 많이 받으십시오.': 'phrase-newyear-badeusipsio.mp3',
+    '떡국 먹었어요?': 'phrase-newyear-tteokguk-meogeosseoyo.mp3',
+    '새해': 'word-saehae.mp3',
+    '복': 'word-bok.mp3',
+    '많이': 'word-mani.mp3',
+    '받으세요': 'word-badeuseyo.mp3',
+    '팀장님, 새해 복 많이 받으세요.': 'phrase-newyear-teamjang.mp3',
+    '고마워요. 새해 복 많이 받으세요.': 'phrase-newyear-gomawoyo.mp3',
+    '야, 새해 복 많이 받아!': 'phrase-newyear-ya-bada.mp3',
+    '고마워. 너도 복 많이 받아!': 'phrase-newyear-neodo.mp3',
+    '떡국': 'word-tteokguk.mp3',
+    '만 나이': 'word-mannai.mp3',
+    '세배': 'word-sebae.mp3',
     /* Stories No. 02 — 이발소 거울 속의 뒤통수, 2026-12-17, ko-kr-storyteller-9
        (re-recorded in ko-kr-assistant-5 on 2026-12-17; the featured line is now the
        whole sentence 거스름돈은 그냥 넣어, chosen from three takes by ear) */
