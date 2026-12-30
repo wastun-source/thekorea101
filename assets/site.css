@@ -2504,3 +2504,19 @@ a.series-item:hover{background:var(--paper-3)}
 .bk-half--ja .bk-p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
 .bk-half--ja .bk-p a:hover{text-decoration-color:var(--ink)}
 .bk-half--ja .bk-cover-cap{letter-spacing:.1em}
+
+/* ---------- Books · 50 Korean Words Companion Writing Workbook section (2026-12-30) ---------- */
+.bk-half--wb{background-color:#FBF6EC}
+.bk-half--wb .bk-two{grid-template-columns:clamp(196px,20.5vw,256px) minmax(0,1fr)}
+.bk-half--wb h2{line-height:1.08;text-wrap:balance}
+.bk-half--wb .bk-wb-sub{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.8vw,21px);line-height:1.32;letter-spacing:-.002em;color:var(--muted);margin:10px 0 0}
+@media (max-width:1080px){
+  .bk-half--wb .bk-two{grid-template-columns:210px minmax(0,1fr);gap:34px}
+}
+@media (max-width:900px){
+  .bk-half--wb .bk-two{grid-template-columns:180px minmax(0,1fr);gap:28px}
+}
+@media (max-width:760px){
+  .bk-half--wb .bk-two{grid-template-columns:1fr;gap:24px;max-width:none}
+  .bk-half--wb .bk-two-cover{max-width:210px;margin-inline:auto}
+}
